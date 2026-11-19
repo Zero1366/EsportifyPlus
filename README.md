@@ -11,6 +11,7 @@
 - Razor Pages
 - Bootstrap et SCSS
 - Docker
+- Brevo (envoi des e-mails transactionnels via SMTP)
 
 ## Fonctionnalites
 <A completer>
