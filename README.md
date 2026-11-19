@@ -1,26 +1,304 @@
-﻿# Esportify+
+﻿
+# Esportify+
 
-## Presentation du projet
-<A completer>
+## Présentation du projet
+
+Esportify+ est une application web de gestion de compétitions et d'événements communautaires.
+
+Elle permet aux utilisateurs de consulter les compétitions, de s'inscrire aux événements proposés et de gérer leurs propres activités selon leurs autorisations.
+
+Le projet a été développé dans le cadre de la préparation au titre professionnel Développeur Web et Web Mobile (DWWM).
 
 ## Technologies
-- ASP.NET Core 10
-- C#
-- PostgreSQL
-- Entity Framework Core
+
+### Front-end
+- HTML5 et CSS3
+- JavaScript
 - Razor Pages
-- Bootstrap et SCSS
+- Bootstrap 5.3.8
+- SCSS / Sass
+
+### Back-end
+- C#
+- ASP.NET Core 10
+- ASP.NET Core Identity
+- Entity Framework Core
+- PostgreSQL
+- LiteDB pour les notes administrateur
+
+### Outils et services
+- Visual Studio 2026
 - Docker
-- Brevo (envoi des e-mails transactionnels via SMTP)
+- xUnit pour les tests automatisés
+- Brevo via SMTP pour les e-mails transactionnels
+- Git et GitHub
 
-## Fonctionnalites
-<A completer>
+## Fonctionnalités
 
-## Installation et execution
-<A completer avec les commandes verifiees>
+### Authentification et comptes
+- Inscription et connexion des utilisateurs
+- Confirmation des adresses e-mail
+- Récupération et réinitialisation du mot de passe
+- Gestion des rôles Admin et Player
+- Gestion des comptes utilisateurs
+- Contrôles d'autorisation
 
-## Tests
-<A completer>
+### Tournois et compétitions
+- Création de tournois
+- Consultation des tournois
+- Modification et suppression selon les règles métier
+- Inscription et désinscription aux compétitions
+- Gestion des places disponibles
+- Organisation de tournois classiques et rapides
+- Simulation de compétitions
+- Gestion du cycle de vie des tournois
+- Clôture et archivage
+
+### Événements communautaires
+- Création et gestion d'événements
+- Participation aux événements
+- Gestion des inscriptions
+- Clôture des événements
+- Consultation et gestion des archives
+- Contrôle de la visibilité publique des archives
+
+### Administration
+- Gestion des utilisateurs selon les autorisations
+- Consultation des informations administratives
+- Notes internes stockées avec LiteDB
+- Gestion des archives
+- Protection des opérations sensibles
+
+### Interface
+- Interface responsive
+- Navigation adaptée aux différents utilisateurs
+- Options d'accessibilité
+- Gestion des états et messages utilisateur
+- Interface basée sur Bootstrap et SCSS
+
+## Architecture technique
+
+L'application utilise ASP.NET Core 10 pour le traitement des requêtes et l'application des règles métier.
+
+Les données principales sont stockées dans PostgreSQL et accessibles via Entity Framework Core.
+
+ASP.NET Core Identity assure la gestion des comptes, des rôles et de l'authentification.
+
+LiteDB est utilisé pour le stockage des notes administratives.
+
+L'envoi des e-mails repose sur un service SMTP configurable. Brevo est le fournisseur utilisé pour les e-mails transactionnels.
+
+L'application peut être exécutée localement avec .NET ou dans un conteneur Docker.
+
+## Installation et exécution locale
+
+### Prérequis
+
+- SDK .NET 10
+- PostgreSQL
+- Git
+- Docker Desktop pour l'exécution en conteneur
+- Node.js et npm pour les opérations Sass, si nécessaire
+
+Une configuration locale valide est nécessaire pour les chaînes de connexion PostgreSQL.
+
+Les paramètres SMTP sont nécessaires pour l'envoi réel des e-mails.
+
+Les mots de passe, certificats HTTPS, bases locales et configurations privées ne sont pas fournis dans le dépôt GitHub.
+
+### Récupération du projet
+
+```powershell
+git clone https://github.com/Zero1366/EsportifyPlus.git
+cd EsportifyPlus
+```
+
+L'accès au dépôt nécessite une autorisation GitHub tant que celui-ci est privé.
+
+### Restauration et compilation
+
+Depuis la racine du projet :
+
+```powershell
+dotnet restore .\Esportify.Api.slnx
+dotnet build .\Esportify.Api.slnx
+```
+
+### Configuration PostgreSQL
+
+L'application nécessite une instance PostgreSQL accessible avec une base de données et un utilisateur disposant des autorisations nécessaires.
+
+La chaîne de connexion doit être fournie par une configuration locale sécurisée ou par des variables d'environnement.
+
+Les migrations Entity Framework Core sont présentes dans le projet.
+
+La configuration exacte dépend de l'environnement d'exécution.
+
+Ne jamais publier de mot de passe réel dans le code source ou dans un fichier suivi par Git.
+
+### Exécution avec .NET
+
+Une fois PostgreSQL et les paramètres locaux correctement configurés :
+
+```powershell
+dotnet run --project .\backend\Esportify.Api.csproj
+```
+
+L'adresse d'accès dépend de la configuration ASP.NET Core de l'environnement local.
+
+### Compilation des fichiers SCSS
+
+Depuis le dossier backend :
+
+```powershell
+cd backend
+npx sass --watch wwwroot/scss:wwwroot/css --no-source-map
+```
+
+Les styles doivent être modifiés dans les fichiers sources SCSS, puis recompilés. Les fichiers CSS générés ne doivent pas être modifiés manuellement.
+
+## Exécution avec Docker
+
+Le projet contient un Dockerfile dans le dossier backend.
+
+### Construction de l'image
+
+Depuis la racine du projet :
+
+```powershell
+cd backend
+docker build -t esportify-plus:latest .
+```
+
+### Configuration du conteneur
+
+L'exécution nécessite notamment :
+
+- Une connexion PostgreSQL valide
+- La configuration des variables d'environnement
+- Des volumes persistants pour les données nécessaires
+- Un certificat HTTPS si le conteneur doit exposer HTTPS
+- Une configuration adaptée des ports
+
+Le déploiement local validé utilise le conteneur `esportify-plus`, avec accès HTTPS sur :
+
+https://localhost:8443
+
+Cette adresse correspond à l'environnement local de validation et non à un site Internet public.
+
+Les certificats et identifiants nécessaires ne sont pas publiés.
+
+## Tests automatisés
+
+Les tests sont développés avec xUnit.
+
+Le projet de tests se trouve dans :
+
+`Esportify.Api.Tests/Esportify.Api.Tests.csproj`
+
+Les tests couvrent notamment :
+
+- Authentification et comptes
+- Autorisations
+- Gestion des tournois
+- Gestion des inscriptions
+- Événements communautaires
+- Règles métier
+- Sécurité
+- Gestion des archives
+- Scénarios d'intégration
+
+### Base PostgreSQL de test
+
+Les tests d'intégration utilisent une base dédiée :
+
+`esportify_test`
+
+Cette base doit être distincte de la base applicative principale.
+
+Les vérifications d'isolation empêchent l'utilisation accidentelle d'une base non autorisée pour les opérations de test concernées.
+
+### Exécution
+
+Depuis la racine du projet :
+
+```powershell
+dotnet test .\Esportify.Api.Tests\Esportify.Api.Tests.csproj --no-restore
+```
+
+L'exécution complète de certains tests d'intégration nécessite une base PostgreSQL de test correctement préparée et les paramètres d'environnement correspondants.
+
+La campagne finale de validation a été exécutée séquentiellement.
+
+**Résultat de validation : 275 tests réussis sur 275.**
+
+## Sécurité
+
+Plusieurs mécanismes de sécurité sont intégrés :
+
+- Authentification avec ASP.NET Core Identity
+- Autorisation selon les rôles
+- Contrôles d'accès aux opérations sensibles
+- Protection antiforgery contre les requêtes CSRF
+- Configuration de sécurité des cookies
+- Limitation des tentatives de connexion
+- Limitation de certaines requêtes
+- Validation des données
+- Vérification de l'isolation des bases de test
+
+Les secrets applicatifs doivent être configurés en dehors du dépôt GitHub.
 
 ## Documentation
-Voir le dossier Documents.
+
+La documentation technique et les ressources de préparation sont organisées dans le dossier `Documents`.
+
+### Front-end
+
+`Documents/01_Frontend`
+
+Architecture front-end, interface utilisateur, accessibilité, parcours et maquettes.
+
+### Back-end
+
+`Documents/02_Backend`
+
+Architecture ASP.NET Core, CRUD, PostgreSQL, sécurité, tests, Docker et Git/GitHub.
+
+### Ressources d'examen
+
+`Documents/03_Ressources_Examen`
+
+Inventaires, éléments de préparation, captures et références utiles pour le DWWM.
+
+Certaines trames documentaires et preuves sont encore en cours de préparation.
+
+## Publication GitHub
+
+Le projet est versionné avec Git et publié sur GitHub.
+
+Dépôt :
+
+https://github.com/Zero1366/EsportifyPlus
+
+Branche principale : `main`
+
+Le dépôt contient le code de l'application, le projet de tests et les ressources documentaires sélectionnées.
+
+Les fichiers sensibles, bases de données locales, certificats et sauvegardes privées sont exclus de la publication.
+
+## État du projet
+
+La version actuelle a fait l'objet d'une validation technique locale comprenant :
+
+- Compilation de l'application
+- Vérification des migrations PostgreSQL
+- Exécution des tests automatisés
+- Construction et lancement de l'image Docker
+- Vérification de l'accès HTTPS local
+- Vérification de l'authentification Admin et Player
+- Vérification de la conservation des archives
+- Vérification de la persistance des notes LiteDB après redémarrage
+
+Le projet dispose d'un déploiement Docker local validé.
+
+Il n'est pas actuellement présenté comme un service hébergé publiquement sur Internet.
