@@ -1,0 +1,222 @@
+using System.Net;
+using System.Security.Claims;
+using Esportify.Api.Data;
+using Esportify.Api.Models;
+using Esportify.Api.Pages;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+
+namespace Esportify.Api.Tests;
+
+public sealed class EvenementsPageTests
+{
+    // Pages réellement accessibles sans authentification.
+    [Theory]
+    [InlineData("/")]
+    [InlineData("/a-propos")]
+    [InlineData("/Connexion")]
+    [InlineData("/Inscription")]
+    public async Task PagesPubliques_SontAccessiblesSansPostgreSql(string path)
+    {
+        await using var factory = new EventPageWebApplicationFactory();
+        using var client = CreateAnonymousClient(factory);
+
+        using var response = await client.GetAsync(path);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
+    }
+
+    // P0.2 : les visiteurs anonymes ne peuvent pas ouvrir les compétitions.
+    [Theory]
+    [InlineData("/Tournois")]
+    [InlineData("/Evenements")]
+    [InlineData("/Evenements/official")]
+    [InlineData("/Evenements/community")]
+    public async Task PagesCompetitions_RedirigentVisiteurVersConnexion(string path)
+    {
+        await using var factory = new EventPageWebApplicationFactory();
+        using var client = CreateAnonymousClient(factory);
+
+        using var response = await client.GetAsync(path);
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+        Assert.Equal("/Connexion", response.Headers.Location?.AbsolutePath);
+    }
+
+    // La pagination filtre côté serveur : un onglet à la fois.
+    [Fact]
+    public async Task EvenementsModel_ChargeActivitesEtInscriptionsDuJoueur()
+    {
+        await using var db = CreateInMemoryContext();
+        var (officialId, communityId) = await SeedEventsAsync(db);
+
+        var communityPage = CreatePageModel(db);
+        await communityPage.OnGetAsync(
+            filter: null,
+            tab: "community",
+            cancellationToken: CancellationToken.None);
+
+        Assert.Equal("all", communityPage.CurrentFilter);
+        Assert.Equal("community", communityPage.CurrentTab);
+        Assert.True(communityPage.IsPlayer);
+        Assert.False(communityPage.IsAdmin);
+        Assert.Equal("player-test", communityPage.CurrentUserId);
+        Assert.Equal(1, communityPage.TotalCount);
+        Assert.Equal(1, communityPage.CurrentPage);
+        Assert.Equal(20, communityPage.PageSize);
+        Assert.Equal(communityId, Assert.Single(communityPage.Events).Id);
+        Assert.Equal(1, communityPage.RegistrationCounts[communityId]);
+        Assert.Contains(communityId, communityPage.RegisteredEventIds);
+
+        var officialPage = CreatePageModel(db);
+        await officialPage.OnGetAsync(
+            filter: null,
+            tab: "official",
+            cancellationToken: CancellationToken.None);
+
+        Assert.Equal("official", officialPage.CurrentTab);
+        Assert.Equal(1, officialPage.TotalCount);
+        Assert.Equal(officialId, Assert.Single(officialPage.Events).Id);
+        Assert.Contains(officialPage.RecentActivity[officialId], activity =>
+            activity.Description == "A persisted fictional session.");
+    }
+
+    [Theory]
+    [InlineData("official", true)]
+    [InlineData("community", false)]
+    public async Task EvenementsModel_FiltreSelonType(string filter, bool official)
+    {
+        await using var db = CreateInMemoryContext();
+        await SeedEventsAsync(db);
+        var page = CreatePageModel(db);
+
+        // Les anciennes routes filtrées restent prises en charge.
+        await page.OnGetAsync(
+            filter: filter,
+            tab: null,
+            cancellationToken: CancellationToken.None);
+
+        Assert.Equal(filter, page.CurrentFilter);
+        Assert.Equal(filter, page.CurrentTab);
+        Assert.Equal(1, page.TotalCount);
+        var selected = Assert.Single(page.Events);
+        Assert.Equal(official, selected.IsOfficial);
+    }
+
+    private static HttpClient CreateAnonymousClient(
+        EventPageWebApplicationFactory factory)
+    {
+        return factory.CreateClient(new WebApplicationFactoryClientOptions
+        {
+            BaseAddress = new Uri("https://localhost"),
+            AllowAutoRedirect = false
+        });
+    }
+
+    private static AppDbContext CreateInMemoryContext()
+    {
+        var options = new DbContextOptionsBuilder<AppDbContext>()
+            .UseInMemoryDatabase($"events-page-{Guid.NewGuid():N}")
+            .Options;
+
+        return new AppDbContext(options);
+    }
+
+    private static EvenementsModel CreatePageModel(AppDbContext db)
+    {
+        var claims = new[]
+        {
+            new Claim(ClaimTypes.NameIdentifier, "player-test"),
+            new Claim(ClaimTypes.Role, "Player")
+        };
+
+        return new EvenementsModel(db)
+        {
+            PageContext = new PageContext
+            {
+                HttpContext = new DefaultHttpContext
+                {
+                    User = new ClaimsPrincipal(
+                        new ClaimsIdentity(claims, "UnitTest"))
+                }
+            }
+        };
+    }
+
+    private static async Task<(int OfficialId, int CommunityId)>
+        SeedEventsAsync(AppDbContext db)
+    {
+        var now = DateTime.UtcNow;
+        var officialEvent = new CommunityEvent
+        {
+            Name = "Official test event",
+            Description = "Official event test description.",
+            Category = CommunityEventCategory.Classic,
+            StartDate = now.AddDays(1),
+            EndDate = now.AddDays(2),
+            IsOfficial = true,
+            CreatorId = "admin-test"
+        };
+
+        var communityEvent = new CommunityEvent
+        {
+            Name = "Community test event",
+            Description = "Community event test description.",
+            Category = CommunityEventCategory.Classic,
+            StartDate = now.AddDays(3),
+            EndDate = now.AddDays(4),
+            CreatorId = "player-test"
+        };
+
+        db.CommunityEvents.AddRange(officialEvent, communityEvent);
+        await db.SaveChangesAsync();
+
+        db.CommunityEventRegistrations.Add(new CommunityEventRegistration
+        {
+            CommunityEventId = communityEvent.Id,
+            PlayerId = "player-test",
+            RegisteredAt = now
+        });
+
+        db.CommunityEventActivities.Add(new CommunityEventActivity
+        {
+            CommunityEventId = officialEvent.Id,
+            SequenceNumber = 0,
+            ActivityType = "simulation_session",
+            Description = "A persisted fictional session.",
+            OccurredAt = now
+        });
+
+        await db.SaveChangesAsync();
+        return (officialEvent.Id, communityEvent.Id);
+    }
+
+    // Factory HTTP isolée : remplace le DbContext par EF InMemory.
+    private sealed class EventPageWebApplicationFactory
+        : WebApplicationFactory<Program>
+    {
+        protected override void ConfigureWebHost(IWebHostBuilder builder)
+        {
+            builder.UseEnvironment("Testing");
+            var databaseName = $"event-http-{Guid.NewGuid():N}";
+
+            builder.ConfigureTestServices(services =>
+            {
+                services.RemoveAll<DbContextOptions<AppDbContext>>();
+                services.RemoveAll<
+                    IDbContextOptionsConfiguration<AppDbContext>>();
+
+                services.AddDbContext<AppDbContext>(options =>
+                    options.UseInMemoryDatabase(databaseName));
+            });
+        }
+    }
+}

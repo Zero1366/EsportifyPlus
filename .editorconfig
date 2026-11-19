@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+spelling_languages = en-us,fr-fr
+spelling_checkable_types = identifiers,comments

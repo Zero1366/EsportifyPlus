@@ -1,0 +1,124 @@
+
+@page
+@attribute [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("Login")]
+@model Esportify.Api.Pages.ConnexionModel
+
+@{
+    ViewData["Title"] = "Connexion - Esportify+";
+}
+
+<section class="container py-4"
+         aria-labelledby="connexion-title">
+
+    <div class="mx-auto" style="max-width: 640px;">
+
+        <header class="mb-4">
+
+            <p class="fw-semibold text-uppercase text-warning mb-2">
+                Espace membre
+            </p>
+
+            <h1 id="connexion-title" class="fw-bold">
+                Connexion à Esportify+
+            </h1>
+
+        </header>
+
+        <form method="post"
+              class="card shadow-sm">
+
+            <div class="card-body p-sm-5 p-4">
+
+                <!-- ERREURS GÉNÉRALES -->
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3"
+                     role="alert">
+                </div>
+
+                <!-- ADRESSE E-MAIL -->
+                <div class="mb-4">
+
+                    <label asp-for="Input.Email"
+                           class="form-label fw-semibold">
+                        Adresse e-mail
+                    </label>
+
+                    <input asp-for="Input.Email"
+                           type="email"
+                           autocomplete="username"
+                           required
+                           aria-describedby="Input_Email-error"
+                           aria-invalid="@(ViewData.ModelState["Input.Email"]?.Errors.Count > 0 ? "true" : null)"
+                           class="form-control" />
+
+                    <span id="Input_Email-error"
+                          asp-validation-for="Input.Email"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- MOT DE PASSE -->
+                <div class="mb-4">
+
+                    <label asp-for="Input.Password"
+                           class="form-label fw-semibold">
+                        Mot de passe
+                    </label>
+
+                    <input asp-for="Input.Password"
+                           type="password"
+                           autocomplete="current-password"
+                           required
+                           aria-describedby="Input_Password-error"
+                           aria-invalid="@(ViewData.ModelState["Input.Password"]?.Errors.Count > 0 ? "true" : null)"
+                           class="form-control" />
+
+                    <span id="Input_Password-error"
+                          asp-validation-for="Input.Password"
+                          class="text-danger small">
+                    </span>
+
+                </div>
+
+                <!-- CONNEXION -->
+                        <div class="mb-3">
+            <a asp-page="/MotDePasseOublie"
+               class="link-warning text-decoration-underline">
+                Mot de passe oublié ?
+            </a>
+        </div>
+
+<button type="submit"
+                        class="btn btn-primary px-4 py-2">
+                    Se connecter
+                </button>
+
+            </div>
+
+        </form>
+
+        <!-- LIENS DU COMPTE -->
+        <div class="mt-4">
+
+            <p class="mb-3">
+                Pas encore de compte ?
+
+                <a asp-page="/Inscription"
+                   class="fw-semibold link-warning text-decoration-underline">
+                    Créer un compte
+                </a>
+            </p>
+
+            <p class="mb-0">
+                <a asp-page="/RenvoyerConfirmation"
+                   class="fw-semibold link-warning text-decoration-underline">
+                    Renvoyer l'e-mail de confirmation
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</section>

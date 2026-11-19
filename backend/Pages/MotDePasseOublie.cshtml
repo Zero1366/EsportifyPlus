@@ -1,0 +1,46 @@
+﻿@page
+@attribute [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("password-reset-request")]
+@model Esportify.Api.Pages.MotDePasseOublieModel
+@{
+    ViewData["Title"] = "Mot de passe oublié";
+}
+
+<section class="container py-4" aria-labelledby="forgot-title">
+    <div class="card mx-auto shadow-sm" style="max-width: 640px;">
+        <div class="card-body p-sm-5 p-4">
+            <p class="fw-semibold text-uppercase text-warning mb-2">Compte Esportify+</p>
+            <h1 id="forgot-title" class="h2 fw-bold mb-3">Mot de passe oublié ?</h1>
+
+            @if (Model.Submitted)
+            {
+                <output class="alert alert-info d-block" aria-live="polite" aria-atomic="true">
+                    Si un compte confirmé correspond à cette adresse et si l'envoi
+                    est disponible, un lien de réinitialisation sera envoyé.
+                </output>
+                <p class="text-body-secondary">Pensez à vérifier vos courriers indésirables.</p>
+            }
+            else
+            {
+                <p class="text-body-secondary">
+                    Indiquez votre adresse e-mail pour recevoir un lien de réinitialisation.
+                </p>
+                <form method="post" asp-antiforgery="true">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                    <div class="mb-4">
+                        <label asp-for="Input.Email" class="form-label fw-semibold">Adresse e-mail</label>
+                        <input asp-for="Input.Email" type="email" autocomplete="email"
+                               maxlength="256" required class="form-control" />
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Envoyer le lien</button>
+                </form>
+            }
+
+            <p class="mt-4 mb-0">
+                <a asp-page="/Connexion" class="fw-semibold link-warning text-decoration-underline">
+                    Retour à la connexion
+                </a>
+            </p>
+        </div>
+    </div>
+</section>

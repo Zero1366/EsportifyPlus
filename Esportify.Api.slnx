@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/backend/" />
+  <Project Path="backend/Esportify.Api.csproj" />
+  <Project Path="Esportify.Api.Tests/Esportify.Api.Tests.csproj" />
+</Solution>

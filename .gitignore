@@ -1,0 +1,208 @@
+/node_modules/
+/dist/
+.env
+.env.*
+!.env.example
+**/secrets.json
+*.csproj.user
+
+# Generated files
+**/node_modules/
+**/dist/
+**/bin/
+**/obj/
+.vs/
+**/.vs/
+*.log
+*.db
+*.db-wal
+*.db-shm
+
+backend/database/*.db-wal
+backend/database/*.db-shm
+
+# Visual Studio / .NET
+.vs/
+.vscode/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.csproj.user
+
+# Node.js et fichiers generes
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Sauvegardes et fichiers temporaires
+*.bak
+*.backup
+*.tmp
+*.log
+
+# Certificats et cles privees
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Bases de donnees locales
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+**/Sauvegardes_PostgreSQL/
+
+# Configuration potentiellement sensible
+**/secrets.json
+**/appsettings.json
+**/appsettings.Production.json
+**/appsettings.Testing.json
+
+# Outils et captures locaux
+Capture/
+Outil De Capture/
+
+# Visual Studio / .NET
+.vs/
+.vscode/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.csproj.user
+
+# Node.js et fichiers generes
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
+# Sauvegardes et fichiers temporaires
+*.bak
+*.backup
+*.tmp
+*.log
+
+# Certificats et cles privees
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Bases de donnees locales
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+**/Sauvegardes_PostgreSQL/
+
+# Configuration potentiellement sensible
+**/secrets.json
+**/appsettings.json
+**/appsettings.Production.json
+**/appsettings.Testing.json
+
+# Outils et captures locaux
+Capture/
+Outil De Capture/
+
+# Archives documentaires historiques locales
+/Documents/03_Validation_Technique/Rapports_Backend_Historiques/
+/Documents/03_Validation_Technique/Scripts_SQL_Historiques/
+/Documents/04_Examen_DWWM/04_Ressources_Potentiellement_Utiles/
+
+# Inventaires et audits locaux
+**/Audit_Git_Local.txt
+**/Fichiers_A_Publier.txt
+
+# Archives et sauvegardes locales
+*.zip
+*.7z
+*.rar
+*.bak
+*.backup
+
+# Rapports de tests volumineux
+**/resultats_tests.txt
+**/resultats-tests.txt
+
+# Anciennes archives techniques
+/Documents/03_Validation_Technique/Archives_Audits/
+/Documents/03_Validation_Technique/Archives_Sources_Historiques/
+/Documents/03_Validation_Technique/Mesures_V4/
+/Documents/03_Validation_Technique/V2_V3_Historique/
+
+# Fichiers generes par Sass
+*.css.map
+
+
+# Archives et sauvegardes locales
+*.zip
+*.7z
+*.rar
+*.bak
+*.backup
+
+# Rapports de tests volumineux
+**/resultats_tests.txt
+**/resultats-tests.txt
+
+# Anciennes archives techniques
+/Documents/03_Validation_Technique/Archives_Audits/
+/Documents/03_Validation_Technique/Archives_Sources_Historiques/
+/Documents/03_Validation_Technique/Mesures_V4/
+/Documents/03_Validation_Technique/V2_V3_Historique/
+
+# Fichiers generes par Sass
+*.css.map
+
+
+# Archives et sauvegardes locales
+*.zip
+*.7z
+*.rar
+*.bak
+*.backup
+
+# Rapports de tests volumineux
+**/resultats_tests.txt
+**/resultats-tests.txt
+
+# Anciennes archives techniques
+/Documents/03_Validation_Technique/Archives_Audits/
+/Documents/03_Validation_Technique/Archives_Sources_Historiques/
+/Documents/03_Validation_Technique/Mesures_V4/
+/Documents/03_Validation_Technique/V2_V3_Historique/
+
+# Fichiers generes par Sass
+*.css.map
+
+# Configuration de developpement locale
+**/appsettings.Development.json
+**/appsettings.*.local.json
+
+# Anciens scripts de migration
+/Documents/03_Validation_Technique/Scripts_Historiques/
+
+# Resultats generes automatiquement par les tests
+**/TestResults/
+*.trx
+coverage.cobertura.xml
+coverage.opencover.xml
+*.coverage
+*.coveragexml
+
+# Resultats generes automatiquement par les tests
+**/TestResults/
+*.trx
+coverage.cobertura.xml
+coverage.opencover.xml
+*.coverage
+*.coveragexml

@@ -1,0 +1,6 @@
+@Esportify.Api_HostAddress = http://localhost:5041
+
+GET {{Esportify.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,1353 @@
+@page
+@model Esportify.Api.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Accueil";
+
+    var totalAVenir =
+        Model.TournoisAVenir.Count +
+        Model.EvenementsAVenir.Count;
+
+    var totalArchives =
+        Model.TournoisArchives.Count +
+        Model.EvenementsArchives.Count;
+
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole("Admin");
+}
+
+<!-- =====================================
+     1. BANNIÈRE ESPORTIFY+
+     ===================================== -->
+
+<section class="hero es-home-hero rounded-4"
+         aria-labelledby="welcome-title">
+
+    <div class="row align-items-center g-2">
+        <div class="col-12 col-lg-8">
+
+            <p class="eyebrow small fw-bold text-uppercase">
+                Plateforme e-sport communautaire
+            </p>
+
+            <h1 id="welcome-title" class="fs-2 fw-bold">
+                Bienvenue sur Esportify+
+            </h1>
+
+            @if (isAdmin)
+            {
+                <p class="fw-semibold text-warning mt-2 mb-2">
+                    Bienvenue Admin
+                </p>
+            }
+            else if (signedIn)
+            {
+                <p class="fw-semibold text-warning mt-2 mb-2">
+                    @($"Bienvenue, {Model.PlayerDisplayName}!")
+                </p>
+            }
+
+            <p class="es-home-hero__intro">
+                Découvrez les compétitions, retrouvez les résultats
+                et partagez votre passion du jeu vidéo avec la communauté.
+            </p>
+
+            @if (signedIn)
+            {
+                <div class="actions d-flex flex-wrap gap-2">
+                    <a asp-page="/Tournois"
+                       class="btn es-home-hero__button--primary fw-bold px-3 py-2">
+                        Explorer les tournois
+                    </a>
+
+                    <a asp-page="/Evenements"
+                       class="btn es-home-hero__button--outline fw-bold px-3 py-2">
+                        Voir les événements
+                    </a>
+                </div>
+            }
+
+        </div>
+
+        <div class="col-12 col-lg-4 text-center es-home-hero__art">
+            <div class="es-home-hero__trophy d-inline-flex align-items-center justify-content-center rounded-circle">
+                <svg width="74"
+                     height="74"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.3"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true"
+                     focusable="false">
+                    <path d="M8 21h8M12 17v4" />
+                    <path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" />
+                    <path d="M7 6H4v2a4 4 0 0 0 4 4" />
+                    <path d="M17 6h3v2a4 4 0 0 1-4 4" />
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     2. INVITATION À L'INSCRIPTION
+     ===================================== -->
+
+@if (!signedIn)
+{
+    <section class="rounded-4 border border-secondary-subtle bg-body-tertiary mt-3 p-3"
+             aria-labelledby="visitor-title">
+
+        <div class="row align-items-center g-3">
+            <div class="col-12 col-lg-8">
+                <h2 id="visitor-title"
+                    class="fs-5 fw-bold text-body mb-2">
+                    Rejoignez la communauté Esportify+
+                </h2>
+
+                <p class="text-body-secondary mb-0">
+                    Consultez les compétitions en cours, les événements
+                    et les résultats depuis l'accueil.
+                    Créez un compte pour rejoindre les compétitions
+                    et participer.
+                </p>
+            </div>
+
+            <div class="col-12 col-lg-4">
+                <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+                    <a asp-page="/Inscription"
+                       class="btn btn-primary fw-bold px-4">
+                        S'inscrire
+                    </a>
+
+                    <a asp-page="/Connexion"
+                       class="btn btn-outline-primary px-4">
+                        Connexion
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<!-- =====================================
+     3. DERNIER TOURNOI EN COURS
+     ===================================== -->
+
+<section aria-labelledby="current-tournament-title">
+
+    <h2 id="current-tournament-title"
+        class="fs-3 fw-bold text-body mb-3">
+        Dernier tournoi en cours
+    </h2>
+
+    @if (Model.DernierTournoiEnCours is { } tournoiEnCours)
+    {
+        <article class="es-card">
+            <span class="small fw-bold text-warning text-uppercase">
+                Tournoi en cours
+            </span>
+
+            <h3 class="fs-5 fw-bold text-body mt-3">
+                @tournoiEnCours.Name
+            </h3>
+
+            <p class="text-body-secondary mt-2">
+                @tournoiEnCours.Description
+            </p>
+
+            <p class="small fw-semibold text-warning mt-3 mb-0">
+                Début le
+                <time datetime="@tournoiEnCours.StartDate.ToString("o")">
+                    @tournoiEnCours.StartDate.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                </time>
+            </p>
+        </article>
+    }
+    else
+    {
+        <div class="rounded-3 border border-secondary-subtle bg-body-tertiary p-3">
+            <p class="text-body-secondary mb-0">
+                Aucun tournoi en cours actuellement.
+            </p>
+        </div>
+    }
+</section>
+
+<!-- =====================================
+     4. GESTION DES TOURNOIS
+     ===================================== -->
+
+@if (signedIn && Model.TournoisAGerer.Count > 0)
+{
+    <section class="es-home-tournament-management rounded-4 border border-secondary-subtle bg-body-tertiary p-3 p-md-4"
+             aria-labelledby="home-management-title"
+             data-home-tournament-management>
+
+        <div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-3">
+            <div>
+                <p class="small fw-bold text-uppercase text-warning mb-2">
+                    Espace personnel
+                </p>
+
+                <h2 id="home-management-title"
+                    class="fs-4 fw-bold text-body mb-1">
+                    Gestion de mes tournois
+                </h2>
+
+                <p class="small text-body-secondary mb-0">
+                    Modifiez ou annulez vos compétitions
+                    avant leur verrouillage.
+                </p>
+            </div>
+
+            <span class="small text-body-secondary">
+                @Model.TournoisAGerer.Count tournoi(s) à gérer
+            </span>
+        </div>
+
+        <output class="small fw-semibold text-warning d-block mb-2"
+                data-home-management-status
+                aria-live="polite"
+                aria-atomic="true"></output>
+
+        <div class="row g-3">
+
+            @foreach (var tournoi in Model.TournoisAGerer)
+            {
+                var managementStart = tournoi.IsQuickMode
+                    ? tournoi.QuickStartDate!.Value
+                    : tournoi.StartDate;
+
+                var lockMinutes = tournoi.IsQuickMode ? 1 : 3;
+                var lockAt = managementStart.AddMinutes(-lockMinutes);
+                var formId = $"home-tournament-edit-{tournoi.Id}";
+
+                <div class="col-12 col-lg-6">
+                    <article class="es-card h-100 d-flex flex-column"
+                             data-home-management-card
+                             data-tournament-id="@tournoi.Id"
+                             data-is-quick="@(tournoi.IsQuickMode ? "true" : "false")"
+                             data-lock-at="@lockAt.ToString("o")">
+
+                        <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+
+                            <div>
+                                <p class="small fw-bold text-uppercase text-warning mb-1">
+                                    @(tournoi.IsOfficial ? "Officiel" : "Communautaire")
+
+                                    @if (tournoi.IsQuickMode)
+                                    {
+                                        <span>· Mode rapide</span>
+                                    }
+                                </p>
+
+                                <h3 class="fs-5 fw-bold text-body text-break mb-0">
+                                    @tournoi.Name
+                                </h3>
+                            </div>
+
+                            <span class="small fw-semibold text-warning"
+                                  data-management-state>
+                                Modifiable
+                            </span>
+                        </div>
+
+                        <p class="small text-body-secondary mt-2 mb-2 text-break">
+                            @tournoi.Description
+                        </p>
+
+                        <p class="small text-body-secondary mb-3">
+                            @(tournoi.IsQuickMode ? "Lancement prévu" : "Début prévu") :
+
+                            <time datetime="@managementStart.ToString("o")">
+                                @managementStart.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                            </time>
+                        </p>
+
+                        <!-- CHRONOMÈTRE LOCAL -->
+
+                        <div class="rounded-3 border border-secondary-subtle bg-body-secondary p-3 mb-3"
+                             data-management-timer-panel>
+
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <div>
+                                    <span class="d-block small text-body-secondary mb-1">
+                                        Temps avant verrouillage
+                                    </span>
+
+                                    <strong class="fs-4 fw-bold text-warning font-monospace"
+                                            data-management-countdown
+                                            aria-live="off">
+                                        --:--:--
+                                    </strong>
+                                </div>
+
+                                <svg width="28"
+                                     height="28"
+                                     viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8"
+                                     stroke-linecap="round"
+                                     stroke-linejoin="round"
+                                     class="text-warning flex-shrink-0"
+                                     aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 7v5l3 2" />
+                                </svg>
+                            </div>
+
+                            <p class="small text-body-secondary mt-2 mb-0">
+                                Modification et suppression verrouillées
+                                @lockMinutes minute(s) avant le lancement.
+                            </p>
+                        </div>
+
+                        <!-- ACTIONS -->
+
+                        <div class="d-flex flex-wrap gap-2 mt-auto"
+                             data-management-actions>
+
+                            <button type="button"
+                                    class="btn btn-outline-primary"
+                                    data-home-edit-toggle
+                                    aria-expanded="false"
+                                    aria-controls="@formId">
+                                Modifier
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary"
+                                     data-archive-visibility
+                                     data-endpoint="/api/tournaments/@tournoi.Id/visibility"
+                                     data-visible="@(tournoi.IsVisible ? "true" : "false")">
+                                 @(tournoi.IsVisible ? "Masquer" : "Afficher")
+                             </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-warning"
+                                    data-home-tournament-delete
+                                    data-endpoint="/api/tournaments/@tournoi.Id">
+                                Supprimer
+                            </button>
+                        </div>
+
+                        <!-- FORMULAIRE DE MODIFICATION -->
+
+                        <form id="@formId"
+                              method="post"
+                              class="mt-3 pt-3 border-top border-secondary-subtle"
+                              data-home-tournament-edit
+                              data-endpoint="/api/tournaments/@tournoi.Id"
+                              data-is-quick="@(tournoi.IsQuickMode ? "true" : "false")"
+                              hidden>
+
+                            @Html.AntiForgeryToken()
+
+                            <div class="d-grid gap-3">
+
+                                <h4 class="fs-6 fw-bold text-body mb-0">
+                                    Modifier le tournoi
+                                </h4>
+
+                                <label class="d-grid small fw-semibold text-body gap-2">
+                                    Nom du tournoi
+
+                                    <input class="form-control"
+                                           name="Name"
+                                           value="@tournoi.Name"
+                                           minlength="3"
+                                           maxlength="100"
+                                           required />
+                                </label>
+
+                                <label class="d-grid small fw-semibold text-body gap-2">
+                                    Description
+
+                                    <textarea class="form-control"
+                                              name="Description"
+                                              rows="3"
+                                              minlength="10"
+                                              maxlength="1000"
+                                              required>@tournoi.Description</textarea>
+                                </label>
+
+                                <div class="row g-3">
+
+                                    <label class="col-12 col-sm-6 d-grid small fw-semibold text-body gap-2">
+                                        @(tournoi.IsQuickMode ? "Date de lancement" : "Date de début")
+
+                                        <input class="form-control"
+                                               type="datetime-local"
+                                               name="StartDate"
+                                               value="@managementStart.ToLocalTime().ToString("yyyy-MM-ddTHH:mm")"
+                                               required />
+                                    </label>
+
+                                    <label class="col-12 col-sm-6 d-grid small fw-semibold text-body gap-2">
+                                        Capacité
+
+                                        <input class="form-control"
+                                               type="number"
+                                               name="MaxPlayers"
+                                               min="2"
+                                               max="128"
+                                               step="1"
+                                               value="@tournoi.MaxPlayers"
+                                               required />
+                                    </label>
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="submit"
+                                            class="btn btn-primary"
+                                            data-home-save>
+                                        Enregistrer
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-outline-secondary"
+                                            data-home-edit-cancel>
+                                        Annuler
+                                    </button>
+                                </div>
+
+                                <output class="small text-body-secondary"
+                                        data-home-edit-status
+                                        aria-live="polite"></output>
+                            </div>
+                        </form>
+
+                        <!-- JETON CSRF POUR DELETE -->
+
+                        <form method="post"
+                              data-home-delete-token
+                              hidden>
+                            @Html.AntiForgeryToken()
+                        </form>
+
+                    </article>
+                </div>
+            }
+        </div>
+    </section>
+}
+
+<!-- =====================================
+     5. MESSAGES ADMINISTRATEUR
+     ===================================== -->
+
+@if (isAdmin)
+{
+    <output id="admin-status"
+            class="d-block small fw-semibold text-warning"
+            aria-live="polite"
+            aria-atomic="true"></output>
+}
+
+<!-- =====================================
+     6. TOURNOIS ET ÉVÉNEMENTS
+     ===================================== -->
+
+<section aria-labelledby="news-title">
+
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+        <div>
+            <p class="small fw-bold text-uppercase text-warning mb-2">
+                La vie de l'arène
+            </p>
+
+            <h2 id="news-title"
+                class="fs-3 fw-bold text-body mb-0">
+                Tournois et événements
+            </h2>
+        </div>
+    </div>
+
+    <!-- =====================================
+         6.1 COMPÉTITIONS À VENIR
+         ===================================== -->
+
+    <details class="rounded-4 border border-secondary-subtle bg-body-tertiary"
+             open>
+
+        <summary class="fs-5 fw-bold text-body">
+            Compétitions à venir
+
+            <span class="small fw-normal text-body-secondary ms-2">
+                (@totalAVenir)
+            </span>
+        </summary>
+
+        @if (totalAVenir == 0)
+        {
+            <div class="rounded-3 bg-body-secondary">
+                <p class="text-body-secondary @(signedIn ? "mb-2" : "mb-0")">
+                    Aucune compétition à venir pour le moment.
+                </p>
+
+                @if (signedIn)
+                {
+                    <a asp-page="/Tournois"
+                       class="btn btn-outline-primary">
+                        Découvrir les tournois
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <ul class="list-unstyled row g-3 mt-2 mb-0">
+
+                <!-- TOURNOIS À VENIR -->
+
+                @foreach (var tournoi in Model.TournoisAVenir)
+                {
+                    <li class="col-12 col-lg-6">
+
+                        <article class="es-card h-100 d-flex flex-column">
+                            <span class="small fw-bold text-warning text-uppercase">
+                                Tournoi à venir
+                            </span>
+
+                            <h3 class="fs-5 fw-bold text-body mt-3">
+                                @tournoi.Name
+                            </h3>
+
+                            <p class="text-body-secondary mt-2">
+                                @tournoi.Description
+                            </p>
+
+                            <div class="mt-auto pt-3">
+                                <p class="small fw-semibold text-warning mb-2">
+                                    @(tournoi.IsQuickMode ? "Fin prévue le" : "Début le")
+
+                                    <time datetime="@tournoi.StartDate.ToString("o")">
+                                        @tournoi.StartDate.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                                    </time>
+                                </p>
+
+                                @if (tournoi.IsQuickMode && tournoi.QuickStartDate.HasValue)
+                                {
+                                    <p class="small text-body-secondary mb-2">
+                                        Lancement de la simulation :
+
+                                        <time datetime="@tournoi.QuickStartDate.Value.ToString("o")">
+                                            @tournoi.QuickStartDate.Value.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                                        </time>
+                                    </p>
+                                }
+
+                                <p class="small text-body-secondary mb-3">
+                                    @tournoi.MaxPlayers places au maximum
+                                </p>
+
+                                @if (signedIn)
+                                {
+                                    <a asp-page="/Tournois"
+                                       class="btn btn-outline-primary">
+                                        Consulter le tournoi
+                                    </a>
+                                }
+                            </div>
+                        </article>
+                    </li>
+                }
+
+                <!-- ÉVÉNEMENTS À VENIR -->
+
+                @foreach (var evenement in Model.EvenementsAVenir)
+                {
+                    <li class="col-12 col-lg-6">
+
+                        <article class="es-card h-100 d-flex flex-column">
+                            <span class="small fw-bold text-warning text-uppercase">
+                                Événement à venir
+                            </span>
+
+                            <h3 class="fs-5 fw-bold text-body mt-3">
+                                @evenement.Name
+                            </h3>
+
+                            <p class="text-body-secondary mt-2">
+                                @evenement.Description
+                            </p>
+
+                            <p class="small fw-semibold text-warning mt-3">
+                                Début le
+
+                                <time datetime="@evenement.StartDate.ToString("o")">
+                                    @evenement.StartDate.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                                </time>
+                            </p>
+
+                            @if (evenement.IsSimulated)
+                            {
+                                <p class="small text-body-secondary mt-2">
+                                    Simulation fictive programmée
+                                </p>
+                            }
+
+                            @if (evenement.Category ==
+                                Esportify.Api.Models.CommunityEventCategory.Charity &&
+                                evenement.IsSimulated)
+                            {
+                                <p class="small text-body-secondary mt-2">
+                                    Objectif fictif :
+                                    @evenement.DonationGoal.ToString("N2") €
+                                </p>
+                            }
+
+                            <div class="mt-auto pt-3">
+                                @if (signedIn)
+                                {
+                                    <a asp-page="/Evenements"
+                                       class="btn btn-outline-primary">
+                                        Consulter l'événement
+                                    </a>
+                                }
+                            </div>
+                        </article>
+                    </li>
+                }
+            </ul>
+        }
+    </details>
+
+    <!-- =====================================
+         6.2 ÉVÉNEMENTS EN COURS
+         ===================================== -->
+
+    @if (Model.EvenementsEnCours.Count > 0)
+    {
+        <details class="rounded-4 border border-secondary-subtle bg-body-tertiary"
+                 open>
+
+            <summary class="fs-5 fw-bold text-body">
+                Événements en cours
+
+                <span class="small fw-normal text-body-secondary ms-2">
+                    (@Model.EvenementsEnCours.Count)
+                </span>
+            </summary>
+
+            <ul class="list-unstyled row g-3 mt-2 mb-0">
+
+                @foreach (var evenement in Model.EvenementsEnCours)
+                {
+                    <li class="col-12 col-lg-6">
+
+                        <article class="es-card h-100">
+
+                            <span class="small fw-bold text-warning text-uppercase">
+                                En cours
+                            </span>
+
+                            <h3 class="fs-5 fw-bold text-body mt-3">
+                                @evenement.Name
+                            </h3>
+
+                            <p class="text-body-secondary mt-2">
+                                @evenement.Description
+                            </p>
+
+                            <p class="small text-body-secondary mt-3">
+                                Fin prévue le
+
+                                <time datetime="@evenement.EndDate.ToString("o")">
+                                    @evenement.EndDate.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                                </time>
+                            </p>
+
+                            @if (evenement.IsSimulated)
+                            {
+                                <div class="rounded-3 border border-secondary-subtle bg-body-secondary mt-3 p-3">
+                                    <h4 class="fs-6 fw-semibold text-warning">
+                                        Simulation fictive en cours
+                                    </h4>
+
+                                    <dl class="d-grid small text-body mt-3 gap-3">
+
+                                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                                            <dt class="text-body-secondary">
+                                                Participants fictifs
+                                            </dt>
+
+                                            <dd class="fw-semibold mb-0">
+                                                @evenement.SimulatedPlayersCount
+                                            </dd>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between flex-wrap gap-2">
+                                            <dt class="text-body-secondary">
+                                                Parties fictives
+                                            </dt>
+
+                                            <dd class="fw-semibold mb-0">
+                                                @evenement.SimulatedGamesCount
+                                            </dd>
+                                        </div>
+
+                                        @if (evenement.Category ==
+                                            Esportify.Api.Models.CommunityEventCategory.Charity)
+                                        {
+                                            <div class="d-flex justify-content-between flex-wrap gap-2">
+                                                <dt class="text-body-secondary">
+                                                    Collecte fictive
+                                                </dt>
+
+                                                <dd class="fw-semibold mb-0">
+                                                    @evenement.SimulatedDonations.ToString("N2") €
+                                                    /
+                                                    @evenement.DonationGoal.ToString("N2") €
+                                                </dd>
+                                            </div>
+                                        }
+                                    </dl>
+                                </div>
+                            }
+
+                            @if (signedIn)
+                            {
+                                <a asp-page="/Evenements"
+                                   class="btn btn-outline-primary mt-3">
+                                    Suivre l'événement
+                                </a>
+                            }
+                        </article>
+                    </li>
+                }
+            </ul>
+        </details>
+    }
+
+    <!-- =====================================
+         6.3 ARCHIVES DES COMPÉTITIONS
+         ===================================== -->
+
+    <details class="rounded-4 border border-secondary-subtle bg-body-tertiary"
+             data-home-archives>
+
+        <summary class="fs-5 fw-bold text-body">
+            Archives des compétitions
+
+            <span class="small fw-normal text-body-secondary ms-2">
+                (@totalArchives)
+            </span>
+        </summary>
+
+        @if (totalArchives == 0)
+        {
+            <div class="rounded-3 bg-body-secondary">
+                <p class="text-body-secondary mb-0">
+                    Aucun résultat archivé pour le moment.
+                </p>
+            </div>
+        }
+        else
+        {
+            <ul class="list-unstyled row g-3 mt-2 mb-0">
+
+                <!-- ARCHIVES DES TOURNOIS -->
+
+                @foreach (var tournoi in Model.TournoisArchives)
+                {
+                    <li class="col-12">
+                        <article class="es-card">
+
+                            <div class="d-flex align-items-start justify-content-between flex-wrap gap-2">
+                                <div>
+                                    <span class="small fw-bold text-warning text-uppercase">
+                                        Tournoi terminé
+                                    </span>
+
+                                    <h3 class="fs-5 fw-bold text-body mt-2">
+                                        @tournoi.Name
+                                    </h3>
+                                </div>
+
+                                @if (tournoi.IsSimulated)
+                                {
+                                    <span class="es-badge">
+                                        Simulation
+                                    </span>
+                                }
+                            </div>
+
+                            <p class="small text-body-secondary mt-3">
+                                @(tournoi.IsSimulated
+                                    ? "Résultat simulé généré le"
+                                    : "Résultat enregistré le")
+
+                                <time datetime="@tournoi.CompletedAt?.ToString("o")">
+                                    @tournoi.CompletedAt?.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                                </time>
+                            </p>
+
+                            <!-- SCORE FINAL -->
+
+                            <div class="rounded-3 border border-secondary-subtle bg-body-secondary mt-3 p-3">
+                                <h4 class="fs-6 fw-semibold text-warning mb-2">
+                                    Score final
+                                </h4>
+
+                                <div class="table-responsive mt-2">
+                                    <table class="table table-sm table-bordered align-middle mb-0">
+
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" class="px-3 py-3">
+                                                    Équipe
+                                                </th>
+
+                                                <th scope="col"
+                                                    class="px-3 py-3 text-end">
+                                                    Score
+                                                </th>
+                                            </tr>
+                                        </thead>
+
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-semibold px-3 py-3">
+                                                    @tournoi.TeamOneName
+                                                </td>
+
+                                                <td class="fs-5 fw-bold px-3 py-3 text-end">
+                                                    @tournoi.TeamOneScore
+                                                </td>
+                                            </tr>
+
+                                            <tr>
+                                                <td class="fw-semibold px-3 py-3">
+                                                    @tournoi.TeamTwoName
+                                                </td>
+
+                                                <td class="fs-5 fw-bold px-3 py-3 text-end">
+                                                    @tournoi.TeamTwoScore
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- STATISTIQUES COMPLÉMENTAIRES -->
+
+                            @if (tournoi.MatchDurationMinutes.HasValue ||
+                                 !string.IsNullOrWhiteSpace(tournoi.MvpPlayerName) ||
+                                 tournoi.RoundsPlayed.HasValue)
+                            {
+                                <details class="rounded-3 border border-secondary-subtle bg-body-secondary mt-3 p-3">
+
+                                    <summary class="fw-semibold text-warning py-2">
+                                        Voir les statistiques complémentaires
+                                    </summary>
+
+                                    <div class="mt-3">
+                                        <h4 class="fs-6 fw-bold text-body mb-3">
+                                            Performances du match
+                                        </h4>
+
+                                        <dl class="d-grid small text-body gap-3">
+
+                                            @if (tournoi.MatchDurationMinutes.HasValue)
+                                            {
+                                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                                    <dt class="text-body-secondary">
+                                                        Durée du match
+                                                    </dt>
+
+                                                    <dd class="fw-semibold mb-0">
+                                                        @tournoi.MatchDurationMinutes.Value min
+                                                    </dd>
+                                                </div>
+                                            }
+
+                                            @if (!string.IsNullOrWhiteSpace(tournoi.MvpPlayerName))
+                                            {
+                                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                                    <dt class="text-body-secondary">
+                                                        Meilleur joueur (MVP)
+                                                    </dt>
+
+                                                    <dd class="fw-semibold mb-0">
+                                                        @tournoi.MvpPlayerName
+                                                    </dd>
+                                                </div>
+                                            }
+
+                                            @if (tournoi.RoundsPlayed.HasValue)
+                                            {
+                                                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                                    <dt class="text-body-secondary">
+                                                        Manches jouées
+                                                    </dt>
+
+                                                    <dd class="fw-semibold mb-0">
+                                                        @tournoi.RoundsPlayed.Value
+                                                    </dd>
+                                                </div>
+                                            }
+                                        </dl>
+                                    </div>
+                                </details>
+                            }
+
+                            <!-- Les archives de tournois sont définitives. -->
+                        </article>
+                    </li>
+                }
+
+                <!-- ARCHIVES DES ÉVÉNEMENTS -->
+
+                @foreach (var evenement in Model.EvenementsArchives)
+                {
+                    var estCaritatif = evenement.Category ==
+                        Esportify.Api.Models.CommunityEventCategory.Charity;
+
+                    var hasReport =
+                        Model.RapportsEvenements.TryGetValue(
+                            evenement.Id, out var rapport);
+
+                    var hasHistory =
+                        Model.HistoriqueEvenements.TryGetValue(
+                            evenement.Id, out var activites) &&
+                        activites.Count > 0;
+
+                    <li class="col-12 col-lg-6">
+                        <article class="es-card es-home-archived-event d-flex flex-column">
+
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                <div>
+                                    <span class="small fw-bold text-warning text-uppercase">
+                                        &#10003; Événement terminé
+                                    </span>
+
+                                    <h3 class="fs-5 fw-bold text-body mt-2 text-break">
+                                        @evenement.Name
+                                    </h3>
+                                </div>
+
+                                @if (evenement.IsSimulated)
+                                {
+                                    <span class="es-badge">
+                                        Simulation fictive
+                                    </span>
+                                }
+                            </div>
+
+                            <p class="small text-body-secondary mt-2 mb-2">
+                                Clôturé le
+
+                                <time datetime="@evenement.CompletedAt?.ToString("o")">
+                                    @evenement.CompletedAt?.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                                </time>
+                            </p>
+
+                            @if (evenement.IsSimulated)
+                            {
+                                <div class="d-flex flex-wrap gap-3 small text-body mt-2">
+
+                                    <span>
+                                        <strong>@evenement.SimulatedPlayersCount</strong>
+                                        participants simulés
+                                    </span>
+
+                                    <span>
+                                        <strong>@evenement.SimulatedGamesCount</strong>
+                                        parties jouées (simulation)
+                                    </span>
+
+                                    @if (estCaritatif)
+                                    {
+                                        <span>
+                                            <strong>@evenement.SimulatedDonations.ToString("N2") €</strong>
+                                            de dons simulés
+                                        </span>
+                                    }
+                                </div>
+
+                                @if (estCaritatif && evenement.DonationGoal > 0)
+                                {
+                                    <p class="small text-body-secondary mt-2 mb-0">
+                                        Objectif de collecte simulé :
+                                        @evenement.DonationGoal.ToString("N2") € —
+                                        @(evenement.SimulatedDonations >= evenement.DonationGoal
+                                            ? "atteint" : "non atteint")
+                                    </p>
+                                }
+                            }
+
+                            <details id="event-report-@evenement.Id"
+                                     class="es-home-event-report rounded-3 border border-secondary-subtle bg-body-secondary mt-3 p-3">
+
+                                <summary class="fw-semibold text-warning py-2">
+                                    Rapport de clôture et historique
+                                </summary>
+
+                                <div class="pt-2">
+                                    <h4 class="fs-6 fw-semibold text-body mb-2">
+                                        Bilan de clôture
+                                    </h4>
+
+                                    @if (hasReport)
+                                    {
+                                        <p class="es-home-event-report__summary small text-break text-body mt-2 mb-0">
+                                            @rapport
+                                        </p>
+                                    }
+                                    else
+                                    {
+                                        <p class="small text-body-secondary mt-2 mb-0">
+                                            Aucun compte rendu de clôture enregistré.
+                                        </p>
+                                    }
+
+                                    @if (evenement.IsSimulated && hasHistory)
+                                    {
+                                        <details class="es-home-event-history border-top border-secondary-subtle mt-3 pt-3">
+
+                                            <summary class="small fw-semibold text-warning">
+                                                Historique des activités simulées
+                                                (@activites!.Count)
+                                            </summary>
+
+                                            <p class="small text-body-secondary mt-2 mb-2">
+                                                Activités classées de la plus
+                                                récente à la plus ancienne.
+                                            </p>
+
+                                            <ol class="es-home-event-history__list small text-body-secondary ps-3 mb-0">
+
+                                                @foreach (var activite in activites!)
+                                                {
+                                                    <li class="mb-2">
+                                                        <time datetime="@activite.OccurredAt.ToString("o")">
+                                                            @activite.OccurredAt.ToLocalTime().ToString("dd/MM/yyyy à HH:mm")
+                                                        </time>
+
+                                                        <span class="text-body text-break">
+                                                            — @activite.Description
+                                                        </span>
+                                                    </li>
+                                                }
+                                            </ol>
+                                        </details>
+                                    }
+                                </div>
+                            </details>
+
+                             <!-- Gestion et suppression dans l'espace personnel ci-dessous. -->
+                        </article>
+                    </li>
+                }
+            </ul>
+        }
+    </details>
+</section>
+
+<!-- =====================================
+     7. GESTION DES ARCHIVES
+     ===================================== -->
+
+@if (signedIn && (Model.ArchivesTournoisAGerer.Count > 0 || Model.ArchivesEvenementsAGerer.Count > 0))
+{
+    <section class="rounded-4 border border-secondary-subtle bg-body-tertiary p-3 p-md-4"
+             aria-labelledby="archive-management-title"
+             data-archive-management>
+        <h2 id="archive-management-title" class="fs-4 fw-bold text-body mb-2">
+            @(isAdmin ? "Gestion des archives" : "Gestion de mes archives")
+        </h2>
+        <p class="small text-body-secondary mb-3">
+            Masquer une archive la conserve en base. La suppression est définitive.
+            @(isAdmin ? "L'administration peut nettoyer toutes les archives." : "Vous ne pouvez supprimer que vos propres archives, dans la limite de trois suppressions par minute.")
+        </p>
+        <output class="small fw-semibold text-warning d-block mb-2"
+                data-archive-management-status aria-live="polite" aria-atomic="true"></output>
+        <details>
+            <summary class="fw-semibold text-warning py-2">
+                Gérer les archives (@(Model.ArchivesTournoisAGerer.Count + Model.ArchivesEvenementsAGerer.Count))
+            </summary>
+            <div class="row g-3 mt-2">
+                @foreach (var tournoi in Model.ArchivesTournoisAGerer)
+                {
+                    <div class="col-12 col-lg-6">
+                        <article class="es-card h-100 d-flex flex-column" data-archive-card>
+                            <p class="small text-warning text-uppercase fw-bold mb-1">Tournoi archivé</p>
+                            <h3 class="fs-6 fw-bold text-body text-break">@tournoi.Name</h3>
+                            <p class="small text-body-secondary">
+                                @(tournoi.IsVisible ? "Visible publiquement" : "Masqué au public")
+                            </p>
+                            <form method="post" class="d-flex flex-wrap gap-2 mt-auto" data-archive-action-form>
+                                @Html.AntiForgeryToken()
+                                <button type="button" class="btn btn-outline-secondary"
+                                        data-archive-visibility
+                                        data-endpoint="/api/tournaments/@tournoi.Id/visibility"
+                                        data-visible="@(tournoi.IsVisible ? "true" : "false")">
+                                    @(tournoi.IsVisible ? "Masquer" : "Afficher")
+                                </button>
+                                <button type="button" class="btn btn-outline-warning"
+                                        data-archive-delete
+                                        data-endpoint="/api/tournaments/@tournoi.Id/archive"
+                                        data-name="@tournoi.Name">
+                                    Supprimer définitivement
+                                </button>
+                            </form>
+                        </article>
+                    </div>
+                }
+                @foreach (var evenement in Model.ArchivesEvenementsAGerer)
+                {
+                    <div class="col-12 col-lg-6">
+                        <article class="es-card h-100 d-flex flex-column" data-archive-card>
+                            <p class="small text-warning text-uppercase fw-bold mb-1">Événement archivé</p>
+                            <h3 class="fs-6 fw-bold text-body text-break">@evenement.Name</h3>
+                            <p class="small text-body-secondary">
+                                @(evenement.IsVisible ? "Visible publiquement" : "Masqué au public")
+                            </p>
+                            <form method="post" class="d-flex flex-wrap gap-2 mt-auto" data-archive-action-form>
+                                @Html.AntiForgeryToken()
+                                <button type="button" class="btn btn-outline-secondary"
+                                        data-archive-visibility
+                                        data-endpoint="/api/community-events/@evenement.Id/visibility"
+                                        data-visible="@(evenement.IsVisible ? "true" : "false")">
+                                    @(evenement.IsVisible ? "Masquer" : "Afficher")
+                                </button>
+                                <button type="button" class="btn btn-outline-warning"
+                                        data-archive-delete
+                                        data-endpoint="/api/community-events/@evenement.Id/archive"
+                                        data-name="@evenement.Name">
+                                    Supprimer définitivement
+                                </button>
+                            </form>
+                        </article>
+                    </div>
+                }
+            </div>
+        </details>
+    </section>
+}
+
+<!-- =====================================
+     7. PRÉSENTATION DES ESPACES
+     ===================================== -->
+
+<section aria-labelledby="spaces-title">
+
+    <div>
+        <p class="small fw-bold text-uppercase text-warning mb-2">
+            Découvrir Esportify+
+        </p>
+
+        <h2 id="spaces-title"
+            class="fs-3 fw-bold text-body">
+            Une plateforme pour tous les passionnés
+        </h2>
+    </div>
+
+    <div class="row g-3">
+
+        <!-- COMMUNAUTÉ -->
+
+        <div class="col-12 col-md-4">
+            <article class="card-utilisateur es-card rounded-4 h-100">
+
+                <div>
+                    <svg width="32"
+                         height="32"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         class="text-warning"
+                         aria-hidden="true">
+                        <circle cx="9" cy="8" r="3" />
+                        <path d="M3 20v-2a6 6 0 0 1 12 0v2" />
+                        <path d="M17 9h4M19 7v4" />
+                    </svg>
+                </div>
+
+                <h3 class="fs-5 fw-bold text-body">
+                    Communauté
+                </h3>
+
+                <p class="text-body-secondary">
+                    Créez des rencontres amicales, participez aux tournois
+                    communautaires et découvrez les événements des joueurs.
+                </p>
+
+                @if (signedIn)
+                {
+                    <a asp-page="/Tournois"
+                       class="btn btn-outline-primary">
+                        Découvrir la communauté
+                    </a>
+                }
+            </article>
+        </div>
+
+        <!-- TOURNOIS -->
+
+        <div class="col-12 col-md-4">
+            <article class="card-tournois es-card rounded-4 h-100">
+
+                <div>
+                    <svg width="32"
+                         height="32"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         class="text-warning"
+                         aria-hidden="true">
+                        <path d="M8 21h8M12 17v4" />
+                        <path d="M7 4h10v6a5 5 0 0 1-10 0V4Z" />
+                        <path d="M7 6H4v2a4 4 0 0 0 4 4" />
+                        <path d="M17 6h3v2a4 4 0 0 1-4 4" />
+                    </svg>
+                </div>
+
+                <h3 class="fs-5 fw-bold text-body">
+                    Tournois
+                </h3>
+
+                <p class="text-body-secondary">
+                    Suivez les tournois officiels simulés,
+                    découvrez les compétitions et consultez leurs résultats.
+                </p>
+
+                @if (signedIn)
+                {
+                    <a asp-page="/Tournois"
+                       class="btn btn-outline-primary">
+                        Voir les tournois
+                    </a>
+                }
+            </article>
+        </div>
+
+        <!-- ADMINISTRATION -->
+
+        <div class="col-12 col-md-4">
+            <article class="card-administrateur es-card rounded-4 h-100">
+
+                <div>
+                    <svg width="32"
+                         height="32"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         class="text-warning"
+                         aria-hidden="true">
+                        <path d="M12 2 20 6v6c0 5-3 8-8 10-5-2-8-5-8-10V6z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg>
+                </div>
+
+                <h3 class="fs-5 fw-bold text-body">
+                    Administration
+                </h3>
+
+                <p class="text-body-secondary">
+                    Gestion sécurisée des comptes utilisateurs et des notes
+                    internes réservées aux administrateurs.
+                </p>
+
+                @if (isAdmin)
+                {
+                    <a asp-page="/Administration"
+                       class="btn btn-primary">
+                        Accéder à l'administration
+                    </a>
+                }
+                else
+                {
+                    <p class="small text-body-secondary mt-2 mb-0">
+                        Accès réservé aux administrateurs.
+                    </p>
+                }
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- =====================================
+     8. SCRIPTS
+     ===================================== -->
+
+@if (signedIn)
+{
+    <script src="~/js/archive-management.js"
+            asp-append-version="true"
+            defer></script>
+}
+
+@if (signedIn && Model.TournoisAGerer.Count > 0)
+{
+    <script src="~/js/home-tournament-management.js"
+            asp-append-version="true"
+            defer></script>
+}
+
+<script>
+    (() => {
+        const reports = [
+            ...document.querySelectorAll(".es-home-event-report")
+        ];
+
+        reports.forEach(report => {
+            report.addEventListener("toggle", () => {
+                if (!report.open) {
+                    return;
+                }
+
+                reports.forEach(other => {
+                    if (other !== report) {
+                        other.open = false;
+                    }
+                });
+            });
+        });
+
+        const eventId = new URLSearchParams(
+            window.location.search
+        ).get("eventReport");
+
+        if (!eventId || !/^[a-zA-Z0-9-]{1,64}$/.test(eventId)) {
+            return;
+        }
+
+        const report = document.getElementById(
+            `event-report-${eventId}`
+        );
+
+        const archiveSection = document.querySelector(
+            "details[data-home-archives]"
+        );
+
+        if (!report || !archiveSection) {
+            return;
+        }
+
+        archiveSection.open = true;
+        report.open = true;
+
+        requestAnimationFrame(() => {
+            report.scrollIntoView({
+                behavior: "auto",
+                block: "start"
+            });
+        });
+    })();
+</script>

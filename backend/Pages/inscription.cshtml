@@ -1,0 +1,144 @@
+@page
+@attribute [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("register")]
+@model Esportify.Api.Pages.InscriptionModel
+
+@{
+ViewData["Title"] = "Inscription";
+}
+
+<section class="container py-4"
+     aria-labelledby="inscription-title">
+<div class="mx-auto" style="max-width: 640px;">
+
+<!-- PRÉSENTATION -->
+<header class="mb-4">
+<p class="fw-semibold text-uppercase text-warning mb-2">
+Rejoindre la communauté
+</p>
+<h1 id="inscription-title" class="fw-bold mb-3">
+Créer un compte
+</h1>
+<p class="text-body-secondary">
+Choisissez votre pseudonyme pour participer aux tournois
+et aux événements communautaires d'Esportify+.
+Votre adresse e-mail servira à vous connecter.
+</p>
+</header>
+
+<!-- MESSAGE D'INSCRIPTION -->
+@if(!string.IsNullOrWhiteSpace(Model.RegistrationMessage)) {
+<div class="alert alert-info mb-4">
+<output class="d-block"
+    aria-live="polite"
+    aria-atomic="true">
+@Model.RegistrationMessage
+</output>
+<a asp-page="/RenvoyerConfirmation"
+class="d-inline-block fw-semibold text-decoration-underline mt-3">
+Renvoyer l'e-mail de confirmation
+</a>
+</div>
+}
+
+<!-- FORMULAIRE D'INSCRIPTION -->
+<form method="post"
+  asp-antiforgery="true"
+  class="card shadow-sm">
+<div class="card-body p-sm-5 p-4">
+
+<!-- ERREURS GÉNÉRALES -->
+<div asp-validation-summary="ModelOnly"
+ class="text-danger mb-3"
+ role="alert">
+</div>
+
+<!-- PSEUDONYME -->
+<div class="mb-4">
+<label asp-for="Input.DisplayName"
+   class="form-label fw-semibold">
+Pseudonyme
+</label>
+<input asp-for="Input.DisplayName"
+       autocomplete="nickname"
+       required
+       minlength="3"
+       maxlength="30"
+       aria-describedby="pseudo-help Input_DisplayName-error"
+       aria-invalid="@(ViewData.ModelState["Input.DisplayName"]?.Errors.Count > 0 ? "true" : null)"
+       class="form-control" />
+<p id="pseudo-help" class="form-text">
+Choisissez votre pseudo (3 à 30 caractères) :
+c'est le nom qui vous identifiera dans Esportify+.
+</p>
+<span id="Input_DisplayName-error"
+  asp-validation-for="Input.DisplayName"
+  class="text-danger small">
+</span>
+</div>
+
+<!-- ADRESSE E-MAIL -->
+<div class="mb-4">
+<label asp-for="Input.Email"
+   class="form-label fw-semibold">
+Adresse e-mail
+</label>
+<input asp-for="Input.Email"
+       type="email"
+       autocomplete="email"
+       inputmode="email"
+       required
+       maxlength="256"
+       aria-describedby="email-help Input_Email-error"
+       aria-invalid="@(ViewData.ModelState["Input.Email"]?.Errors.Count > 0 ? "true" : null)"
+       class="form-control" />
+<p id="email-help" class="form-text">
+Utilisée pour vous connecter et recevoir votre lien de confirmation.
+</p>
+<span id="Input_Email-error"
+  asp-validation-for="Input.Email"
+  class="text-danger small">
+</span>
+</div>
+
+<!-- MOT DE PASSE -->
+<div class="mb-4">
+<label asp-for="Input.Password"
+   class="form-label fw-semibold">
+Mot de passe
+</label>
+<input asp-for="Input.Password"
+       type="password"
+       autocomplete="new-password"
+       required
+       minlength="12"
+       aria-describedby="password-help Input_Password-error"
+       aria-invalid="@(ViewData.ModelState["Input.Password"]?.Errors.Count > 0 ? "true" : null)"
+       class="form-control" />
+<p id="password-help" class="form-text">
+Minimum 12 caractères, avec une majuscule,
+une minuscule, un chiffre et un caractère spécial.
+</p>
+<span id="Input_Password-error"
+  asp-validation-for="Input.Password"
+  class="text-danger small">
+</span>
+</div>
+
+<!-- VALIDATION -->
+<button type="submit"
+    class="btn btn-primary px-4 py-2">
+Créer mon compte
+</button>
+</div>
+</form>
+
+<!-- NAVIGATION -->
+<p class="mt-4 mb-0">
+Déjà inscrit ?
+<a asp-page="/Connexion"
+class="fw-semibold link-warning text-decoration-underline">
+Se connecter
+</a>
+</p>
+</div>
+</section>

@@ -1,0 +1,1374 @@
+@page
+@model Esportify.Api.Pages.TournoisModel
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Tournois";
+
+    var currentUserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+    var now = DateTime.UtcNow;
+    var actionDeadline = now.AddMinutes(5);
+
+    var isAdmin = User.IsInRole("Admin");
+    var isPlayer = User.IsInRole("Player");
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+}
+
+<!-- =====================================
+     PRÉSENTATION ET CHOIX DES COMPÉTITIONS
+     ===================================== -->
+
+<section class="rounded-4 border border-secondary-subtle bg-body-tertiary mb-3 p-3 p-md-4"
+         aria-labelledby="competitions-title">
+    <p class="small fw-bold text-warning text-uppercase mb-2">
+        Espace compétitions
+    </p>
+
+    <h1 id="competitions-title" class="fs-2 fw-bold text-body mb-3">
+        Participez aux compétitions Esportify+
+    </h1>
+
+    <p class="text-body-secondary mb-3">
+        Choisissez une catégorie ci-dessous : tournois officiels, tournois communautaires
+        ou matchs amicaux. Les simulations sont signalées comme fictives.
+    </p>
+
+    <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Rubrique de compétition">
+        <a asp-page="/Tournois" class="btn btn-primary" aria-current="page">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" class="me-1 align-text-bottom">
+                <path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z" />
+                <path d="M7 6H4v3a3 3 0 0 0 3 3M17 6h3v3a3 3 0 0 1-3 3" />
+            </svg> Tournois
+        </a>
+        <a asp-page="/Evenements" class="btn btn-outline-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" class="me-1 align-text-bottom">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M7 3v4M17 3v4M3 10h18" />
+            </svg> Événements
+        </a>
+    </nav>
+
+    <!-- Une seule catégorie visible à la fois quand JavaScript est disponible. -->
+    <nav class="d-flex flex-wrap gap-2" aria-label="Choisir le type de tournoi"
+         data-tournament-tabs data-default-tab="@(isAdmin ? "official" : "community")"
+         aria-label="Catégories de compétitions">
+        <button type="button" class="btn btn-outline-secondary"
+                data-tournament-tab="official" aria-controls="official-tournaments-panel">
+            Tournois officiels
+        </button>
+        <button type="button" class="btn btn-outline-secondary"
+                data-tournament-tab="community" aria-controls="community-tournaments-panel">
+            Tournois communautaires
+        </button>
+        <button type="button" class="btn btn-outline-secondary"
+                data-tournament-tab="friendly" aria-controls="friendly-matches-panel">
+            Matchs amicaux
+        </button>
+    </nav>
+</section>
+
+<!-- MESSAGES DES OPÉRATIONS -->
+
+<output id="community-tournament-status"
+        class="d-block small fw-semibold text-warning mb-4"
+        aria-live="polite"
+        aria-atomic="true"></output>
+
+<!-- =====================================
+     1. TOURNOIS OFFICIELS
+     ===================================== -->
+
+<section id="official-tournaments-panel" data-tournament-panel="official"
+         aria-labelledby="official-tournaments-title">
+
+    <h2 id="official-tournaments-title"
+        class="fs-3 fw-bold text-body mb-4">
+        Tournois officiels
+    </h2>
+
+    <p class="text-body-secondary mb-4">
+        Tournois gérés par l'administration. Les tournois classiques accueillent les inscriptions
+        des joueurs ; les simulations utilisent des participants fictifs et produisent un résultat automatique.
+    </p>
+
+    @if (isAdmin)
+    {
+        <form method="post"
+              class="rounded-3 border border-secondary-subtle bg-body-tertiary mb-4 p-3"
+              data-tournament-demo-immediate
+              data-endpoint="/api/tournaments/demo-immediate"
+              hidden>
+
+            @Html.AntiForgeryToken()
+
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                <div>
+                    <p class="fw-semibold text-body mb-1">
+                        Démonstration immédiate
+                    </p>
+                    <p class="small text-body-secondary mb-0">
+                        Crée un tournoi officiel fictif, génère son résultat
+                        et l'archive. Action réservée à l'administration.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn btn-outline-primary"
+                        data-tournament-demo-button>
+                    Tournoi immédiat (démo)
+                </button>
+            </div>
+
+            <output class="d-block small text-warning mt-2"
+                    data-tournament-demo-status
+                    aria-live="polite"
+                    aria-atomic="true"></output>
+        </form>
+    }
+
+    @if (!Model.Tournois.Any(t => t.IsOfficial))
+    {
+        <p class="rounded-3 border-secondary-subtle bg-body-tertiary text-body-secondary border p-4">
+            Aucun tournoi officiel disponible pour le moment.
+        </p>
+    }
+    else
+    {
+        <div class="row g-3 g-xl-4">
+
+            @foreach (var tournoi in Model.Tournois.Where(t => t.IsOfficial))
+            {
+                var registrationCount =
+                    Model.RegistrationCounts.GetValueOrDefault(tournoi.Id);
+
+                var isRegistered =
+                    Model.RegisteredTournamentIds.Contains(tournoi.Id);
+
+                var hasStarted = tournoi.StartDate <= now;
+                var isLocked = tournoi.StartDate <= actionDeadline;
+
+                var participantCount = tournoi.IsSimulated
+                    ? tournoi.SimulatedPlayersCount
+                    : registrationCount;
+
+                // Le mode rapide est identifié par le nom généré par l'API.
+                // Pas de migration, mais cet indicateur reste propre aux démos.
+                var isQuickDemo = tournoi.IsOfficial && tournoi.IsSimulated &&
+                    tournoi.Name == "Tournoi rapide (démonstration)";
+
+                <article class="col-12 col-lg-6 rounded-4 border border-secondary-subtle bg-body-tertiary p-3 p-md-4 h-100"
+                         data-tournament-card
+                         data-tournament-id="@tournoi.Id"
+                         data-tournament-simulated="@(tournoi.IsSimulated ? "true" : "false")"
+                         data-tournament-capacity="@tournoi.MaxPlayers">
+
+                    <h3 class="fs-4 fw-bold text-body text-break">
+                        @tournoi.Name
+                    </h3>
+                    @if (isQuickDemo)
+                    {
+                        <span class="badge rounded-pill text-bg-warning">Mode rapide · fictif</span>
+                    }
+
+                    <p class="small fw-semibold text-warning mt-2">
+                        @(tournoi.IsSimulated
+                            ? "Tournoi officiel · Simulation automatique"
+                            : "Tournoi officiel")
+                    </p>
+
+                    <p class="text-body-secondary mt-2 text-break">
+                        @tournoi.Description
+                    </p>
+
+                    <dl class="row row-cols-1 row-cols-sm-2 g-2 small mt-3 mb-2">
+                        <div class="col">
+                            <dt class="text-body-secondary">@(isQuickDemo ? "Résultat prévu" : "Début")</dt>
+                            <dd class="fw-semibold text-body mb-0">
+                                <time datetime="@tournoi.StartDate.ToString("o")">
+                                    @tournoi.StartDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                </time>
+                            </dd>
+                        </div>
+                        <div class="col">
+                            <dt class="text-body-secondary">
+                                @(tournoi.IsSimulated ? "Joueurs fictifs" : "Inscrits")
+                            </dt>
+                            <dd class="fw-semibold text-body mb-0">
+                                @if (tournoi.IsSimulated)
+                                {
+                                    <span data-simulated-count>@participantCount</span>
+                                }
+                                else
+                                {
+                                    <span data-registration-count>@participantCount</span>
+                                }
+                                / @tournoi.MaxPlayers
+                            </dd>
+                        </div>
+                    </dl>
+                    <div class="small text-body-secondary d-flex flex-wrap justify-content-between gap-2 mt-2">
+                        <span>@(tournoi.IsSimulated ? "Places fictives restantes :" : "Places restantes :")</span>
+                        <strong class="text-body" data-tournament-remaining>
+                            @Math.Max(0, tournoi.MaxPlayers - participantCount)
+                        </strong>
+                    </div>
+                    <progress class="w-100 mt-2"
+                              value="@Math.Min(participantCount, tournoi.MaxPlayers)"
+                              max="@tournoi.MaxPlayers"
+                              aria-label="Progression des places du tournoi"
+                              data-tournament-progress></progress>
+
+                    <!-- SIMULATION OFFICIELLE ET TOURNOI NON SIMULÉ -->
+
+                    @if (tournoi.IsSimulated)
+                    {
+                        @if (hasStarted)
+                        {
+                            <output class="d-block small fw-semibold text-warning mt-3">
+                                Tournoi commencé : résultat généré automatiquement à la fin de la simulation.
+                            </output>
+                        }
+                        else
+                        {
+                            <p class="small text-body-secondary mt-3">
+                                Les participants fictifs rejoignent
+                                progressivement ce tournoi.
+                                Le résultat sera généré automatiquement
+                                à l'échéance affichée.
+                            </p>
+                        }
+                    }
+                    else if (hasStarted)
+                    {
+                        <output class="d-block small fw-semibold text-warning mt-3">
+                            Tournoi commencé : inscriptions clôturées,
+                            résultat en attente.
+                        </output>
+                    }
+                    else if (isLocked)
+                    {
+                        <p class="small fw-semibold text-warning mt-3">
+                            Inscriptions clôturées : le tournoi débute
+                            dans moins de cinq minutes.
+                        </p>
+                    }
+                    else if (isPlayer && !isRegistered && participantCount >= tournoi.MaxPlayers)
+                    {
+                        <output class="d-block small fw-semibold text-warning mt-3" aria-live="polite">
+                            Tournoi complet : aucune place disponible pour le moment.
+                        </output>
+                    }
+                    else if (isPlayer)
+                    {
+                        <div class="d-flex align-items-center mt-4 flex-wrap gap-3">
+
+                            <form method="post"
+                                  data-api-action
+                                  data-method="POST"
+                                  data-endpoint="/api/tournaments/@(tournoi.Id)/registrations"
+                                  hidden="@(isRegistered ? "hidden" : null)">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 py-2">
+                                    S'inscrire
+                                </button>
+                            </form>
+
+                            <form method="post"
+                                  data-api-action
+                                  data-method="DELETE"
+                                  data-endpoint="/api/tournaments/@(tournoi.Id)/registrations"
+                                  hidden="@(!isRegistered ? "hidden" : null)">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-outline-secondary px-4 py-2">
+                                    Se désinscrire
+                                </button>
+                            </form>
+
+                            <p class="small text-body-secondary"
+                               data-action-status
+                               aria-live="polite"></p>
+                        </div>
+                    }
+                    else if (!isAuthenticated)
+                    {
+                        <p class="small text-body-secondary mt-3">
+                            <a asp-page="/Connexion"
+                               class="fw-semibold text-warning text-decoration-underline">
+                                Connectez-vous
+                            </a>
+                            pour participer.
+                        </p>
+                    }
+
+                    <!-- VALIDATION DES RÉSULTATS OFFICIELS NON SIMULÉS -->
+
+                    @if (isAdmin && hasStarted && !tournoi.IsSimulated)
+                    {
+                        <details class="border-top border-secondary-subtle mt-5 pt-3">
+
+                            <summary class="fw-semibold text-warning">
+                                Saisir le résultat officiel
+                            </summary>
+
+                            <form method="post"
+                                  class="d-grid mt-4 gap-3"
+                                  data-community-tournament-result
+                                  data-endpoint="/api/tournaments/@tournoi.Id/complete">
+
+                                @Html.AntiForgeryToken()
+
+                                <div class="row g-3">
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Première équipe
+
+                                        <input name="TeamOneName"
+                                               required
+                                               maxlength="100"
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Deuxième équipe
+
+                                        <input name="TeamTwoName"
+                                               required
+                                               maxlength="100"
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Score de la première équipe
+
+                                        <input name="TeamOneScore"
+                                               type="number"
+                                               min="0"
+                                               max="2147483647"
+                                               step="1"
+                                               required
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Score de la deuxième équipe
+
+                                        <input name="TeamTwoScore"
+                                               type="number"
+                                               min="0"
+                                               max="2147483647"
+                                               step="1"
+                                               required
+                                               class="form-control" />
+                                    </label>
+                                </div>
+
+                                <details class="rounded-3 border-secondary-subtle border p-4">
+
+                                    <summary class="small fw-semibold text-body">
+                                        Statistiques facultatives
+                                    </summary>
+
+                                    <div class="d-grid mt-4 gap-3">
+
+                                        <label class="d-grid small fw-semibold text-body gap-2">
+                                            Durée du match en minutes
+
+                                            <input name="MatchDurationMinutes"
+                                                   type="number"
+                                                   min="1"
+                                                   max="1440"
+                                                   step="1"
+                                                   class="form-control" />
+                                        </label>
+
+                                        <label class="d-grid small fw-semibold text-body gap-2">
+                                            MVP
+
+                                            <input name="MvpPlayerName"
+                                                   maxlength="100"
+                                                   class="form-control" />
+                                        </label>
+
+                                        <label class="d-grid small fw-semibold text-body gap-2">
+                                            Manches jouées
+
+                                            <input name="RoundsPlayed"
+                                                   type="number"
+                                                   min="1"
+                                                   max="1000"
+                                                   step="1"
+                                                   class="form-control" />
+                                        </label>
+
+                                    </div>
+                                </details>
+
+                                <p class="small text-warning">
+                                    Attention : la validation est définitive et archive le résultat.
+                                        Vérifiez les équipes et les scores avant de confirmer.
+                                </p>
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 py-2">
+                                    Valider et archiver le résultat
+                                </button>
+
+                                <output data-community-result-status
+                                        aria-live="polite"
+                                        class="small text-body-secondary"></output>
+
+                            </form>
+                        </details>
+                    }
+
+
+                </article>
+            }
+        </div>
+    }
+</section>
+
+<!-- =====================================
+     2. TOURNOIS COMMUNAUTAIRES
+     ===================================== -->
+
+<section id="community-tournaments-panel" data-tournament-panel="community"
+         class="mt-3" aria-labelledby="community-tournaments-title">
+
+    <h2 id="community-tournaments-title"
+        class="fs-3 fw-bold text-body mb-4">
+        Tournois communautaires
+    </h2>
+
+    <p class="text-body-secondary mb-4">
+        Tournois créés par les joueurs, sans simulation. Les inscriptions et les modifications
+        ferment cinq minutes avant le début ; le créateur peut ensuite enregistrer le résultat.
+    </p>
+
+    @if (!Model.Tournois.Any(t => !t.IsOfficial))
+    {
+        <p class="rounded-3 border-secondary-subtle bg-body-tertiary text-body-secondary border p-4">
+            Aucune compétition communautaire disponible.
+        </p>
+    }
+    else
+    {
+        <div class="row g-3 g-xl-4">
+
+            @foreach (var tournoi in Model.Tournois.Where(t => !t.IsOfficial))
+            {
+                var registered =
+                    Model.RegisteredTournamentIds.Contains(tournoi.Id);
+
+                var count =
+                    Model.RegistrationCounts.GetValueOrDefault(tournoi.Id);
+
+                var started = tournoi.StartDate <= now;
+                var isLocked = tournoi.StartDate <= actionDeadline;
+
+                var isOwner =
+                    isPlayer &&
+                    !string.IsNullOrEmpty(currentUserId) &&
+                    tournoi.AdminId == currentUserId;
+
+                var registrationEndpoint =
+                    $"/api/tournaments/{tournoi.Id}/registrations";
+
+                <article class="col-12 col-lg-6 rounded-4 border border-secondary-subtle bg-body-tertiary p-3 p-md-4 h-100"
+                         data-tournament-card
+                         data-community-tournament-card
+                         data-tournament-id="@tournoi.Id"
+                         data-tournament-simulated="false"
+                         data-tournament-capacity="@tournoi.MaxPlayers">
+
+                    <p class="small fw-bold text-warning text-uppercase">
+                        Communautaire · non simulé
+                    </p>
+
+                    <h3 class="fs-4 fw-bold text-body mt-2">
+                        @tournoi.Name
+                    </h3>
+
+                    <p class="text-body-secondary mt-2 text-break">
+                        @tournoi.Description
+                    </p>
+
+                    <p class="small text-body-secondary mt-3">
+                        <time datetime="@tournoi.StartDate.ToString("o")">
+                            @tournoi.StartDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                        </time>
+                    </p>
+
+                    <p class="small text-body-secondary mt-2">
+                        Participants :
+
+                        <strong data-registration-count>@count</strong>
+                        / @tournoi.MaxPlayers
+
+                        · Places restantes :
+
+                        <strong data-tournament-remaining>
+                            @Math.Max(0, tournoi.MaxPlayers - count)
+                        </strong>
+                    </p>
+
+                    <progress class="mt-2 w-100" style="height: 0.75rem;"
+                              value="@Math.Min(count, tournoi.MaxPlayers)"
+                              max="@tournoi.MaxPlayers"
+                              aria-label="Progression des places"
+                              data-tournament-progress></progress>
+
+                    <!-- PARTICIPATION -->
+
+                    @if (started)
+                    {
+                        <output class="d-block small fw-semibold text-warning mt-4">
+                            Inscriptions clôturées.
+                        </output>
+                    }
+                    else if (isLocked)
+                    {
+                        <p class="small fw-semibold text-warning mt-4">
+                            Inscriptions clôturées : début dans moins de cinq minutes.
+                        </p>
+                    }
+                    else if (isPlayer && !registered && count >= tournoi.MaxPlayers)
+                    {
+                        <output class="d-block small fw-semibold text-warning mt-3" aria-live="polite">
+                            Tournoi complet : aucune place disponible pour le moment.
+                        </output>
+                    }
+                    else if (isPlayer)
+                    {
+                        <div class="d-flex align-items-center mt-4 flex-wrap gap-3">
+
+                            <form method="post"
+                                  data-api-action
+                                  data-method="POST"
+                                  data-endpoint="@registrationEndpoint"
+                                  hidden="@(registered ? "hidden" : null)">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 py-2">
+                                    S'inscrire
+                                </button>
+                            </form>
+
+                            <form method="post"
+                                  data-api-action
+                                  data-method="DELETE"
+                                  data-endpoint="@registrationEndpoint"
+                                  hidden="@(!registered ? "hidden" : null)">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-outline-secondary px-4 py-2">
+                                    Se désinscrire
+                                </button>
+                            </form>
+
+                            <output data-action-status
+                                    aria-live="polite"
+                                    class="small text-body-secondary"></output>
+                        </div>
+                    }
+                    else if (!isAuthenticated)
+                    {
+                        <p class="small text-body-secondary mt-3">
+                            <a asp-page="/Connexion"
+                               class="fw-semibold text-warning text-decoration-underline">
+                                Connectez-vous
+                            </a>
+                            pour participer.
+                        </p>
+                    }
+
+                    <!-- CLÔTURE DU TOURNOI -->
+
+                    @if (isOwner && started)
+                    {
+                        <details class="border-top border-secondary-subtle mt-5 pt-3">
+
+                            <summary class="fw-semibold text-warning">
+                                Clôturer ma compétition
+                            </summary>
+
+                            <form method="post"
+                                  class="d-grid mt-4 gap-3"
+                                  data-community-tournament-result
+                                  data-endpoint="/api/tournaments/@tournoi.Id/complete">
+
+                                @Html.AntiForgeryToken()
+
+                                <div class="row g-3">
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Première équipe
+
+                                        <input name="TeamOneName"
+                                               required
+                                               maxlength="100"
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Deuxième équipe
+
+                                        <input name="TeamTwoName"
+                                               required
+                                               maxlength="100"
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Score de la première équipe
+
+                                        <input name="TeamOneScore"
+                                               type="number"
+                                               min="0"
+                                               max="2147483647"
+                                               step="1"
+                                               required
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Score de la deuxième équipe
+
+                                        <input name="TeamTwoScore"
+                                               type="number"
+                                               min="0"
+                                               max="2147483647"
+                                               step="1"
+                                               required
+                                               class="form-control" />
+                                    </label>
+                                </div>
+
+                                <details class="rounded-3 border-secondary-subtle border p-4">
+
+                                    <summary class="small fw-semibold text-body">
+                                        Statistiques facultatives
+                                    </summary>
+
+                                    <div class="d-grid mt-4 gap-3">
+
+                                        <label class="d-grid small fw-semibold text-body gap-2">
+                                            Durée du match en minutes
+
+                                            <input name="MatchDurationMinutes"
+                                                   type="number"
+                                                   min="1"
+                                                   max="1440"
+                                                   step="1"
+                                                   class="form-control" />
+                                        </label>
+
+                                        <label class="d-grid small fw-semibold text-body gap-2">
+                                            MVP
+
+                                            <input name="MvpPlayerName"
+                                                   maxlength="100"
+                                                   class="form-control" />
+                                        </label>
+
+                                        <label class="d-grid small fw-semibold text-body gap-2">
+                                            Manches jouées
+
+                                            <input name="RoundsPlayed"
+                                                   type="number"
+                                                   min="1"
+                                                   max="1000"
+                                                   step="1"
+                                                   class="form-control" />
+                                        </label>
+
+                                    </div>
+                                </details>
+
+                                <p class="small text-warning">
+                                    Attention : la validation est définitive et archive le résultat.
+                                    Vérifiez les équipes et les scores avant de confirmer.
+                                </p>
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 py-2">
+                                    Valider et archiver le résultat
+                                </button>
+
+                                <output data-community-result-status
+                                        aria-live="polite"
+                                        class="small text-body-secondary"></output>
+
+                            </form>
+                        </details>
+                    }
+
+                    <!-- GESTION AVANT VERROUILLAGE -->
+
+                    @if (isOwner && !isLocked)
+                    {
+                        <details class="border-top border-secondary-subtle mt-5 pt-3">
+
+                            <summary class="fw-semibold text-warning">
+                                Gérer ma compétition
+                            </summary>
+
+                            <form method="post"
+                                  class="d-grid mt-4 gap-3"
+                                  data-tournament-mutation
+                                  data-method="PUT"
+                                  data-endpoint="/api/tournaments/@tournoi.Id">
+
+                                @Html.AntiForgeryToken()
+
+                                <label class="d-grid small fw-semibold text-body gap-2">
+                                    Nom
+
+                                    <input name="Name"
+                                           value="@tournoi.Name"
+                                           required
+                                           minlength="3"
+                                           maxlength="100"
+                                           class="form-control" />
+                                </label>
+
+                                <label class="d-grid small fw-semibold text-body gap-2">
+                                    Description
+
+                                    <textarea name="Description"
+                                              required
+                                              minlength="10"
+                                              maxlength="1000"
+                                              rows="3"
+                                              class="form-control">@tournoi.Description</textarea>
+                                </label>
+
+                                <div class="row g-3">
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Date de début
+
+                                        <input name="StartDate"
+                                               type="datetime-local"
+                                               value="@tournoi.StartDate.ToLocalTime().ToString("yyyy-MM-ddTHH:mm")"
+                                               required
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                                        Capacité
+
+                                        <input name="MaxPlayers"
+                                               type="number"
+                                               min="2"
+                                               max="128"
+                                               step="1"
+                                               value="@tournoi.MaxPlayers"
+                                               required
+                                               class="form-control" />
+                                    </label>
+
+                                </div>
+
+                                <div class="d-flex flex-wrap gap-3">
+
+                                    <button type="submit"
+                                            class="btn btn-primary px-4 py-2">
+                                        Enregistrer
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-outline-secondary px-4 py-2"
+                                            data-community-tournament-delete
+                                            data-endpoint="/api/tournaments/@tournoi.Id">
+                                        Supprimer
+                                    </button>
+
+                                </div>
+                            </form>
+                        </details>
+                    }
+
+                </article>
+            }
+        </div>
+    }
+
+</section>
+
+<!-- =====================================
+     3. CRÉATION DES TOURNOIS
+     ===================================== -->
+
+@if (isAdmin || isPlayer)
+{
+    <details class="mb-4 rounded-3 border border-secondary-subtle bg-body-tertiary p-3"
+             data-tournament-create>
+        <summary class="fw-semibold text-warning">
+            @(isAdmin ? "Créer un tournoi officiel" : "Créer un tournoi communautaire")
+        </summary>
+
+        <form method="post"
+              class="d-grid rounded-3 border-secondary-subtle bg-body-tertiary gap-3 border p-4"
+              data-tournament-mutation
+              data-method="POST"
+              data-endpoint="/api/tournaments">
+
+            @Html.AntiForgeryToken()
+
+            <h2 id="create-tournament-title"
+                class="fs-4 fw-bold text-body">
+                @(isAdmin
+                    ? "Créer un tournoi officiel"
+                    : "Créer une compétition communautaire")
+            </h2>
+
+            <p class="small text-body-secondary">
+                @if (isAdmin)
+                {
+                    <span>
+                        Réservé à l'administration. Vous pouvez programmer
+                        une simulation automatique ou créer un tournoi
+                        officiel sans simulation.
+                    </span>
+                }
+                else
+                {
+                    <span>
+                        Organisez une compétition communautaire.
+                        Vous pourrez la modifier ou la supprimer jusqu'à cinq minutes
+                        avant son démarrage, puis enregistrer son résultat une fois commencée.
+                    </span>
+                }
+            </p>
+
+            @if (isAdmin)
+            {
+                @* Désactivé tant que tournaments.js ne gère pas la route demo-quick.
+                   Évite qu'un clic envoie accidentellement une création classique. *@
+                <label class="d-flex align-items-start rounded-3 border border-secondary-subtle bg-body-secondary p-3 gap-3"
+                       data-tournament-quick-option>
+                    <input type="checkbox"
+                           name="IsQuickDemo"
+                           value="true"
+                           class="form-check-input flex-shrink-0 mt-1"
+                           data-tournament-quick-checkbox
+                           disabled />
+                    <span class="d-grid gap-1">
+                        <strong class="text-body">Mode rapide · 15 minutes</strong>
+                        <span class="small text-body-secondary">
+                            Démonstration officielle fictive, avec arrivée progressive
+                            des joueurs et résultat automatique à l'échéance.
+                        </span>
+                    </span>
+                </label>
+            }
+
+            <label class="d-grid small fw-semibold text-body gap-2">
+                Nom du tournoi
+
+                <input name="Name"
+                       required
+                       minlength="3"
+                       maxlength="100"
+                       class="form-control" />
+            </label>
+
+            <label class="d-grid small fw-semibold text-body gap-2">
+                Description
+
+                <textarea name="Description"
+                          required
+                          minlength="10"
+                          maxlength="1000"
+                          rows="3"
+                          class="form-control"></textarea>
+            </label>
+
+            <div class="row g-3">
+
+                <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                    Date de début
+
+                    <input name="StartDate"
+                           type="datetime-local"
+                           required
+                           class="form-control" />
+                </label>
+
+                <label class="col-sm-6 d-grid small fw-semibold text-body col-12 gap-2">
+                    Capacité
+
+                    <input name="MaxPlayers"
+                           type="number"
+                           min="2"
+                           max="128"
+                           step="1"
+                           value="16"
+                           required
+                           class="form-control" />
+                </label>
+            </div>
+
+            <p class="small text-body-secondary">
+                Le tournoi doit être programmé à plus de cinq minutes
+                dans le futur. Les horaires sont saisis en heure locale.
+            </p>
+
+            @if (isAdmin)
+            {
+                <label class="d-flex align-items-center rounded-3 border-secondary-subtle bg-body-secondary small text-body gap-3 border p-4">
+
+                    <input name="IsSimulated"
+                           type="checkbox"
+                           value="true"
+                           class="form-check-input flex-shrink-0" />
+
+                    <span>
+                        Activer la simulation automatique du tournoi
+                    </span>
+                </label>
+
+                <p class="small text-body-secondary">
+                    Les participants et les résultats simulés
+                    seront entièrement fictifs.
+                </p>
+            }
+
+            <button type="submit"
+                    class="btn btn-primary px-4 py-2">
+                @(isAdmin
+                    ? "Créer le tournoi officiel"
+                    : "Créer le tournoi communautaire")
+            </button>
+
+        </form>
+    </details>
+}
+
+<!-- =====================================
+     4. MATCHS AMICAUX
+     ===================================== -->
+
+<section id="friendly-matches-panel" data-tournament-panel="friendly"
+         class="mt-3" aria-labelledby="friendly-matches-title">
+
+    <h2 id="friendly-matches-title"
+        class="fs-3 fw-bold text-body mb-4">
+        Matchs amicaux
+    </h2>
+
+    <p class="text-body-secondary mb-4">
+        Les joueurs organisent des rencontres amicales autour d'un jeu de leur choix.
+        Le créateur est automatiquement inscrit et peut gérer son match avant le verrouillage.
+        Les autres joueurs peuvent le rejoindre ou le quitter avant le début.
+    </p>
+
+    <!-- LISTE DES MATCHS AMICAUX -->
+
+    @if (Model.FriendlyMatches.Count == 0)
+    {
+        <p class="rounded-3 border-secondary-subtle bg-body-tertiary text-body-secondary border p-4">
+            Aucun match amical disponible pour le moment.
+        </p>
+    }
+    else
+    {
+        <div class="row g-3 g-xl-4">
+
+            @foreach (var match in Model.FriendlyMatches)
+            {
+                var isCreator =
+                    isPlayer &&
+                    !string.IsNullOrEmpty(currentUserId) &&
+                    match.CreatorId == currentUserId;
+
+                var matchHasStarted = match.StartDate <= now;
+                var matchIsLocked = match.StartDate <= actionDeadline;
+
+                var editFormId = $"friendly-edit-{match.Id}";
+
+                var registrationBaseUrl =
+                    $"/api/friendly-matches/{match.Id}";
+
+                <article class="col-12 col-lg-6 rounded-4 border border-secondary-subtle bg-body-tertiary p-3 p-md-4 h-100"
+                         data-friendly-card
+                         data-match-id="@match.Id"
+                         data-match-capacity="@match.MaxPlayers"
+                         data-match-started="@(matchIsLocked ? "true" : "false")">
+
+                    <h3 class="fs-4 fw-bold text-body">
+                        @match.Name
+                    </h3>
+
+                    <p class="text-body-secondary mt-2 text-break">
+                        @match.Description
+                    </p>
+
+                    <dl class="row row-cols-1 row-cols-sm-2 g-2 small mt-3 mb-2">
+                        <div class="col">
+                            <dt class="text-body-secondary">Jeu</dt>
+                            <dd class="fw-semibold text-body mb-0 text-break">@match.GameName</dd>
+                        </div>
+                        <div class="col">
+                            <dt class="text-body-secondary">Début</dt>
+                            <dd class="fw-semibold text-body mb-0">
+                                <time datetime="@match.StartDate.ToString("o")">
+                                    @match.StartDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                                </time>
+                            </dd>
+                        </div>
+                        <div class="col">
+                            <dt class="text-body-secondary">Participants</dt>
+                            <dd class="fw-semibold text-body mb-0">
+                                <span data-friendly-registration-count>…</span>
+                                / @match.MaxPlayers
+                            </dd>
+                        </div>
+                    </dl>
+
+                    <!-- PARTICIPATION AU MATCH -->
+
+                    @if (matchHasStarted)
+                    {
+                        <output class="d-block small fw-semibold text-warning mt-3">
+                            Match commencé : inscriptions clôturées.
+                        </output>
+                    }
+                    else if (matchIsLocked)
+                    {
+                        <p class="small fw-semibold text-warning mt-3">
+                            Inscriptions clôturées : début dans moins de cinq minutes.
+                        </p>
+                    }
+                    else if (isCreator)
+                    {
+                        <p class="small fw-semibold text-warning mt-3">
+                            Vous organisez ce match et vous êtes
+                            automatiquement inscrit.
+                        </p>
+                    }
+                    else if (isPlayer)
+                    {
+                        <div class="mt-5"
+                             data-friendly-registration>
+
+                            <!-- État géré par friendly-matches.js -->
+
+                            <form method="post"
+                                  data-friendly-join-form
+                                  data-endpoint="@registrationBaseUrl/join"
+                                  hidden>
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 py-2">
+                                    Rejoindre
+                                </button>
+                            </form>
+
+                            <form method="post"
+                                  data-friendly-leave-form
+                                  data-endpoint="@registrationBaseUrl/leave"
+                                  hidden>
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-outline-secondary px-4 py-2">
+                                    Quitter le match
+                                </button>
+                            </form>
+
+                            <output class="d-block small text-body-secondary mt-3"
+                                    data-friendly-registration-status
+                                    aria-live="polite">
+                                Chargement de votre participation…
+                            </output>
+
+                        </div>
+                    }
+                    else if (!isAuthenticated)
+                    {
+                        <p class="small text-body-secondary mt-3">
+                            <a asp-page="/Connexion"
+                               class="fw-semibold text-warning text-decoration-underline">
+                                Connectez-vous
+                            </a>
+                            pour rejoindre ce match.
+                        </p>
+                    }
+
+                    <!-- ACTIONS DU CRÉATEUR -->
+
+                    @if (isCreator && !matchIsLocked)
+                    {
+                        <div class="d-flex mt-5 flex-wrap gap-3">
+
+                            <button type="button"
+                                    class="btn btn-primary px-4 py-2"
+                                    data-friendly-edit-toggle
+                                    aria-expanded="false"
+                                    aria-controls="@editFormId">
+                                Modifier
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-outline-secondary px-4 py-2"
+                                    data-friendly-delete>
+                                Supprimer
+                            </button>
+
+                        </div>
+
+                        <output class="d-block small text-body-secondary mt-3"
+                                data-friendly-status
+                                aria-live="polite"></output>
+
+                        <!-- FORMULAIRE DE MODIFICATION -->
+
+                        <form id="@editFormId"
+                              method="post"
+                              data-friendly-edit-form
+                              class="d-grid border-top border-secondary-subtle mt-5 gap-3 pt-4"
+                              hidden>
+
+                            @Html.AntiForgeryToken()
+
+                            <h4 class="fs-5 fw-bold text-body">
+                                Modifier le match
+                            </h4>
+
+                            <label for="friendly-edit-name-@match.Id"
+                                   class="small fw-semibold text-body">
+                                Nom du match
+                            </label>
+
+                            <input id="friendly-edit-name-@match.Id"
+                                   name="Name"
+                                   value="@match.Name"
+                                   required
+                                   minlength="3"
+                                   maxlength="100"
+                                   class="form-control" />
+
+                            <label for="friendly-edit-description-@match.Id"
+                                   class="small fw-semibold text-body">
+                                Description
+                            </label>
+
+                            <textarea id="friendly-edit-description-@match.Id"
+                                      name="Description"
+                                      required
+                                      minlength="10"
+                                      maxlength="1000"
+                                      rows="3"
+                                      class="form-control">@match.Description</textarea>
+
+                            <label for="friendly-edit-game-@match.Id"
+                                   class="small fw-semibold text-body">
+                                Jeu
+                            </label>
+
+                            <input id="friendly-edit-game-@match.Id"
+                                   name="GameName"
+                                   value="@match.GameName"
+                                   required
+                                   maxlength="100"
+                                   class="form-control" />
+
+                            <div class="row g-3">
+
+                                <div class="col-sm-6 d-grid col-12 gap-2">
+
+                                    <label for="friendly-edit-date-@match.Id"
+                                           class="small fw-semibold text-body">
+                                        Date et heure
+                                    </label>
+
+                                    <input id="friendly-edit-date-@match.Id"
+                                           name="StartDate"
+                                           type="datetime-local"
+                                           value="@match.StartDate.ToLocalTime().ToString("yyyy-MM-ddTHH:mm")"
+                                           required
+                                           class="form-control" />
+
+                                </div>
+
+                                <div class="col-sm-6 d-grid col-12 gap-2">
+
+                                    <label for="friendly-edit-capacity-@match.Id"
+                                           class="small fw-semibold text-body">
+                                        Nombre de joueurs
+                                    </label>
+
+                                    <input id="friendly-edit-capacity-@match.Id"
+                                           name="MaxPlayers"
+                                           type="number"
+                                           min="2"
+                                           max="128"
+                                           step="1"
+                                           value="@match.MaxPlayers"
+                                           required
+                                           class="form-control" />
+
+                                </div>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-3">
+
+                                <button type="submit"
+                                        class="btn btn-primary px-4 py-2">
+                                    Enregistrer
+                                </button>
+
+                                <button type="button"
+                                        class="btn btn-outline-secondary px-4 py-2"
+                                        data-friendly-edit-cancel>
+                                    Annuler
+                                </button>
+
+                            </div>
+
+                        </form>
+                    }
+
+                </article>
+            }
+        </div>
+    }
+    <!-- CRÉATION D'UN MATCH AMICAL -->
+
+    @if (isPlayer)
+    {
+        <details class="rounded-3 border border-secondary-subtle bg-body-tertiary p-3 mt-4 mb-4">
+            <summary class="fw-semibold text-warning">Créer un match amical</summary>
+
+        <form id="friendly-match-form"
+              method="post"
+              class="d-grid rounded-3 border-secondary-subtle bg-body-tertiary mb-4 gap-3 border p-4">
+
+            @Html.AntiForgeryToken()
+
+            <h3 class="fs-4 fw-bold text-body">
+                Créer un match amical
+            </h3>
+
+            <label for="friendly-name"
+                   class="small fw-semibold text-body">
+                Nom du match
+            </label>
+
+            <input id="friendly-name"
+                   name="Name"
+                   required
+                   minlength="3"
+                   maxlength="100"
+                   class="form-control" />
+
+            <label for="friendly-description"
+                   class="small fw-semibold text-body">
+                Description
+            </label>
+
+            <textarea id="friendly-description"
+                      name="Description"
+                      required
+                      minlength="10"
+                      maxlength="1000"
+                      rows="3"
+                      class="form-control"></textarea>
+
+            <label for="friendly-game"
+                   class="small fw-semibold text-body">
+                Jeu
+            </label>
+
+            <input id="friendly-game"
+                   name="GameName"
+                   required
+                   maxlength="100"
+                   class="form-control" />
+
+            <div class="row g-3">
+
+                <div class="col-sm-6 d-grid col-12 gap-2">
+                    <label for="friendly-date"
+                           class="small fw-semibold text-body">
+                        Date et heure
+                    </label>
+
+                    <input id="friendly-date"
+                           name="StartDate"
+                           type="datetime-local"
+                           required
+                           class="form-control" />
+                </div>
+
+                <div class="col-sm-6 d-grid col-12 gap-2">
+                    <label for="friendly-capacity"
+                           class="small fw-semibold text-body">
+                        Nombre de joueurs
+                    </label>
+
+                    <input id="friendly-capacity"
+                           name="MaxPlayers"
+                           type="number"
+                           min="2"
+                           max="128"
+                           step="1"
+                           required
+                           class="form-control" />
+                </div>
+            </div>
+
+            <p class="small text-body-secondary">
+                Le créateur est automatiquement inscrit. Les inscriptions et les modifications
+                sont verrouillées cinq minutes avant le début.
+            </p>
+
+            <button type="submit"
+                    class="btn btn-primary px-4 py-2">
+                Créer le match
+            </button>
+
+            <output id="friendly-match-status"
+                    class="d-block small text-body-secondary"
+                    aria-live="polite"
+                    for="friendly-match-form"></output>
+
+        </form>
+        </details>
+    }
+
+</section>
+
+<!-- =====================================
+     SCRIPTS
+     ===================================== -->
+
+@section Scripts
+{
+    <script src="~/js/tournaments.js"
+            asp-append-version="true"></script>
+
+    <script src="~/js/friendly-matches.js"
+            asp-append-version="true"></script>
+}

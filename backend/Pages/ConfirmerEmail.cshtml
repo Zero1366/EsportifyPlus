@@ -1,0 +1,79 @@
+@page
+@model Esportify.Api.Pages.ConfirmerEmailModel
+@{
+ViewData["Title"] = "Confirmation de l'adresse e-mail";
+}
+
+<div class="container py-4">
+<section class="card mx-auto shadow-sm"
+     style="max-width: 640px;"
+     aria-labelledby="confirmation-title">
+<div class="card-body p-sm-5 p-4">
+<p class="fw-semibold text-uppercase text-warning mb-2">
+Compte Esportify+
+</p>
+
+<h1 id="confirmation-title" class="h2 fw-bold mb-3">
+Confirmation de l'adresse e-mail
+</h1>
+
+<p class="text-body-secondary mb-4">
+Confirmez votre adresse e-mail pour activer votre compte Esportify+.
+</p>
+
+@if(!string.IsNullOrWhiteSpace(Model.Message)) {
+<output class="alert alert-info d-block mb-4"
+    aria-live="polite"
+    aria-atomic="true">
+@Model.Message
+</output>
+}
+
+@* Garder if / else if / else dans un même bloc Razor :
+               aucun commentaire HTML entre les branches. *@
+@if(Model.IsConfirmed) {
+<div class="mt-4">
+<p class="mb-3">
+Votre compte est activé. Vous pouvez vous connecter.
+</p>
+<a asp-page="/Connexion" class="btn btn-primary">
+Se connecter
+</a>
+</div>
+} else if(Model.CanConfirm && string.IsNullOrWhiteSpace(Model.Message)) {
+<form method="post"
+  asp-page-handler="Confirm"
+  asp-antiforgery="true"
+  class="mt-4">
+<input type="hidden" asp-for="UserId" />
+<input type="hidden" asp-for="Code" />
+
+<p class="text-body-secondary mb-4">
+Cliquez sur le bouton pour confirmer votre adresse e-mail.
+</p>
+
+<button type="submit" class="btn btn-primary">
+Confirmer mon adresse e-mail
+</button>
+</form>
+} else {
+<div class="mt-4">
+<p class="text-body-secondary mb-4">
+Vous ne pouvez pas confirmer votre adresse avec ce lien.
+Demandez-en un nouveau pour réessayer.
+</p>
+<a asp-page="/RenvoyerConfirmation" class="btn btn-primary">
+Demander un nouveau lien
+</a>
+</div>
+}
+
+<div class="border-top mt-4 pt-4">
+<a asp-page="/Index"
+class="link-body-emphasis fw-semibold text-decoration-underline">
+Retour à l'accueil
+</a>
+</div>
+</div>
+</section>
+</div>

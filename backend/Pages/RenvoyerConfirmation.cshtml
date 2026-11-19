@@ -1,0 +1,134 @@
+
+@page
+@attribute [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("resend-confirmation")]
+@model Esportify.Api.Pages.RenvoyerConfirmationModel
+
+@{
+    ViewData["Title"] = "Renvoyer la confirmation";
+}
+
+<section class="container py-4"
+         aria-labelledby="resend-confirmation-title">
+
+    <div class="mx-auto" style="max-width: 640px;">
+
+        <!-- PRÉSENTATION -->
+
+        <header class="mb-4">
+
+            <p class="fw-semibold text-uppercase text-warning mb-2">
+                Compte Esportify+
+            </p>
+
+            <h1 id="resend-confirmation-title" class="fw-bold mb-3">
+                Renvoyer l'e-mail de confirmation
+            </h1>
+
+            <p class="text-body-secondary">
+                Vous n'avez pas reçu votre e-mail de confirmation ?
+                Vous pouvez demander l'envoi d'un nouveau lien.
+            </p>
+
+        </header>
+
+        <!-- =====================================
+             DEMANDE TRAITÉE
+             ===================================== -->
+
+        @if (Model.Submitted)
+        {
+            <div class="card mt-4 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <output class="d-block"
+                            aria-live="polite"
+                            aria-atomic="true">
+                        Si un compte non confirmé correspond à cette adresse,
+                        un e-mail de confirmation sera envoyé si le service
+                        est configuré.
+                    </output>
+
+                    <p class="text-body-secondary mt-3 mb-4">
+                        Pensez également à vérifier votre dossier
+                        de courriers indésirables.
+                    </p>
+
+                    <a asp-page="/Connexion"
+                       class="btn btn-primary">
+                        Retour à la connexion
+                    </a>
+
+                </div>
+
+            </div>
+        }
+        else
+        {
+            <!-- =====================================
+                 FORMULAIRE DE RENVOI
+                 ===================================== -->
+
+            <form method="post"
+                  asp-antiforgery="true"
+                  class="card mt-4 shadow-sm">
+
+                <div class="card-body p-sm-5 p-4">
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3"
+                         role="alert">
+                    </div>
+
+                    <!-- ADRESSE E-MAIL -->
+
+                    <div class="mb-4">
+
+                        <label asp-for="Input.Email"
+                               class="form-label fw-semibold">
+                            Adresse e-mail
+                        </label>
+
+                        <input asp-for="Input.Email"
+                               type="email"
+                               autocomplete="email"
+                               inputmode="email"
+                               required
+                               maxlength="256"
+                               aria-describedby="Input_Email-error"
+                               aria-invalid="@(ViewData.ModelState["Input.Email"]?.Errors.Count > 0 ? "true" : null)"
+                               class="form-control" />
+
+                        <span id="Input_Email-error"
+                              asp-validation-for="Input.Email"
+                              class="text-danger small">
+                        </span>
+
+                    </div>
+
+                    <!-- VALIDATION -->
+
+                    <button type="submit"
+                            class="btn btn-primary px-4 py-2">
+                        Envoyer le lien de confirmation
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- NAVIGATION -->
+
+            <p class="mt-4 mb-0">
+                Votre adresse est déjà confirmée ?
+
+                <a asp-page="/Connexion"
+                   class="fw-semibold link-warning text-decoration-underline">
+                    Se connecter
+                </a>
+            </p>
+        }
+
+    </div>
+
+</section>

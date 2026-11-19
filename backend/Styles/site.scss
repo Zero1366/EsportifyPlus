@@ -1,0 +1,616 @@
+/* =========================================
+   ESPORTIFY+ — IDENTITÉ VISUELLE
+   Bootstrap 5.3.8 + SCSS
+   ========================================= */
+
+/* =========================================
+   1. PALETTE ESPORTIFY+
+   ========================================= */
+
+/* Source de vérité pour la palette globale. Les couleurs spécifiques
+   de l'en-tête restent dans header.scss. */
+:root {
+    color-scheme: dark;
+    /* Identité Esportify+ : violet plus lisible et orange historique. */
+    --es-arena: #30233f;
+    --es-surface: #322542;
+    --es-surface-soft: #3c2b50;
+    --es-surface-hover: #49365d;
+    --es-border: #77608a;
+    --es-primary: #ff9d32;
+    --es-primary-hover: #ffb96e;
+    --es-accent: #ffca88;
+    --es-text: #fff7ed;
+    --es-text-muted: #e0d3e9;
+    --es-success: #79dfb2;
+    --es-danger: #ff989e;
+    --es-ink: #21152e;
+    --es-shadow: 0 12px 30px rgba(10, 6, 20, 0.2);
+    --es-background-glow: rgba(115, 76, 143, 0.24);
+    /* Compatibilité avec les écrans hérités de v1/index.scss. */
+    --color-accent-soft: var(--es-accent);
+    --color-text-dark: var(--es-ink);
+    --radius-sm: 0.6rem;
+    --radius-md: 0.9rem;
+    --radius-lg: 1.15rem;
+    /* Variables Bootstrap : les valeurs RGB correspondent aux hexadécimaux. */
+    --bs-body-bg: var(--es-arena);
+    --bs-body-bg-rgb: 48, 35, 63;
+    --bs-body-color: var(--es-text);
+    --bs-body-color-rgb: 255, 247, 237;
+    --bs-emphasis-color: #ffffff;
+    --bs-emphasis-color-rgb: 255, 255, 255;
+    --bs-secondary-color: var(--es-text-muted);
+    --bs-secondary-color-rgb: 224, 211, 233;
+    --bs-secondary-bg: var(--es-surface);
+    --bs-secondary-bg-rgb: 50, 37, 66;
+    --bs-tertiary-bg: var(--es-surface-soft);
+    --bs-tertiary-bg-rgb: 60, 43, 80;
+    --bs-border-color: var(--es-border);
+    --bs-border-color-translucent: rgba(224, 211, 233, 0.3);
+    --bs-primary: var(--es-primary);
+    --bs-primary-rgb: 255, 157, 50;
+    --bs-warning: var(--es-accent);
+    --bs-warning-rgb: 255, 202, 136;
+    --bs-link-color: var(--es-accent);
+    --bs-link-color-rgb: 255, 202, 136;
+    --bs-link-hover-color: var(--es-primary-hover);
+    --bs-link-hover-color-rgb: 255, 185, 110;
+    --bs-heading-color: var(--es-text);
+    --bs-focus-ring-color: rgba(255, 157, 50, 0.4);
+    --bs-border-radius: 0.75rem;
+    --bs-border-radius-sm: 0.5rem;
+    --bs-border-radius-lg: 1rem;
+    --bs-border-radius-xl: 1.25rem;
+}
+
+/* =========================================
+   2. STRUCTURE GÉNÉRALE
+   ========================================= */
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: radial-gradient(ellipse at 50% 6%, var(--es-background-glow) 0%, transparent 57%), var(--es-arena);
+    background-attachment: fixed;
+    color: var(--es-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* =========================================
+   3. TYPOGRAPHIE
+   ========================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--es-text);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.012em;
+}
+
+p {
+    line-height: 1.7;
+}
+
+small,
+.small {
+    line-height: 1.5;
+}
+
+.text-body {
+    color: var(--es-text);
+}
+
+.text-body-secondary {
+    color: var(--es-text-muted);
+}
+
+.text-warning {
+    color: var(--es-accent);
+}
+
+a {
+    text-underline-offset: 0.2em;
+}
+
+    a:hover {
+        color: var(--es-primary-hover);
+    }
+
+/* =========================================
+   4. SURFACES ET ARRIÈRE-PLANS
+   ========================================= */
+
+.bg-arena {
+    background-color: var(--es-arena);
+}
+
+.bg-surface {
+    background-color: var(--es-surface);
+}
+
+.bg-body-tertiary {
+    background-color: var(--es-surface-soft);
+}
+
+.bg-body-secondary {
+    background-color: var(--es-surface);
+}
+
+/* =========================================
+   5. CARTES ESPORTIFY+
+   ========================================= */
+
+.es-card {
+    padding: 1.5rem;
+    border: 1px solid var(--es-border);
+    border-radius: 1.15rem;
+    background-color: var(--es-surface);
+    box-shadow: var(--es-shadow);
+}
+
+.es-card__title {
+    margin-bottom: 0.75rem;
+    color: var(--es-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.es-card__description {
+    color: var(--es-text-muted);
+    font-size: 1rem;
+}
+
+.es-section-title {
+    margin-bottom: 1rem;
+    color: var(--es-text);
+    font-weight: 700;
+}
+
+/* =========================================
+   6. BOUTONS PRINCIPAUX
+   ========================================= */
+
+.btn {
+    --bs-btn-border-radius: 0.75rem;
+    font-size: 1rem;
+    min-height: 42px;
+    font-weight: 600;
+    line-height: 1.4;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+    --bs-btn-color: var(--es-ink);
+    --bs-btn-bg: var(--es-primary);
+    --bs-btn-border-color: var(--es-primary);
+    --bs-btn-hover-color: var(--es-ink);
+    --bs-btn-hover-bg: var(--es-primary-hover);
+    --bs-btn-hover-border-color: var(--es-primary-hover);
+    --bs-btn-focus-shadow-rgb: 255, 157, 50;
+    --bs-btn-active-color: var(--es-ink);
+    --bs-btn-active-bg: var(--es-accent);
+    --bs-btn-active-border-color: var(--es-accent);
+    --bs-btn-disabled-color: var(--es-ink);
+    --bs-btn-disabled-bg: #b99a75;
+    --bs-btn-disabled-border-color: #b99a75;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--es-accent);
+    --bs-btn-border-color: var(--es-primary);
+    --bs-btn-hover-color: var(--es-ink);
+    --bs-btn-hover-bg: var(--es-primary);
+    --bs-btn-hover-border-color: var(--es-primary);
+    --bs-btn-focus-shadow-rgb: 255, 157, 50;
+    --bs-btn-active-color: var(--es-ink);
+    --bs-btn-active-bg: var(--es-accent);
+    --bs-btn-active-border-color: var(--es-accent);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--es-text);
+    --bs-btn-border-color: var(--es-border);
+    --bs-btn-hover-color: #ffffff;
+    --bs-btn-hover-bg: var(--es-surface-hover);
+    --bs-btn-hover-border-color: #b398c8;
+    --bs-btn-focus-shadow-rgb: 224, 211, 233;
+}
+
+/* Garder les libellés lisibles même sur les boutons inactifs. */
+.btn:disabled,
+.btn.disabled {
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+/* Une surface atténuée indique l'état désactivé sans estomper le texte. */
+.btn-primary:disabled,
+.btn-primary.disabled {
+    --bs-btn-disabled-color: #21152e;
+    --bs-btn-disabled-bg: #b99a75;
+    --bs-btn-disabled-border-color: #b99a75;
+}
+
+.btn-outline-primary:disabled,
+.btn-outline-primary.disabled {
+    --bs-btn-disabled-color: #ffca88;
+    --bs-btn-disabled-border-color: #a57d52;
+}
+
+.btn-outline-secondary:disabled,
+.btn-outline-secondary.disabled {
+    --bs-btn-disabled-color: #e0d3e9;
+    --bs-btn-disabled-border-color: #77608a;
+}
+
+/* =========================================
+   7. CHAMPS DE FORMULAIRE
+   ========================================= */
+
+.form-control,
+.form-select {
+    min-height: 44px;
+    border: 1px solid var(--es-border);
+    border-radius: 0.7rem;
+    background-color: var(--es-surface);
+    color: var(--es-text);
+    color-scheme: dark;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .form-control::placeholder {
+        color: var(--es-text-muted);
+        opacity: 1;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: var(--es-primary);
+        background-color: var(--es-surface);
+        color: var(--es-text);
+        box-shadow: 0 0 0 0.2rem rgba(255, 157, 50, 0.22);
+    }
+
+    .form-control:disabled,
+    .form-select:disabled {
+        background-color: var(--es-surface);
+        border-color: var(--es-border);
+        color: var(--es-text-muted);
+        opacity: 0.75;
+    }
+
+.form-check-input {
+    border-color: var(--es-border);
+    background-color: var(--es-surface-soft);
+}
+
+    .form-check-input:checked {
+        border-color: var(--es-primary);
+        background-color: var(--es-primary);
+    }
+
+    .form-check-input:focus {
+        border-color: var(--es-primary);
+        box-shadow: 0 0 0 0.2rem rgba(255, 157, 50, 0.22);
+    }
+
+label {
+    color: var(--es-text);
+}
+
+/* =========================================
+   8. BADGES ET STATUTS
+   ========================================= */
+
+.es-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 28px;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--es-border);
+    border-radius: 999px;
+    background-color: var(--es-surface-soft);
+    color: var(--es-text);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.es-badge--upcoming {
+    border-color: var(--es-primary);
+    color: var(--es-accent);
+}
+
+.es-badge--success {
+    border-color: var(--es-success);
+    color: var(--es-success);
+}
+
+.es-badge--danger {
+    border-color: var(--es-danger);
+    color: var(--es-danger);
+}
+
+/* =========================================
+   9. MESSAGES ET ALERTES
+   ========================================= */
+
+.alert {
+    border-radius: 0.85rem;
+    line-height: 1.6;
+}
+
+.alert-info {
+    --bs-alert-color: #f4e8ff;
+    --bs-alert-bg: #352747;
+    --bs-alert-border-color: #795b94;
+}
+
+.alert-warning {
+    --bs-alert-color: #ffe1aa;
+    --bs-alert-bg: #45301f;
+    --bs-alert-border-color: #a16b2f;
+}
+
+.alert-danger {
+    --bs-alert-color: #ffd9dc;
+    --bs-alert-bg: #492536;
+    --bs-alert-border-color: #9a4e60;
+}
+
+.alert-success {
+    --bs-alert-color: #c8f6e2;
+    --bs-alert-bg: #1e403b;
+    --bs-alert-border-color: #438d78;
+}
+
+/* Contrôles Bootstrap : conserver la palette sur les menus et listes. */
+.dropdown-menu,
+.list-group {
+    --bs-dropdown-bg: var(--es-surface);
+    --bs-dropdown-color: var(--es-text);
+    --bs-dropdown-border-color: var(--es-border);
+    --bs-dropdown-link-color: var(--es-text);
+    --bs-dropdown-link-hover-color: var(--es-text);
+    --bs-dropdown-link-hover-bg: var(--es-surface-hover);
+    --bs-list-group-bg: var(--es-surface);
+    --bs-list-group-color: var(--es-text);
+    --bs-list-group-border-color: var(--es-border);
+}
+
+.card {
+    --bs-card-bg: var(--es-surface);
+    --bs-card-color: var(--es-text);
+    --bs-card-border-color: var(--es-border);
+}
+
+.table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--es-text);
+    --bs-table-border-color: var(--es-border);
+    --bs-table-striped-bg: var(--es-surface-soft);
+    --bs-table-striped-color: var(--es-text);
+}
+
+/* =========================================
+   10. BORDURES ET SÉPARATEURS
+   ========================================= */
+
+.border-secondary-subtle {
+    border-color: var(--es-border);
+}
+
+hr {
+    border-color: var(--es-border);
+    opacity: 0.7;
+}
+
+/* =========================================
+   11. CARTES DE COMPÉTITIONS
+   ========================================= */
+
+[data-tournament-card],
+[data-community-tournament-card],
+[data-friendly-card] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    border: 1px solid var(--es-border);
+    border-radius: 1rem;
+    background-color: var(--es-surface);
+    color: var(--es-text);
+}
+
+    [data-tournament-card] h3,
+    [data-community-tournament-card] h3,
+    [data-friendly-card] h3 {
+        color: var(--es-text);
+    }
+
+    [data-tournament-card] p,
+    [data-community-tournament-card] p,
+    [data-friendly-card] p {
+        overflow-wrap: anywhere;
+    }
+
+    [data-tournament-progress],
+    [data-friendly-card] progress {
+        overflow: hidden;
+        border-radius: 999px;
+        accent-color: var(--es-primary);
+    }
+
+/* =========================================
+   12. ÉLÉMENTS DÉPLIABLES
+   ========================================= */
+
+details {
+    color: var(--es-text);
+}
+
+    details > summary {
+        cursor: pointer;
+    }
+
+        details > summary:hover {
+            color: var(--es-accent);
+        }
+
+/* =========================================
+   13. PIED DE PAGE
+   ========================================= */
+
+.site-footer {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    background: linear-gradient(110deg, #ff952c 0%, #ffae4f 52%, #ff982f 100%);
+    border-color: #fff1dd;
+    color: #21152e;
+    box-shadow: inset 0 4px 0 #fff1dd, 0 -5px 20px rgba(13, 8, 25, 0.16);
+}
+
+    .site-footer p {
+        margin: 0;
+        color: #21152e;
+        font-size: 0.85rem;
+        font-weight: 700;
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+    }
+
+    .site-footer .site-footer__brand {
+        color: #21152e;
+        font-weight: 800;
+    }
+
+html[data-contrast="high"] .site-footer {
+    background: #000000;
+    border-color: #fff09e;
+    box-shadow: inset 0 4px 0 #fff09e;
+}
+
+    html[data-contrast="high"] .site-footer p,
+    html[data-contrast="high"] .site-footer .site-footer__brand {
+        color: #ffffff;
+    }
+
+/* =========================================
+   14. ACCESSIBILITÉ
+   ========================================= */
+
+:focus-visible {
+    outline: 3px solid var(--es-accent);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none;
+}
+
+/* =========================================
+   15. RESPONSIVE
+   ========================================= */
+
+@media (max-width: 576px) {
+    .es-card {
+        padding: 1rem;
+        border-radius: 0.9rem;
+    }
+
+    .es-section-title {
+        font-size: 1.35rem;
+    }
+
+    .btn {
+        white-space: normal;
+    }
+
+    .es-card,
+    .card {
+        min-width: 0;
+    }
+}
+
+/* =========================================
+   16. ANIMATIONS RÉDUITES
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn,
+    .form-control,
+    .form-select {
+        transition: none;
+    }
+}
+
+/* =========================================
+   17. Ajustements responsive des compétitions
+   Préserve les règles métier et les couleurs du thème.
+   ========================================= */
+[data-tournament-panel] .row > [data-tournament-card],
+[data-tournament-panel] .row > [data-community-tournament-card],
+[data-tournament-panel] .row > [data-friendly-card] {
+    min-width: 0;
+}
+
+[data-tournament-card] .form-control,
+[data-community-tournament-card] .form-control,
+[data-friendly-card] .form-control,
+[data-tournament-create] .form-control,
+[data-tournament-create] .form-select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+[data-tournament-card] progress,
+[data-community-tournament-card] progress,
+[data-friendly-card] progress {
+    display: block;
+    max-width: 100%;
+}
+
+@media (max-width: 576px) {
+    [data-tournament-card],
+    [data-community-tournament-card],
+    [data-friendly-card] {
+        padding: 1rem;
+    }
+
+    [data-tournament-tabs] {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+        [data-tournament-tabs] > button {
+            width: 100%;
+            min-width: 0;
+            white-space: normal;
+        }
+
+    [data-tournament-create] form,
+    [data-tournament-card] form,
+    [data-community-tournament-card] form {
+        min-width: 0;
+    }
+}

@@ -1,0 +1,61 @@
+﻿@page
+@attribute [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting("password-reset-confirm")]
+@model Esportify.Api.Pages.ReinitialiserMotDePasseModel
+@{
+    ViewData["Title"] = "Réinitialiser le mot de passe";
+}
+
+<section class="container py-4" aria-labelledby="reset-title">
+    <div class="card mx-auto shadow-sm" style="max-width: 640px;">
+        <div class="card-body p-sm-5 p-4">
+            <p class="fw-semibold text-uppercase text-warning mb-2">Compte Esportify+</p>
+            <h1 id="reset-title" class="h2 fw-bold mb-3">Réinitialiser le mot de passe</h1>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Message))
+            {
+                <output class="alert alert-info d-block" aria-live="polite" aria-atomic="true">
+                    @Model.Message
+                </output>
+            }
+
+            @if (Model.IsReset)
+            {
+                <a asp-page="/Connexion" class="btn btn-primary">Se connecter</a>
+            }
+            else if (Model.CanReset && string.IsNullOrWhiteSpace(Model.Message))
+            {
+                <form method="post" asp-antiforgery="true">
+                    <input type="hidden" asp-for="UserId" />
+                    <input type="hidden" asp-for="Code" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+                    <div class="mb-3">
+                        <label asp-for="Input.Password" class="form-label fw-semibold">Nouveau mot de passe</label>
+                        <input asp-for="Input.Password" type="password" autocomplete="new-password"
+                               minlength="12" maxlength="256" required class="form-control" />
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Input.ConfirmPassword" class="form-label fw-semibold">Confirmer le mot de passe</label>
+                        <input asp-for="Input.ConfirmPassword" type="password" autocomplete="new-password"
+                               minlength="12" maxlength="256" required class="form-control" />
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                    </div>
+                    <p class="text-body-secondary small">
+                        Au moins 12 caractères, avec majuscule, minuscule, chiffre et caractère spécial.
+                    </p>
+                    <button type="submit" class="btn btn-primary">Enregistrer le nouveau mot de passe</button>
+                </form>
+            }
+            else if (!Model.IsReset)
+            {
+                <a asp-page="/MotDePasseOublie" class="btn btn-primary">Demander un nouveau lien</a>
+            }
+
+            <p class="mt-4 mb-0">
+                <a asp-page="/Connexion" class="fw-semibold link-warning text-decoration-underline">
+                    Retour à la connexion
+                </a>
+            </p>
+        </div>
+    </div>
+</section>

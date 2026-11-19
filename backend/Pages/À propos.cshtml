@@ -1,0 +1,211 @@
+@page "/a-propos"
+@model Esportify.Api.Pages.AProposModel
+
+@{
+    ViewData["Title"] = "À propos";
+}
+
+<div class="mx-auto" style="max-width: 960px;">
+
+    <!-- PRÉSENTATION GÉNÉRALE -->
+    <header class="mb-4">
+
+        <p class="text-uppercase fw-semibold text-warning mb-2">
+            Découvrir Esportify+
+        </p>
+
+        <h1 class="fw-bold mb-3">
+            À propos d'Esportify+
+        </h1>
+
+        <p class="lead text-body-secondary">
+            Une plateforme web dédiée aux compétitions e-sport,
+            à la participation des joueurs et à la gestion
+            des événements communautaires.
+        </p>
+
+    </header>
+
+    <div class="row g-4">
+
+        <!-- PRÉSENTATION DU PROJET -->
+        <div class="col-12">
+
+            <section class="card h-100 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4 card-title fw-bold mb-3">
+                        Présentation du projet
+                    </h2>
+
+                    <p class="card-text">
+                        Esportify+ est une application web permettant
+                        de découvrir des tournois e-sport, de consulter
+                        les compétitions disponibles et de participer
+                        aux événements proposés sur la plateforme.
+                    </p>
+
+                    <p class="card-text mb-0">
+                        Le projet intègre des fonctionnalités de gestion
+                        des tournois, d'inscription des joueurs et
+                        de publication des résultats. Les tournois,
+                        les événements et les matchs amicaux sont
+                        accessibles depuis l'espace Compétitions.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- FONCTIONNALITÉS -->
+        <div class="col-12">
+
+            <section class="card h-100 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4 card-title fw-bold mb-3">
+                        Fonctionnalités principales
+                    </h2>
+
+                    <ul class="mb-0 ps-3">
+
+                        <li class="mb-2">
+                            Création de comptes avec pseudonyme et confirmation
+                            de l'adresse e-mail avant la connexion.
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Tournois officiels :</strong> organisés par
+                            l'administration, avec simulation automatique
+                            possible ou saisie des résultats.
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Tournois communautaires :</strong> créés
+                            par les joueurs, qui peuvent gérer leur compétition,
+                            accueillir des inscriptions et enregistrer les résultats.
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Matchs amicaux :</strong> rencontres créées
+                            par les joueurs, auxquelles d'autres joueurs
+                            peuvent s'inscrire.
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Événements :</strong> activités officielles
+                            ou communautaires, avec inscription selon le type
+                            d'événement et les droits du compte.
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Simulations fictives :</strong> progression
+                            automatique de participants, de matchs et, pour
+                            certains événements caritatifs, de collectes simulées.
+                            Aucun paiement réel n'est effectué.
+                        </li>
+
+                        <li class="mb-2">
+                            <strong>Participation :</strong> pour les tournois
+                            et rencontres classiques, les inscriptions sont
+                            verrouillées cinq minutes avant le début.
+                            Certains événements en mode rapide permettent
+                            de participer jusqu'à leur fin.
+                        </li>
+
+                        <li>
+                            <strong>Administration :</strong> gestion sécurisée
+                            des comptes utilisateurs, des compétitions,
+                            des événements et des archives.
+                        </li>
+
+                    </ul>
+
+                    <p class="small text-body-secondary mt-3 mb-0">
+                        Pour participer, créez un compte, confirmez votre
+                        adresse e-mail puis connectez-vous. Les actions
+                        affichées dépendent de votre rôle : Player ou Admin.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- TECHNOLOGIES -->
+        <div class="col-12">
+
+            <section class="card h-100 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4 card-title fw-bold mb-3">
+                        Technologies utilisées
+                    </h2>
+
+                    <p class="card-text">
+                        Esportify+ repose sur ASP.NET Core et le langage C#,
+                        avec une interface développée en HTML,
+                        Bootstrap 5, SCSS, JavaScript et Razor Pages.
+                    </p>
+
+                    <p class="card-text mb-0">
+                        PostgreSQL assure le stockage des données
+                        relationnelles, tandis que LiteDB est utilisé
+                        pour les notes administratives.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- CONTEXTE DE DÉVELOPPEMENT -->
+        <div class="col-12">
+
+            <section class="card h-100 shadow-sm">
+
+                <div class="card-body p-4">
+
+                    <h2 class="h4 card-title fw-bold mb-3">
+                        Contexte de développement
+                    </h2>
+
+                    <p class="card-text">
+                        Esportify+ est un projet réalisé dans le cadre
+                        de la préparation au Titre Professionnel
+                        Développeur Web et Web Mobile.
+                    </p>
+
+                    <p class="card-text mb-0">
+                        Il permet de mettre en pratique le développement
+                        d'interfaces web, la conception de fonctionnalités
+                        côté serveur, la gestion des bases de données
+                        et la sécurisation des accès.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+    <!-- RETOUR À L'ACCUEIL -->
+    <div class="mt-4">
+
+        <a asp-page="/Index"
+           class="btn btn-primary">
+            Retour à l'accueil
+        </a>
+
+    </div>
+
+</div>

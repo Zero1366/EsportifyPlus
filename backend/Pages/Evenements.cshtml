@@ -1,0 +1,772 @@
+@page "{filter?}"
+@model Esportify.Api.Pages.EvenementsModel
+
+@{
+    ViewData["Title"] = "Compétitions - Événements";
+    var now = DateTime.UtcNow;
+    var participationDeadline = now.AddMinutes(5);
+
+    // Classement visuel uniquement : aucun changement d'état en base.
+    var activeEvents = Model.CurrentTab != "finished"
+        ? Model.Events
+        : new List<Esportify.Api.Models.CommunityEvent>();
+    var finishedEvents = Model.CurrentTab == "finished"
+        ? Model.Events
+        : new List<Esportify.Api.Models.CommunityEvent>();
+}
+
+<section class="container px-3 py-5" aria-labelledby="competitions-title">
+
+    <header class="card shadow-sm rounded-4 border-0">
+        <div class="card-body p-4 p-md-5">
+            <p class="eyebrow small fw-bold text-warning text-uppercase mb-3">
+                L'espace compétitions Esportify+
+            </p>
+
+            <h1 id="competitions-title" class="display-6 fw-bold mb-3">
+                Compétitions
+            </h1>
+
+            <p class="text-body-secondary mb-0">
+                Choisissez les tournois ou les événements pour découvrir les
+                activités officielles et communautaires d'Esportify+.
+            </p>
+        </div>
+    </header>
+
+    @* Navigation cohérente avec Tournois.cshtml : actif rempli, inactif avec contour. *@
+    <nav class="d-flex flex-wrap gap-2 mt-4" aria-label="Rubrique de compétition">
+        <a asp-page="/Tournois" class="btn btn-outline-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" class="me-1 align-text-bottom">
+                <path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0V4Z" />
+                <path d="M7 6H4v3a3 3 0 0 0 3 3M17 6h3v3a3 3 0 0 1-3 3" />
+            </svg> Tournois
+        </a>
+
+        <a asp-page="/Evenements"
+           asp-route-filter="@Model.CurrentFilter"
+           class="btn btn-primary fw-semibold"
+           aria-current="page">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                 viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true" class="me-1 align-text-bottom">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M7 3v4M17 3v4M3 10h18" />
+            </svg> Événements
+        </a>
+    </nav>
+
+    <div class="mt-4" aria-labelledby="events-heading">
+        <h2 id="events-heading" class="fs-3 fw-bold mb-2">Événements</h2>
+        <p class="text-body-secondary mb-0">
+            Retrouvez les événements officiels de l'administration, les rencontres
+            communautaires proposées par les joueurs et les événements terminés.
+            Les simulations et les collectes affichées sont fictives : aucun paiement réel.
+        </p>
+        <p class="small text-body-secondary mt-2 mb-0">
+            Pour les événements classiques, les inscriptions ferment cinq minutes avant le début.
+            En mode rapide, elles restent ouvertes jusqu'à la fin de l'événement.
+        </p>
+    </div>
+
+    <!-- Navigation sans défilement : une catégorie visible à la fois. -->
+    <nav class="d-flex flex-wrap gap-2 mt-4"
+         aria-label="Catégories des événements"
+         data-event-navigation
+         data-server-filter="@Model.CurrentFilter"
+         data-server-paged="true"
+         data-active-tab="@Model.CurrentTab">
+        <button type="button"
+                class="btn btn-warning"
+                data-event-tab="official"
+                aria-pressed="true"
+                aria-controls="event-current">
+            Officiels
+        </button>
+        <button type="button"
+                class="btn btn-outline-warning"
+                data-event-tab="community"
+                aria-pressed="false"
+                aria-controls="event-current">
+            Communautaires
+        </button>
+        <button type="button"
+                class="btn btn-outline-warning"
+                data-event-tab="finished"
+                aria-pressed="false"
+                aria-controls="event-archives">
+            Terminés
+        </button>
+        <!-- URL de secours pour les anciennes routes /Evenements/official et /community. -->
+        <a asp-page="/Evenements" asp-route-filter="all"
+           data-event-all-url hidden tabindex="-1">Tous les événements</a>
+    </nav>
+
+    <output id="event-status"
+            class="d-block small fw-semibold text-warning mt-3"
+            aria-live="polite"
+            aria-atomic="true"></output>
+
+    @if (Model.IsAdmin)
+    {
+        <output id="admin-status"
+                class="d-block small fw-semibold text-warning mt-3"
+                aria-live="polite"
+                aria-atomic="true"></output>
+    }
+
+    @if (Model.IsPlayer || Model.IsAdmin)
+    {
+        <details id="create-event-panel" data-event-create-section
+                 class="rounded-4 border border-secondary-subtle mt-4 p-3">
+            <summary class="fw-semibold text-warning py-2">
+                @(Model.IsAdmin ? "Créer un événement officiel" : "Créer un événement communautaire")
+            </summary>
+
+    @if (Model.IsPlayer)
+    {
+        <form data-event-create-kind="community" class="d-grid rounded-3 mt-4 gap-3 border p-4"
+              method="post"
+              data-event-form
+              data-method="POST"
+              data-endpoint="/api/community-events">
+
+            @Html.AntiForgeryToken()
+
+            <h2 class="fs-4 fw-bold">
+                Créer un événement communautaire
+            </h2>
+            <p class="small text-body-secondary mb-0">
+                Vous organisez un événement classique non simulé.
+                Les participants peuvent s'inscrire jusqu'à cinq minutes avant son début.
+            </p>
+
+            <label class="form-label fw-semibold d-block">
+                Titre
+                <input name="Name"
+                       required
+                       minlength="3"
+                       maxlength="120"
+                       class="form-control" />
+            </label>
+
+            <label class="form-label fw-semibold d-block">
+                Description
+                <textarea name="Description"
+                          required
+                          minlength="10"
+                          maxlength="1000"
+                          rows="3"
+                          class="form-control"></textarea>
+            </label>
+
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <label class="col form-label fw-semibold d-block">
+                    Début
+                    <input name="StartDate"
+                           type="datetime-local"
+                           required
+                           class="form-control" />
+                </label>
+
+                <label class="col form-label fw-semibold d-block">
+                    Fin
+                    <input name="EndDate"
+                           type="datetime-local"
+                           required
+                           class="form-control" />
+                </label>
+            </div>
+
+            <select data-event-kind
+                    name="Category"
+                    aria-label="Catégorie de l'événement"
+                    hidden>
+                <option value="classic" selected>Classique</option>
+            </select>
+
+            <div data-charity-cause-wrapper hidden>
+                <input name="CharityCause"
+                       type="hidden"
+                       value="" />
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary align-self-start">
+                Créer l'événement
+            </button>
+        </form>
+    }
+
+    @if (Model.IsAdmin)
+    {
+        <form data-event-create-kind="official" class="d-grid rounded-3 mt-4 gap-3 border p-4"
+              method="post"
+              data-event-form
+              data-method="POST"
+              data-endpoint="/api/community-events">
+
+            @Html.AntiForgeryToken()
+
+            <h2 class="fs-4 fw-bold">
+                Créer un événement officiel
+            </h2>
+            <p class="small text-body-secondary mb-0">
+                Réservé à l'administration. Les données des simulations,
+                y compris les éventuels dons caritatifs, sont entièrement fictives.
+            </p>
+
+            <input type="hidden" name="IsOfficial" value="true" />
+
+            <label class="form-label fw-semibold d-block">
+                Titre
+                <input name="Name"
+                       required
+                       minlength="3"
+                       maxlength="120"
+                       class="form-control" />
+            </label>
+
+            <label class="form-label fw-semibold d-block">
+                Description
+                <textarea name="Description"
+                          required
+                          minlength="10"
+                          maxlength="1000"
+                          rows="3"
+                          class="form-control"></textarea>
+            </label>
+
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <label class="col form-label fw-semibold d-block">
+                    Début
+                    <input name="StartDate"
+                           type="datetime-local"
+                           required
+                           class="form-control" />
+                </label>
+
+                <label class="col form-label fw-semibold d-block">
+                    Fin
+                    <input name="EndDate"
+                           type="datetime-local"
+                           required
+                           class="form-control" />
+                </label>
+            </div>
+
+            <label class="form-label fw-semibold d-block">
+                Type
+                <select data-event-kind
+                        class="form-select">
+                    <option value="classic">Classique</option>
+                    <option value="charity">Caritatif</option>
+                </select>
+            </label>
+
+            <label class="form-label fw-semibold"
+                   data-charity-cause-wrapper
+                   hidden>
+                Cause caritative
+                <input name="CharityCause"
+                       maxlength="200"
+                       class="form-control" />
+            </label>
+
+            <label class="form-label fw-semibold"
+                   data-charity-goal-wrapper
+                   hidden>
+                Objectif de collecte fictive
+                <input name="DonationGoal"
+                       type="number"
+                       min="0.01"
+                       max="100000000"
+                       step="0.01"
+                       value="0"
+                       class="form-control" />
+            </label>
+
+            <label class="form-check d-flex align-items-center gap-2 rounded border p-3">
+                <input name="IsSimulated"
+                       type="checkbox"
+                       value="true"
+                       class="form-check-input" />
+
+                <span>Activer la simulation (joueurs, matchs et résultats fictifs)</span>
+            </label>
+
+            <button type="submit"
+                    class="btn btn-primary align-self-start">
+                Créer l'événement officiel
+            </button>
+        </form>
+    }
+        </details>
+    }
+
+        @foreach (var showFinished in new[] { false, true })
+        {
+            var displayedEvents = showFinished ? finishedEvents : activeEvents;
+
+            <section id="@(showFinished ? "event-archives" : "event-current")"
+                     class="mt-4"
+                     data-event-list-panel="@(showFinished ? "finished" : "current")">
+                <h3 class="fs-4 fw-bold text-body mb-3" data-event-list-title>
+                    @(showFinished ? "Événements terminés" : "Événements officiels")
+                </h3>
+                <p class="text-body-secondary"
+                   data-event-empty hidden>
+                    Aucun événement dans cette catégorie pour le moment.
+                </p>
+                <div class="row row-cols-1 row-cols-lg-2 g-4 mt-2">
+
+            @foreach (var evenement in displayedEvents)
+            {
+                var registered = Model.RegisteredEventIds.Contains(evenement.Id);
+                var participantCount = Model.RegistrationCounts.GetValueOrDefault(evenement.Id);
+                var isCharity = evenement.Category == Esportify.Api.Models.CommunityEventCategory.Charity;
+                var showCollection = evenement.IsSimulated && isCharity && evenement.DonationGoal > 0;
+                var managementLockMinutes = evenement.IsQuick ? 1 : 3;
+                var managementLockAt = evenement.StartDate.AddMinutes(-managementLockMinutes);
+                var canManageEvent =
+                    (Model.IsAdmin ||
+                     (!string.IsNullOrWhiteSpace(Model.CurrentUserId) &&
+                      Model.CurrentUserId == evenement.CreatorId)) &&
+                    !evenement.IsCompleted &&
+                    evenement.EndDate > now &&
+                    managementLockAt > now;
+
+                <article class="col rounded-4 border p-3 p-md-4 shadow-sm"
+                         data-event-card
+                         data-event-id="@evenement.Id"
+                         data-event-simulated="@(evenement.IsSimulated ? "true" : "false")"
+                         data-event-quick="@(evenement.IsQuick ? "true" : "false")"
+                         data-event-management-lock-at="@managementLockAt.ToString("o")"
+                          data-event-category="@(evenement.IsOfficial ? "official" : "community")">
+
+                    @if (showFinished)
+                    {
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                            <div>
+                                <span class="small fw-bold text-warning text-uppercase">
+                                    @(evenement.IsCompleted ? "✓ Clôturé" : "Fin atteinte — clôture en attente")
+                                </span>
+                                <h4 class="fs-5 fw-bold mt-2 mb-1 text-break">@evenement.Name</h4>
+                            </div>
+                            @if (evenement.IsSimulated)
+                            {
+                                <span class="rounded-pill small fw-semibold text-warning border px-3 py-1">
+                                    Simulation fictive
+                                </span>
+                            }
+                        </div>
+                        <p class="small text-body-secondary mt-2 mb-2">
+                            @(evenement.IsOfficial ? "Officiel" : "Communautaire")
+                            · @(isCharity ? "Caritatif" : "Classique")
+                            · Fin le
+                            <time datetime="@evenement.EndDate.ToString("o")">
+                                @evenement.EndDate.ToLocalTime().ToString("dd/MM/yyyy")
+                            </time>
+                        </p>
+                        @if (evenement.IsSimulated)
+                        {
+                            <p class="small text-body mt-2 mb-3">
+                                <strong>@evenement.SimulatedPlayersCount</strong> participants simulés
+                                · <strong>@evenement.SimulatedGamesCount</strong> parties simulées
+                                @if (isCharity)
+                                {
+                                    <span>· <strong>@evenement.SimulatedDonations.ToString("N2") €</strong> fictifs</span>
+                                }
+                            </p>
+                        }
+                        @if (evenement.IsCompleted && evenement.CompletedAt != null)
+                        {
+                            <a asp-page="/Index"
+                               asp-route-eventReport="@evenement.Id"
+                               class="btn btn-outline-primary mt-2">
+                                Voir les détails sur l'accueil
+                            </a>
+                        }
+                        else
+                        {
+                            <p class="small text-body-secondary mt-2 mb-0">
+                                Rapport disponible après clôture.
+                            </p>
+                        }
+                    }
+                    @if (!showFinished)
+                    {
+
+                    @* Résumé lisible : mêmes données et compteurs API, sans historique technique. *@
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                        <span class="rounded-pill small fw-semibold text-body-secondary text-uppercase border px-3 py-1">
+                            @(evenement.IsOfficial ? "Officiel" : "Communautaire")
+                        </span>
+                        @if (evenement.IsQuick)
+                        {
+                            <span class="rounded-pill small fw-semibold text-warning border px-3 py-1">
+                                Mode rapide
+                            </span>
+                        }
+                        @if (evenement.IsSimulated)
+                        {
+                            <span class="rounded-pill small fw-semibold text-warning border px-3 py-1">
+                                Simulation fictive
+                            </span>
+                        }
+                    </div>
+
+                    <h4 class="fs-4 fw-bold mb-2 text-break">@evenement.Name</h4>
+                    <p class="text-body-secondary small mb-3 text-break">@evenement.Description</p>
+
+                    <div class="d-flex flex-wrap gap-3 small border-top pt-3 mb-3">
+                        <div>
+                            <span class="d-block text-body-secondary">Début</span>
+                            <time class="fw-semibold" datetime="@evenement.StartDate.ToString("o")">
+                                @evenement.StartDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                            </time>
+                        </div>
+                        <div>
+                            <span class="d-block text-body-secondary">Fin</span>
+                            <time class="fw-semibold" datetime="@evenement.EndDate.ToString("o")">
+                                @evenement.EndDate.ToLocalTime().ToString("dd/MM/yyyy HH:mm")
+                            </time>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 small mb-3">
+                        <span>Type : <strong>@(isCharity ? "Caritatif" : "Classique")</strong></span>
+                        @if (!evenement.IsOfficial)
+                        {
+                            <span>Inscrits : <strong data-event-registration-count>@participantCount</strong></span>
+                        }
+                        @if (evenement.IsSimulated)
+                        {
+                            <span>Joueurs simulés : <strong data-event-players>@evenement.SimulatedPlayersCount</strong></span>
+                            <span>Parties simulées : <strong data-event-games>@evenement.SimulatedGamesCount</strong></span>
+                        }
+                    </div>
+
+                    @if (isCharity && !string.IsNullOrWhiteSpace(evenement.CharityCause))
+                    {
+                        <p class="small text-warning mb-3 text-break">
+                            Cause : <strong>@evenement.CharityCause</strong>
+                        </p>
+                    }
+
+                    @if (showCollection)
+                    {
+                        <div class="rounded-3 border p-3 mb-3" data-event-collection>
+                            <div class="small fw-semibold text-warning mb-2">Collecte fictive · aucun paiement réel</div>
+                            <div class="d-flex flex-wrap align-items-baseline gap-2">
+                                <strong class="fs-5"><span data-event-donations>@evenement.SimulatedDonations</span> €</strong>
+                                <span class="small text-body-secondary">sur <span data-event-goal>@evenement.DonationGoal</span> € d'objectif</span>
+                            </div>
+                            <progress class="w-100 mt-2"
+                                      value="@Math.Min(evenement.SimulatedDonations, evenement.DonationGoal)"
+                                      max="@evenement.DonationGoal"
+                                      aria-label="Progression de la collecte fictive"
+                                      data-event-progress></progress>
+                            <span class="small text-body-secondary">
+                                Donateurs fictifs : <strong data-event-donors>@Model.SimulatedDonorCounts.GetValueOrDefault(evenement.Id)</strong>
+                            </span>
+                        </div>
+                    }
+
+                    <div class="d-flex align-items-center justify-content-between small text-body-secondary text-uppercase mt-4">
+                        <span data-event-status>
+                            @(evenement.IsCompleted ? "Clôturé" : evenement.EndDate <= now ? "Clôture en attente" : evenement.StartDate > now ? "À venir" : "En cours")
+                        </span>
+                    </div>
+
+                    @if (!evenement.IsOfficial && !evenement.IsCompleted && evenement.EndDate > now)
+                    {
+                        <p class="small text-body-secondary mt-3 mb-0">
+                            @(evenement.IsQuick
+                                ? "Mode rapide : inscription et désinscription possibles jusqu'à la fin de l'événement."
+                                : "Mode classique : inscriptions et désinscriptions closes cinq minutes avant le début.")
+                        </p>
+                    }
+
+                    @if (Model.IsPlayer &&
+                         !evenement.IsOfficial &&
+                         !evenement.IsCompleted &&
+                         (evenement.IsQuick
+                             ? evenement.EndDate > now
+                             : evenement.StartDate > participationDeadline))
+                    {
+                        <div class="d-flex align-items-center mt-4 flex-wrap gap-3"
+                             data-event-participation-controls>
+
+                            <form method="post"
+                                  data-event-participation
+                                  data-method="POST"
+                                  data-endpoint="/api/community-events/@evenement.Id/participants"
+                                  hidden="@(registered ? "hidden" : null)">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-primary">
+                                    Participer
+                                </button>
+                            </form>
+
+                            <form method="post"
+                                  data-event-participation
+                                  data-method="DELETE"
+                                  data-endpoint="/api/community-events/@evenement.Id/participants"
+                                  hidden="@(!registered ? "hidden" : null)">
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit"
+                                        class="btn btn-outline-warning">
+                                    Me désinscrire
+                                </button>
+                            </form>
+
+                            <output data-event-participation-status
+                                    aria-live="polite"
+                                    class="small text-body-secondary"></output>
+                        </div>
+                    }
+                    else if (!Model.IsPlayer &&
+                             !Model.IsAdmin &&
+                             !evenement.IsOfficial &&
+                             !evenement.IsCompleted &&
+                             (evenement.IsQuick
+                                 ? evenement.EndDate > now
+                                 : evenement.StartDate > participationDeadline))
+                    {
+                        <p class="small text-body-secondary mt-4">
+                            <a asp-page="/Connexion"
+                               class="fw-semibold text-warning text-decoration-underline">
+                                Connectez-vous
+                            </a>
+                            pour participer.
+                        </p>
+                    }
+
+                    @if (canManageEvent)
+                    {
+                        <details class="border-top mt-4 pt-4"
+                                 data-event-manage-details>
+                            <summary class="fw-semibold text-warning">
+                                Modifier l'événement
+                            </summary>
+
+                            <form class="d-grid mt-4 gap-3"
+                                  method="post"
+                                  data-event-form
+                                  data-method="PUT"
+                                  data-event-quick="@(evenement.IsQuick ? "true" : "false")"
+                                  data-endpoint="/api/community-events/@evenement.Id">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="IsOfficial"
+                                       value="@(evenement.IsOfficial ? "true" : "false")" />
+
+                                <label class="form-label fw-semibold d-block">
+                                    Titre
+                                    <input name="Name"
+                                           value="@evenement.Name"
+                                           required
+                                           minlength="3"
+                                           maxlength="120"
+                                           class="form-control" />
+                                </label>
+
+                                <label class="form-label fw-semibold d-block">
+                                    Description
+                                    <textarea name="Description"
+                                              required
+                                              minlength="10"
+                                              maxlength="1000"
+                                              rows="3"
+                                              class="form-control">@evenement.Description</textarea>
+                                </label>
+
+                                @if (evenement.IsQuick)
+                                {
+                                    <p class="small text-body-secondary mb-0">
+                                        Mode rapide : les horaires de début et de fin
+                                        sont fixés à la création et ne peuvent pas être modifiés.
+                                    </p>
+                                }
+                                else
+                                {
+                                    <div class="row row-cols-1 row-cols-md-2 g-3">
+                                        <label class="col form-label fw-semibold d-block">
+                                            Début
+                                            <input name="StartDate"
+                                                   type="datetime-local"
+                                                   value="@evenement.StartDate.ToLocalTime().ToString("yyyy-MM-ddTHH:mm")"
+                                                   required
+                                                   class="form-control" />
+                                        </label>
+
+                                        <label class="col form-label fw-semibold d-block">
+                                            Fin
+                                            <input name="EndDate"
+                                                   type="datetime-local"
+                                                   value="@evenement.EndDate.ToLocalTime().ToString("yyyy-MM-ddTHH:mm")"
+                                                   required
+                                                   class="form-control" />
+                                        </label>
+                                    </div>
+                                }
+
+                                @if (Model.IsAdmin)
+                                {
+                                    <label class="form-label fw-semibold d-block">
+                                        Catégorie
+                                        <select name="Category"
+                                                data-event-kind
+                                                class="form-select">
+                                            <option value="Classic"
+                                                    selected="@(evenement.Category == Esportify.Api.Models.CommunityEventCategory.Classic)">
+                                                Classique
+                                            </option>
+                                            <option value="Charity"
+                                                    selected="@(isCharity)">
+                                                Caritatif
+                                            </option>
+                                        </select>
+                                    </label>
+
+                                    <label class="form-label fw-semibold"
+                                           data-charity-cause-wrapper
+                                           hidden>
+                                        Cause caritative
+                                        <input name="CharityCause"
+                                               value="@evenement.CharityCause"
+                                               maxlength="200"
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="form-label fw-semibold"
+                                           data-charity-goal-wrapper
+                                           hidden>
+                                        Objectif fictif
+                                        <input name="DonationGoal"
+                                               type="number"
+                                               min="0.01"
+                                               max="100000000"
+                                               step="0.01"
+                                               value="@evenement.DonationGoal"
+                                               class="form-control" />
+                                    </label>
+
+                                    <label class="form-check d-flex align-items-center gap-2 rounded border p-3">
+                                        <input name="IsSimulated"
+                                               type="checkbox"
+                                               value="true"
+                                               checked="@evenement.IsSimulated"
+                                               class="form-check-input" />
+
+                                        <span>Activer la simulation</span>
+                                    </label>
+                                }
+                                else
+                                {
+                                    <select name="Category"
+                                            data-event-kind
+                                            aria-label="Catégorie de l'événement"
+                                            hidden>
+                                        <option value="Classic" selected>Classique</option>
+                                    </select>
+
+                                    <div data-charity-cause-wrapper hidden>
+                                        <input name="CharityCause"
+                                               type="hidden"
+                                               value="" />
+                                    </div>
+                                }
+
+                                <div class="d-flex flex-wrap gap-3">
+                                    <button type="submit"
+                                            class="btn btn-primary">
+                                        Enregistrer
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-outline-warning"
+                                            data-event-delete
+                                            data-endpoint="/api/community-events/@evenement.Id">
+                                        Supprimer
+                                    </button>
+                                </div>
+                            </form>
+                        </details>
+                    }
+
+                    }
+                </article>
+            }
+                </div>
+
+                @if ((showFinished && Model.CurrentTab == "finished") ||
+                     (!showFinished && Model.CurrentTab != "finished"))
+                {
+                    var firstItem = Model.TotalCount == 0 ? 0 : (Model.CurrentPage - 1) * Model.PageSize + 1;
+                    var lastItem = Math.Min(Model.CurrentPage * Model.PageSize, Model.TotalCount);
+                    <nav class="d-flex align-items-center justify-content-between flex-wrap gap-3 mt-4"
+                         aria-label="Pagination des événements">
+                        <span class="small text-body-secondary">
+                            @firstItem à @lastItem sur @Model.TotalCount événement(s)
+                        </span>
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            <span class="small text-body-secondary">Par page :</span>
+                            @foreach (var size in new[] { 20, 50 })
+                            {
+                                <a asp-page="/Evenements" asp-route-filter="all"
+                                   asp-route-tab="@Model.CurrentTab" asp-route-page="1"
+                                   asp-route-pageSize="@size"
+                                   class="btn btn-sm @(Model.PageSize == size ? "btn-warning" : "btn-outline-warning")"
+                                   aria-current="@(Model.PageSize == size ? "page" : null)">@size</a>
+                            }
+                        </div>
+                        <div class="d-flex align-items-center flex-wrap gap-2">
+                            @if (Model.CurrentPage > 1)
+                            {
+                                <a asp-page="/Evenements" asp-route-filter="all"
+                                   asp-route-tab="@Model.CurrentTab"
+                                   asp-route-page="@(Model.CurrentPage - 1)"
+                                   asp-route-pageSize="@Model.PageSize"
+                                   class="btn btn-outline-warning btn-sm">Précédent</a>
+                            }
+                            <span class="small text-body-secondary">Page @Model.CurrentPage / @Math.Max(1, Model.TotalPages)</span>
+                            @if (Model.CurrentPage < Model.TotalPages)
+                            {
+                                <a asp-page="/Evenements" asp-route-filter="all"
+                                   asp-route-tab="@Model.CurrentTab"
+                                   asp-route-page="@(Model.CurrentPage + 1)"
+                                   asp-route-pageSize="@Model.PageSize"
+                                   class="btn btn-outline-warning btn-sm">Suivant</a>
+                            }
+                        </div>
+                    </nav>
+                }
+            </section>
+        }
+
+</section>
+
+@section Scripts
+{
+    <script src="~/js/community-events.js"
+            asp-append-version="true"
+            defer></script>
+
+    @if (Model.IsAdmin)
+    {
+        <script src="~/js/admin.js"
+                asp-append-version="true"
+                defer></script>
+    }
+}

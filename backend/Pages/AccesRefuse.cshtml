@@ -1,0 +1,38 @@
+
+@page
+@model Esportify.Api.Pages.AccesRefuseModel
+
+@{
+    ViewData["Title"] = "Accès refusé - Esportify+";
+}
+
+<div class="container py-4">
+
+    <section class="card mx-auto shadow-sm"
+             style="max-width: 720px;"
+             aria-labelledby="access-denied-title">
+
+        <div class="card-body p-sm-5 p-4">
+
+            <p class="text-uppercase fw-semibold text-warning mb-2">
+                403 · Accès refusé
+            </p>
+
+            <h1 id="access-denied-title" class="h2 fw-bold mb-3">
+                Vous n'avez pas accès à cette page
+            </h1>
+
+            <p class="text-body-secondary mb-4">
+                Votre compte ne dispose pas de l'autorisation nécessaire.
+            </p>
+
+            <a asp-page="/Index"
+               class="btn btn-primary">
+                Retour à l'accueil
+            </a>
+
+        </div>
+
+    </section>
+
+</div>
