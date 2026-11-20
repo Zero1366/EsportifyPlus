@@ -272,7 +272,7 @@ html[data-contrast=high] :focus-visible {
 html[data-contrast=high] .skip-link:focus-visible {
   outline-color: #000000;
 }
-html[data-contrast=high] #contrast-toggle[aria-pressed=true],
+html[data-contrast=high] #reading-contrast-toggle[aria-pressed=true],
 html[data-contrast=high] #text-size-toggle[aria-pressed=true] {
   border-color: #ffdf55;
   box-shadow: 0 0 0 2px #ffdf55;
@@ -818,7 +818,7 @@ html[data-reading-size=large] #reading-size-cycle {
     order: 6;
     display: grid;
     flex: 1 1 100%;
-    grid-template-columns: repeat(3, 44px);
+    grid-template-columns: repeat(4, 44px);
     align-items: center;
     justify-content: start;
     justify-items: center;

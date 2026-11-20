@@ -9,11 +9,12 @@
         zoom: "esportify-text-size",
         size: "esportify-reading-size",
         bold: "esportify-reading-bold",
-        warm: "esportify-reading-warm"
+        warm: "esportify-reading-warm",
+        contrast: "esportify-reading-contrast"
     };
     const sizes = ["normal", "comfort", "large"];
     const labels = { normal: "Normale", comfort: "Confort", large: "Grande" };
-    const state = { remember: false, zoom: false, size: "normal", bold: false, warm: false };
+    const state = { remember: false, zoom: false, size: "normal", bold: false, warm: false, contrast: false };
     let confirmationTimer = null;
 
     function readValue(key) {
@@ -44,6 +45,7 @@
         state.zoom = readValue(keys.zoom) === "true";
         state.bold = readValue(keys.bold) === "true";
         state.warm = readValue(keys.warm) === "true";
+        state.contrast = readValue(keys.contrast) === "true";
         const size = readValue(keys.size);
         state.size = sizes.includes(size) ? size : "normal";
     }
@@ -58,6 +60,7 @@
         writeValue(keys.size, state.size);
         writeValue(keys.bold, String(state.bold));
         writeValue(keys.warm, String(state.warm));
+        writeValue(keys.contrast, String(state.contrast));
     }
 
     function initializeMenu() {
@@ -119,12 +122,23 @@
         button.title = state.warm ? "Teinte activée" : "Teinte désactivée";
     }
 
+    function updateContrastButton() {
+        const button = document.querySelector("#reading-contrast-toggle");
+        if (state.contrast) root.dataset.contrast = "high";
+        else delete root.dataset.contrast;
+        if (!button) return;
+        button.setAttribute("aria-pressed", String(state.contrast));
+        button.setAttribute("aria-label", state.contrast ? "Désactiver le contraste élevé" : "Activer le contraste élevé");
+        button.title = state.contrast ? "Contraste élevé activé" : "Contraste élevé désactivé";
+    }
+
     function applyAll() {
         applyZoom();
         applyReadingAttributes();
         updateSizeButton();
         updateBoldButton();
         updateWarmButton();
+        updateContrastButton();
         const checkbox = document.querySelector("#reading-save-preferences");
         if (checkbox) checkbox.checked = state.remember;
     }
@@ -167,6 +181,7 @@
         state.size = "normal";
         state.bold = false;
         state.warm = false;
+        state.contrast = false;
         state.remember = false;
         eraseSavedSettings();
         applyAll();
@@ -194,6 +209,10 @@
             state.warm = !state.warm;
             applyChange(state.warm ? "Teinte chaude activée" : "Teinte chaude désactivée");
         });
+        document.querySelector("#reading-contrast-toggle")?.addEventListener("click", () => {
+            state.contrast = !state.contrast;
+            applyChange(state.contrast ? "Contraste élevé activé" : "Contraste élevé désactivé");
+        });
         document.querySelector("#reading-save-preferences")?.addEventListener("change", event => {
             state.remember = event.currentTarget.checked;
             persistSettings();
@@ -214,7 +233,7 @@
     function initialize() {
         root.classList.add("js-enabled");
         delete root.dataset.reading;
-        delete root.dataset.contrast;
+        // Le contraste est restauré uniquement si la sauvegarde a été autorisée.
         eraseValue("esportify-reading-enabled");
         eraseValue("esportify-high-contrast");
         loadSettings();

@@ -300,7 +300,7 @@ html[data-contrast="high"] {
         outline-color: #000000;
     }
     // Signaler clairement l'état des boutons d'accessibilité.
-    #contrast-toggle[aria-pressed="true"],
+    #reading-contrast-toggle[aria-pressed="true"],
     #text-size-toggle[aria-pressed="true"] {
         border-color: #ffdf55;
         box-shadow: 0 0 0 2px #ffdf55;
@@ -874,7 +874,7 @@ html[data-reading-warm="enabled"] body::after {
             order: 6;
             display: grid;
             flex: 1 1 100%;
-            grid-template-columns: repeat(3, 44px);
+            grid-template-columns: repeat(4, 44px);
             align-items: center;
             justify-content: start;
             justify-items: center;
