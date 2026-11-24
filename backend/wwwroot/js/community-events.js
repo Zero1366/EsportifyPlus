@@ -7,6 +7,7 @@
 const eventStatus = document.getElementById("event-status");
 const eventApiRoot = "/api/community-events";
 const refreshIntervalMs = 30000;
+const eventRefreshBatchSize = 5;
 // Les inscriptions classiques ferment cinq minutes avant le début.
 const registrationLockDelayMs = 5 * 60 * 1000;
 // La gestion d'un événement suit les mêmes règles que les tournois.
@@ -65,7 +66,7 @@ function getToken(form) {
 
 function validateEndpoint(endpoint) {
     if (typeof endpoint !== "string" ||
-        !endpoint.startsWith(`${eventApiRoot}`) ||
+        !endpoint.startsWith(eventApiRoot) ||
         endpoint.startsWith("//")) {
         throw new Error("Adresse API invalide.");
     }
@@ -856,6 +857,10 @@ function updateLocalParticipationLock(card, now) {
 
 // Réévaluer les délais chaque seconde, sans requête API.
 function updateLocalEventLocks() {
+    if (document.hidden) {
+        return;
+    }
+
     const now = Date.now();
     for (const card of document.querySelectorAll("[data-event-card]")) {
         updateLocalParticipationLock(card, now);
@@ -955,14 +960,40 @@ async function refreshEventCard(card) {
 let isRefreshing = false;
 let refreshErrorShown = false;
 
+function canRefreshEventCard(card) {
+    return card.isConnected &&
+        !card.closest("[hidden]");
+}
+
+async function refreshEventBatches(cards, index = 0, results = []) {
+    if (document.hidden || index >= cards.length) {
+        return results;
+    }
+
+    const batch = cards
+        .slice(index, index + eventRefreshBatchSize)
+        .filter(canRefreshEventCard);
+
+    const batchResults = await Promise.allSettled(
+        batch.map(refreshEventCard)
+    );
+
+    results.push(...batchResults);
+
+    return refreshEventBatches(
+        cards,
+        index + eventRefreshBatchSize,
+        results
+    );
+}
+
 async function refreshEvents() {
     if (isRefreshing || document.hidden) {
         return;
     }
 
-    const cards = [
-        ...document.querySelectorAll("[data-event-card]")
-    ];
+    const cards = [...document.querySelectorAll("[data-event-card]")]
+        .filter(canRefreshEventCard);
 
     if (cards.length === 0) {
         return;
@@ -971,9 +1002,7 @@ async function refreshEvents() {
     isRefreshing = true;
 
     try {
-        const results = await Promise.allSettled(
-            cards.map(refreshEventCard)
-        );
+        const results = await refreshEventBatches(cards);
 
         const hasFailures = results.some(
             (result) => result.status === "rejected"

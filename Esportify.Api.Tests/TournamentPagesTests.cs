@@ -7,6 +7,8 @@ namespace Esportify.Api.Tests;
 
 public class TournamentPagesTests
 {
+    private const int TournamentPageSize = 50;
+
     [Fact]
     public async Task PlayerPageShowsAndReflectsTournamentRegistration()
     {
@@ -15,6 +17,7 @@ public class TournamentPagesTests
 
         using var admin = await TestApi.LoginAsync(fixture, fixture.Admin);
         using var player = await TestApi.LoginAsync(fixture, fixture.Player1);
+
         var tournamentId = await TestApi.CreateTournamentAsync(admin, 16);
 
         try
@@ -22,27 +25,29 @@ public class TournamentPagesTests
             var endpoint = TestApi.RegistrationUrl(tournamentId);
             var escapedEndpoint = Regex.Escape(endpoint);
 
-            using var initialPage = await player.GetAsync("/Tournois");
-            Assert.Equal(HttpStatusCode.OK, initialPage.StatusCode);
-
-            var initialHtml = await initialPage.Content.ReadAsStringAsync();
+            var initialHtml = await FindTournamentPageAsync(
+                player,
+                tournamentId);
 
             Assert.Contains(
                 $"data-endpoint=\"{endpoint}\"",
                 initialHtml);
 
-            // Accepter les espaces et retours à la ligne HTML.
             Assert.Matches(
                 @"data-registration-count\s*>\s*0\s*</span>",
                 initialHtml);
 
-            using var registration = await player.PostAsync(endpoint, null);
-            Assert.Equal(HttpStatusCode.Created, registration.StatusCode);
+            using var registration = await player.PostAsync(
+                endpoint,
+                null);
 
-            using var registeredPage = await player.GetAsync("/Tournois");
-            Assert.Equal(HttpStatusCode.OK, registeredPage.StatusCode);
+            Assert.Equal(
+                HttpStatusCode.Created,
+                registration.StatusCode);
 
-            var registeredHtml = await registeredPage.Content.ReadAsStringAsync();
+            var registeredHtml = await FindTournamentPageAsync(
+                player,
+                tournamentId);
 
             // Le formulaire de désinscription doit exister.
             Assert.Matches(
@@ -50,12 +55,14 @@ public class TournamentPagesTests
                 registeredHtml);
 
             using var unregister = await player.DeleteAsync(endpoint);
-            Assert.Equal(HttpStatusCode.NoContent, unregister.StatusCode);
 
-            using var unregisteredPage = await player.GetAsync("/Tournois");
-            Assert.Equal(HttpStatusCode.OK, unregisteredPage.StatusCode);
+            Assert.Equal(
+                HttpStatusCode.NoContent,
+                unregister.StatusCode);
 
-            var unregisteredHtml = await unregisteredPage.Content.ReadAsStringAsync();
+            var unregisteredHtml = await FindTournamentPageAsync(
+                player,
+                tournamentId);
 
             // Le formulaire d'inscription doit toujours exister.
             Assert.Matches(
@@ -64,7 +71,9 @@ public class TournamentPagesTests
         }
         finally
         {
-            await TestApi.DeleteTournamentAsync(admin, tournamentId);
+            await TestApi.DeleteTournamentAsync(
+                admin,
+                tournamentId);
         }
     }
 
@@ -74,8 +83,14 @@ public class TournamentPagesTests
         await using var fixture = new TestDatabaseFixture();
         await fixture.InitializeAsync();
 
-        using var admin = await TestApi.LoginAsync(fixture, fixture.Admin);
-        var tournamentId = await TestApi.CreateTournamentAsync(admin, 16);
+        using var admin = await TestApi.LoginAsync(
+            fixture,
+            fixture.Admin);
+
+        var tournamentId = await TestApi.CreateTournamentAsync(
+            admin,
+            16);
+
         Guid? noteId = null;
 
         try
@@ -88,42 +103,58 @@ public class TournamentPagesTests
                     content = "Temporary note for an isolated integration test."
                 });
 
-            Assert.Equal(HttpStatusCode.Created, noteResponse.StatusCode);
+            Assert.Equal(
+                HttpStatusCode.Created,
+                noteResponse.StatusCode);
 
             using var noteJson = await JsonDocument.ParseAsync(
                 await noteResponse.Content.ReadAsStreamAsync());
 
-            noteId = noteJson.RootElement.GetProperty("id").GetGuid();
+            noteId = noteJson.RootElement
+                .GetProperty("id")
+                .GetGuid();
 
-            // Les formulaires de gestion des tournois se trouvent désormais
-            // sur /Tournois, et non sur /Administration.
-            using var tournamentPage = await admin.GetAsync("/Tournois");
-            Assert.Equal(HttpStatusCode.OK, tournamentPage.StatusCode);
-
-            var tournamentHtml = await tournamentPage.Content.ReadAsStringAsync();
+            // Rechercher le tournoi dans les pages officielles.
+            var tournamentHtml = await FindTournamentPageAsync(
+                admin,
+                tournamentId);
 
             AssertFormAction(
                 tournamentHtml,
                 "POST",
                 "/api/tournaments");
 
-            // Un tournoi officiel créé par Admin doit apparaître sur la page.
-            // Le formulaire PUT appartient aux tournois communautaires
-            // et n'est pas attendu pour ce tournoi officiel.
+            // Le tournoi officiel doit rester accessible
+            // malgré la pagination.
             Assert.Contains(
                 $"data-tournament-id=\"{tournamentId}\"",
                 tournamentHtml);
-            Assert.Contains("data-tournament-panel=\"official\"", tournamentHtml);
+
+            Assert.Contains(
+                "data-tournament-panel=\"official\"",
+                tournamentHtml);
 
             // L'administration conserve les comptes et les notes LiteDB.
-            using var adminPage = await admin.GetAsync("/Administration");
-            Assert.Equal(HttpStatusCode.OK, adminPage.StatusCode);
+            using var adminPage = await admin.GetAsync(
+                "/Administration");
+
+            Assert.Equal(
+                HttpStatusCode.OK,
+                adminPage.StatusCode);
 
             var adminHtml = await adminPage.Content.ReadAsStringAsync();
 
-            Assert.Contains("data-admin-users", adminHtml);
-            Assert.Contains("Admin page integration test", adminHtml);
-            Assert.Contains($"/api/project-notes/{noteId}", adminHtml);
+            Assert.Contains(
+                "data-admin-users",
+                adminHtml);
+
+            Assert.Contains(
+                "Admin page integration test",
+                adminHtml);
+
+            Assert.Contains(
+                $"/api/project-notes/{noteId}",
+                adminHtml);
         }
         finally
         {
@@ -134,14 +165,91 @@ public class TournamentPagesTests
                     using var deleteNote = await admin.DeleteAsync(
                         $"/api/project-notes/{noteId}");
 
-                    Assert.Equal(HttpStatusCode.NoContent, deleteNote.StatusCode);
+                    Assert.Equal(
+                        HttpStatusCode.NoContent,
+                        deleteNote.StatusCode);
                 }
             }
             finally
             {
-                await TestApi.DeleteTournamentAsync(admin, tournamentId);
+                await TestApi.DeleteTournamentAsync(
+                    admin,
+                    tournamentId);
             }
         }
+    }
+
+    private static async Task<string> FindTournamentPageAsync(
+        HttpClient client,
+        int tournamentId)
+    {
+        var tournamentMarker =
+            $"data-tournament-id=\"{tournamentId}\"";
+
+        var currentPage = 1;
+        var totalPages = 1;
+
+        do
+        {
+            var url =
+                $"/Tournois?officialPage={currentPage}" +
+                $"&pageSize={TournamentPageSize}";
+
+            using var response = await client.GetAsync(url);
+
+            Assert.Equal(
+                HttpStatusCode.OK,
+                response.StatusCode);
+
+            var html = await response.Content.ReadAsStringAsync();
+
+            if (html.Contains(
+                    tournamentMarker,
+                    StringComparison.Ordinal))
+            {
+                return html;
+            }
+
+            totalPages = GetOfficialTotalPages(html);
+            currentPage++;
+        }
+        while (currentPage <= totalPages);
+
+        throw new InvalidOperationException(
+            $"Le tournoi {tournamentId} est introuvable " +
+            $"dans les {totalPages} pages officielles.");
+    }
+
+    private static int GetOfficialTotalPages(string html)
+    {
+        var navigation = Regex.Match(
+            html,
+            @"<nav\b[^>]*aria-label=""Pagination des tournois officiels""[^>]*>[\s\S]*?</nav>",
+            RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(2));
+
+        Assert.True(
+            navigation.Success,
+            "La navigation des tournois officiels est introuvable.");
+
+        var pagination = Regex.Match(
+            navigation.Value,
+            @"Page\s+\d+\s*/\s*(\d+)",
+            RegexOptions.CultureInvariant,
+            TimeSpan.FromSeconds(2));
+
+        Assert.True(
+            pagination.Success,
+            "Le nombre de pages officielles est introuvable.");
+
+        Assert.True(
+            int.TryParse(
+                pagination.Groups[1].Value,
+                out var totalPages) &&
+            totalPages >= 1,
+            "Le nombre de pages officielles est invalide.");
+
+        return totalPages;
     }
 
     private static void AssertFormAction(
@@ -153,8 +261,10 @@ public class TournamentPagesTests
         // sans dépendre de leur ordre ou des retours à la ligne.
         var pattern =
             @"<form\b" +
-            @"(?=[^>]*\bdata-method\s*=\s*""" + Regex.Escape(method) + @""")" +
-            @"(?=[^>]*\bdata-endpoint\s*=\s*""" + Regex.Escape(endpoint) + @""")" +
+            @"(?=[^>]*\bdata-method\s*=\s*""" +
+            Regex.Escape(method) + @""")" +
+            @"(?=[^>]*\bdata-endpoint\s*=\s*""" +
+            Regex.Escape(endpoint) + @""")" +
             @"[^>]*>";
 
         Assert.Matches(pattern, html);

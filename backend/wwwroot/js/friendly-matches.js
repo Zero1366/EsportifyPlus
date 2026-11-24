@@ -1,5 +1,4 @@
-﻿
-"use strict";
+﻿"use strict";
 
 // =====================================
 // 1. CONFIGURATION ET FONCTIONS COMMUNES
@@ -9,6 +8,10 @@ const friendlyForm = document.getElementById("friendly-match-form");
 const friendlyApiRoot = "/api/friendly-matches";
 const friendlyLockDelayMs = 5 * 60 * 1000;
 const friendlyStatusKey = "esportify-friendly-status";
+const friendlyInitialBatchSize = 2;
+const friendlyPanel = document.querySelector("[data-tournament-panel='friendly']");
+const friendlyInitialLoads = [];
+let friendlyLoadPending = false;
 
 function getFriendlyToken(form) {
     return form?.querySelector(
@@ -65,7 +68,7 @@ function validateFriendlyDate(value) {
     const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) {
-        throw new Error("La date du match est invalide.");
+        throw new TypeError("La date du match est invalide.");
     }
 
     if (date.getTime() <= Date.now() + friendlyLockDelayMs) {
@@ -81,27 +84,30 @@ function validateFriendlyDate(value) {
 // 3. PRÉPARATION DES DONNÉES
 // =====================================
 
+function getFriendlyTextField(formData, fieldName) {
+    const value = formData.get(fieldName);
+
+    if (value === null) {
+        return "";
+    }
+
+    if (typeof value !== "string") {
+        throw new TypeError("Un champ texte contient une valeur invalide.");
+    }
+
+    return value.trim();
+}
+
 function getFriendlyMatchData(form) {
     const formData = new FormData(form);
 
-    const name = String(
-        formData.get("Name") ?? ""
-    ).trim();
-
-    const description = String(
-        formData.get("Description") ?? ""
-    ).trim();
-
-    const gameName = String(
-        formData.get("GameName") ?? ""
-    ).trim();
-
-    const maxPlayers = Number(
-        formData.get("MaxPlayers")
-    );
+    const name = getFriendlyTextField(formData, "Name");
+    const description = getFriendlyTextField(formData, "Description");
+    const gameName = getFriendlyTextField(formData, "GameName");
+    const maxPlayers = Number(getFriendlyTextField(formData, "MaxPlayers"));
 
     const startDate = validateFriendlyDate(
-        formData.get("StartDate")
+        getFriendlyTextField(formData, "StartDate")
     );
 
     if (name.length < 3 || name.length > 100) {
@@ -483,22 +489,26 @@ function initializeFriendlyRegistration(card, matchId) {
     );
 
     if (!joinForm || !leaveForm || !status) {
-        return;
+        return null;
     }
 
     let pending = false;
 
     async function updateRegistrationState() {
-        const [count, isRegistered] = await Promise.all([
+        const [count, participation] = await Promise.allSettled([
             refreshFriendlyCount(card, matchId),
             getFriendlyParticipation(matchId)
         ]);
 
-        displayFriendlyRegistration(
-            card,
-            isRegistered,
-            count
-        );
+        if (count.status === "rejected") {
+            throw new Error(getFriendlyError(count.reason));
+        }
+
+        if (participation.status === "rejected") {
+            throw new Error(getFriendlyError(participation.reason));
+        }
+
+        displayFriendlyRegistration(card, participation.value, count.value);
     }
 
     async function submitRegistration(form, method, action) {
@@ -569,9 +579,20 @@ function initializeFriendlyRegistration(card, matchId) {
         );
     });
 
-    updateRegistrationState().catch((error) => {
-        status.textContent = getFriendlyError(error);
-    });
+    return async () => {
+        if (updateFriendlyLockState(card)) {
+            displayFriendlyRegistration(card, false, null);
+            await loadFriendlyCount(card, matchId);
+            return;
+        }
+
+        try {
+            await updateRegistrationState();
+        } catch (error) {
+            markFriendlyCountUnavailable(card);
+            status.textContent = getFriendlyError(error);
+        }
+    };
 }
 
 // =====================================
@@ -743,34 +764,101 @@ function initializeFriendlyManagement(card, matchId) {
 // 12. INITIALISATION DES CARTES
 // =====================================
 
+function markFriendlyCountUnavailable(card) {
+    const countElement = card.querySelector(
+        "[data-friendly-registration-count]"
+    );
+
+    if (countElement?.textContent?.trim() === "…") {
+        countElement.textContent = "Indisponible";
+    }
+}
+
+async function loadFriendlyCount(card, matchId) {
+    try {
+        await refreshFriendlyCount(card, matchId);
+    } catch {
+        markFriendlyCountUnavailable(card);
+    }
+}
+
+function canLoadFriendlyCards() {
+    return !document.hidden && !friendlyPanel?.hidden;
+}
+
+async function loadFriendlyInitialBatches() {
+    if (!canLoadFriendlyCards() || friendlyInitialLoads.length === 0) {
+        return;
+    }
+
+    const batch = friendlyInitialLoads.splice(0, friendlyInitialBatchSize);
+    await Promise.allSettled(batch.map(load => load()));
+    return loadFriendlyInitialBatches();
+}
+
+async function loadVisibleFriendlyCards() {
+    if (friendlyLoadPending || !canLoadFriendlyCards()) {
+        return;
+    }
+
+    friendlyLoadPending = true;
+    try {
+        await loadFriendlyInitialBatches();
+    } finally {
+        friendlyLoadPending = false;
+    }
+}
+
 function initializeFriendlyCards() {
     document.querySelectorAll(
         "[data-friendly-card]"
-    ).forEach((card) => {
-        const matchId = Number(
-            card.dataset.matchId
-        );
+    ).forEach(card => {
+        const matchId = Number(card.dataset.matchId);
 
-        if (!Number.isSafeInteger(matchId) ||
-            matchId <= 0) {
+        if (!Number.isSafeInteger(matchId) || matchId <= 0) {
             return;
         }
 
         updateFriendlyLockState(card);
 
-        refreshFriendlyCount(card, matchId).catch(() => {
-            const countElement = card.querySelector(
-                "[data-friendly-registration-count]"
-            );
+        const loadRegistration = initializeFriendlyRegistration(card, matchId);
+        friendlyInitialLoads.push(
+            loadRegistration ?? (() => loadFriendlyCount(card, matchId))
+        );
 
-            if (countElement) {
-                countElement.textContent = "Indisponible";
+        initializeFriendlyManagement(card, matchId);
+    });
+}
+
+function refreshFriendlyLocks() {
+    if (!document.hidden) {
+        document.querySelectorAll(
+            "[data-friendly-card]"
+        ).forEach(updateFriendlyLockState);
+    }
+}
+
+function initializeFriendlyVisibility() {
+    if (friendlyPanel) {
+        const observer = new MutationObserver(() => {
+            if (!friendlyPanel.hidden) {
+                refreshFriendlyLocks();
+                void loadVisibleFriendlyCards();
             }
         });
 
-        initializeFriendlyRegistration(card, matchId);
-        initializeFriendlyManagement(card, matchId);
+        observer.observe(friendlyPanel, {
+            attributes: true,
+            attributeFilter: ["hidden"]
+        });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+        refreshFriendlyLocks();
+        void loadVisibleFriendlyCards();
     });
+
+    void loadVisibleFriendlyCards();
 }
 
 // =====================================
@@ -780,13 +868,6 @@ function initializeFriendlyCards() {
 restoreFriendlyStatus();
 initializeFriendlyCreation();
 initializeFriendlyCards();
+initializeFriendlyVisibility();
 
-// Recontrôler le verrouillage lorsque
-// le visiteur revient sur l'onglet.
-document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) {
-        document.querySelectorAll(
-            "[data-friendly-card]"
-        ).forEach(updateFriendlyLockState);
-    }
-});
+window.setInterval(refreshFriendlyLocks, 1000);

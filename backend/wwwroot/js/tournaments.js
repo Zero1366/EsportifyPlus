@@ -18,6 +18,7 @@ const tournamentManagementDelayMs = 3 * 60 * 1000;
 const tournamentRegistrationDelayMs = 5 * 60 * 1000;
 
 const tournamentRefreshMs = 15000;
+const tournamentRefreshBatchSize = 5;
 
 const resultIntegerFields = {
     TeamOneScore: {
@@ -1080,10 +1081,37 @@ async function refreshSimulatedTournamentCard(card) {
     return false;
 }
 
+function canRefreshSimulatedTournaments() {
+    const panel = document.querySelector(
+        "[data-tournament-panel='official']"
+    );
+
+    return !document.hidden && panel !== null && !panel.hidden;
+}
+
+async function refreshSimulatedTournamentBatches(cards, index = 0, results = []) {
+    if (index >= cards.length || !canRefreshSimulatedTournaments()) {
+        return results;
+    }
+
+    const batch = cards.slice(index, index + tournamentRefreshBatchSize);
+    const batchResults = await Promise.allSettled(
+        batch.map(refreshSimulatedTournamentCard)
+    );
+
+    results.push(...batchResults);
+
+    return refreshSimulatedTournamentBatches(
+        cards,
+        index + tournamentRefreshBatchSize,
+        results
+    );
+}
+
 async function refreshSimulatedTournaments() {
     if (
         tournamentRefreshPending ||
-        document.hidden
+        !canRefreshSimulatedTournaments()
     ) {
         return;
     }
@@ -1101,9 +1129,11 @@ async function refreshSimulatedTournaments() {
     tournamentRefreshPending = true;
 
     try {
-        const results = await Promise.allSettled(
-            cards.map(refreshSimulatedTournamentCard)
-        );
+        const results = await refreshSimulatedTournamentBatches(cards);
+
+        if (!canRefreshSimulatedTournaments() || results.length !== cards.length) {
+            return;
+        }
 
         const completed = results.some(
             result =>
@@ -1259,6 +1289,7 @@ document.addEventListener(
             document.querySelectorAll(
                 "[data-tournament-card]"
             ).forEach(updateTournamentLockState);
+            void refreshSimulatedTournaments();
         }
     }
 );
@@ -1400,6 +1431,16 @@ function initializeTournamentCategories() {
                 panel.dataset.tournamentPanel !== category;
         }
 
+        const categoryHash = category === "friendly"
+            ? "#friendly-matches-title"
+            : `#${category}-tournaments-title`;
+
+        if (window.location.hash !== categoryHash) {
+            const url = new URL(window.location.href);
+            url.hash = categoryHash;
+            window.history.replaceState(window.history.state, "", url);
+        }
+
         try {
             sessionStorage.setItem(
                 storageKey,
@@ -1407,6 +1448,10 @@ function initializeTournamentCategories() {
             );
         } catch {
             // Le choix reste valide pendant la page.
+        }
+
+        if (category === "official") {
+            void refreshSimulatedTournaments();
         }
     }
 
