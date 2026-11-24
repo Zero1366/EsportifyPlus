@@ -15,17 +15,25 @@ RUN dotnet publish "Esportify.Api.csproj" \
     --no-restore \
     /p:UseAppHost=false
 
-# Image pour exécuter l'API
+# Image pour executer l'API
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 
 WORKDIR /app
 
+# Installation de la bibliotheque Kerberos / GSSAPI
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgssapi-krb5-2 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Configuration de l'environnement
 ENV ASPNETCORE_URLS=http://+:8080 \
+    ASPNETCORE_HTTP_PORTS="" \
+    ASPNETCORE_HTTPS_PORTS="" \
     ASPNETCORE_ENVIRONMENT=Production \
     DOTNET_RUNNING_IN_CONTAINER=true \
     DataProtection__KeysPath=/app/data/keys
 
-# Répertoires persistants LiteDB et Data Protection
+# Repertoires persistants LiteDB et Data Protection
 RUN mkdir -p /app/App_Data/nosql /app/data/keys && \
     chown -R $APP_UID:$APP_UID /app/App_Data /app/data && \
     chmod 700 /app/App_Data/nosql /app/data/keys
