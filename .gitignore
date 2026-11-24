@@ -1,27 +1,7 @@
-/node_modules/
-/dist/
-.env
-.env.*
-!.env.example
-**/secrets.json
-*.csproj.user
+# =====================================
+# 1. VISUAL STUDIO / .NET
+# =====================================
 
-# Generated files
-**/node_modules/
-**/dist/
-**/bin/
-**/obj/
-.vs/
-**/.vs/
-*.log
-*.db
-*.db-wal
-*.db-shm
-
-backend/database/*.db-wal
-backend/database/*.db-shm
-
-# Visual Studio / .NET
 .vs/
 .vscode/
 [Bb]in/
@@ -30,179 +10,160 @@ backend/database/*.db-shm
 *.suo
 *.csproj.user
 
-# Node.js et fichiers generes
+# =====================================
+# 2. NODE.JS / SASS
+# =====================================
+
 node_modules/
 dist/
+*.css.map
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =====================================
+# 3. VARIABLES D'ENVIRONNEMENT
+# =====================================
+
 .env
 .env.*
 !.env.example
 
-# Sauvegardes et fichiers temporaires
-*.bak
-*.backup
-*.tmp
-*.log
+# =====================================
+# 4. CONFIGURATIONS SENSIBLES
+# =====================================
 
-# Certificats et cles privees
+secrets.json
+appsettings.json
+appsettings.Production.json
+appsettings.Testing.json
+appsettings.Development.json
+appsettings.Local.json
+appsettings.*.local.json
+
+# =====================================
+# 5. CERTIFICATS ET CLES PRIVEES
+# =====================================
+
 *.pfx
 *.p12
 *.pem
 *.key
+*.snk
 
-# Bases de donnees locales
+# =====================================
+# 6. BASES DE DONNEES LOCALES
+# =====================================
+
 *.db
-*.sqlite
-*.sqlite3
 *.db-shm
 *.db-wal
-**/Sauvegardes_PostgreSQL/
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3-shm
+*.sqlite3-wal
 
-# Configuration potentiellement sensible
-**/secrets.json
-**/appsettings.json
-**/appsettings.Production.json
-**/appsettings.Testing.json
+Sauvegardes_PostgreSQL/
 
-# Outils et captures locaux
-Capture/
-Outil De Capture/
+# =====================================
+# 7. DONNEES LOCALES DE L'APPLICATION
+# =====================================
 
-# Visual Studio / .NET
-.vs/
-.vscode/
-[Bb]in/
-[Oo]bj/
-*.user
-*.suo
-*.csproj.user
+/backend/App_Data/
+/backend/data/keys/
+/backend/https/
 
-# Node.js et fichiers generes
-node_modules/
-dist/
-.env
-.env.*
-!.env.example
+# =====================================
+# 8. DOCKER - CONFIGURATIONS LOCALES
+# =====================================
 
-# Sauvegardes et fichiers temporaires
+docker-compose.override.yml
+docker-compose.override.yaml
+compose.override.yml
+compose.override.yaml
+
+# =====================================
+# 9. SAUVEGARDES ET FICHIERS TEMPORAIRES
+# =====================================
+
 *.bak
 *.backup
 *.tmp
+*.temp
 *.log
+*.zip
+*.7z
+*.rar
+*.dump
 
-# Certificats et cles privees
-*.pfx
-*.p12
-*.pem
-*.key
+# =====================================
+# 10. RESULTATS DES TESTS
+# =====================================
 
-# Bases de donnees locales
-*.db
-*.sqlite
-*.sqlite3
-*.db-shm
-*.db-wal
-**/Sauvegardes_PostgreSQL/
+TestResults/
+*.trx
+coverage.cobertura.xml
+coverage.opencover.xml
+coverage.json
+coverage.info
+*.coverage
+*.coveragexml
 
-# Configuration potentiellement sensible
-**/secrets.json
-**/appsettings.json
-**/appsettings.Production.json
-**/appsettings.Testing.json
+resultats_tests.txt
+resultats-tests.txt
 
-# Outils et captures locaux
+# =====================================
+# 11. SONARQUBE
+# =====================================
+
+.sonarqube/
+.scannerwork/
+
+# =====================================
+# 12. OUTILS ET CAPTURES LOCALES
+# =====================================
+
 Capture/
 Outil De Capture/
 
-# Archives documentaires historiques locales
+# =====================================
+# 13. INVENTAIRES ET AUDITS LOCAUX
+# =====================================
+
+Audit_Git_Local.txt
+Fichiers_A_Publier.txt
+
+# =====================================
+# 14. EXPORTS REPOMIX
+# =====================================
+
+/EsportifyPlus.xml
+/repomix-esportify-audit.xml
+repomix-output.xml
+repomix-output.txt
+repomix-output.md
+repomix-output.json
+
+# =====================================
+# 15. ARCHIVES DOCUMENTAIRES
+# =====================================
+
 /Documents/03_Validation_Technique/Rapports_Backend_Historiques/
 /Documents/03_Validation_Technique/Scripts_SQL_Historiques/
+/Documents/03_Validation_Technique/Archives_Audits/
+/Documents/03_Validation_Technique/Archives_Sources_Historiques/
+/Documents/03_Validation_Technique/Mesures_V4/
+/Documents/03_Validation_Technique/V2_V3_Historique/
+/Documents/03_Validation_Technique/Scripts_Historiques/
 /Documents/04_Examen_DWWM/04_Ressources_Potentiellement_Utiles/
 
-# Inventaires et audits locaux
-**/Audit_Git_Local.txt
-**/Fichiers_A_Publier.txt
+# =====================================
+# 16. FICHIERS SYSTEME
+# =====================================
 
-# Archives et sauvegardes locales
-*.zip
-*.7z
-*.rar
-*.bak
-*.backup
-
-# Rapports de tests volumineux
-**/resultats_tests.txt
-**/resultats-tests.txt
-
-# Anciennes archives techniques
-/Documents/03_Validation_Technique/Archives_Audits/
-/Documents/03_Validation_Technique/Archives_Sources_Historiques/
-/Documents/03_Validation_Technique/Mesures_V4/
-/Documents/03_Validation_Technique/V2_V3_Historique/
-
-# Fichiers generes par Sass
-*.css.map
-
-
-# Archives et sauvegardes locales
-*.zip
-*.7z
-*.rar
-*.bak
-*.backup
-
-# Rapports de tests volumineux
-**/resultats_tests.txt
-**/resultats-tests.txt
-
-# Anciennes archives techniques
-/Documents/03_Validation_Technique/Archives_Audits/
-/Documents/03_Validation_Technique/Archives_Sources_Historiques/
-/Documents/03_Validation_Technique/Mesures_V4/
-/Documents/03_Validation_Technique/V2_V3_Historique/
-
-# Fichiers generes par Sass
-*.css.map
-
-
-# Archives et sauvegardes locales
-*.zip
-*.7z
-*.rar
-*.bak
-*.backup
-
-# Rapports de tests volumineux
-**/resultats_tests.txt
-**/resultats-tests.txt
-
-# Anciennes archives techniques
-/Documents/03_Validation_Technique/Archives_Audits/
-/Documents/03_Validation_Technique/Archives_Sources_Historiques/
-/Documents/03_Validation_Technique/Mesures_V4/
-/Documents/03_Validation_Technique/V2_V3_Historique/
-
-# Fichiers generes par Sass
-*.css.map
-
-# Configuration de developpement locale
-**/appsettings.Development.json
-**/appsettings.*.local.json
-
-# Anciens scripts de migration
-/Documents/03_Validation_Technique/Scripts_Historiques/
-
-# Resultats generes automatiquement par les tests
-**/TestResults/
-*.trx
-coverage.cobertura.xml
-coverage.opencover.xml
-*.coverage
-*.coveragexml
-
-# Resultats generes automatiquement par les tests
-**/TestResults/
-*.trx
-coverage.cobertura.xml
-coverage.opencover.xml
-*.coverage
-*.coveragexml
+.DS_Store
+Thumbs.db
+Desktop.ini
