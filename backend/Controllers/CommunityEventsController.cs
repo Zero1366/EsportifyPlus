@@ -15,6 +15,8 @@ namespace Esportify.Api.Controllers;
 [Route("api/community-events")]
 public class CommunityEventsController : ControllerBase
 {
+    private const string AdminRole = "Admin";
+    private const string EventNotFoundMessage = "Événement introuvable.";
     private const string FictionalContribution = "fictional_contribution";
     private static readonly TimeSpan ClassicManagementLock = TimeSpan.FromMinutes(3);
     private static readonly TimeSpan QuickManagementLock = TimeSpan.FromMinutes(1);
@@ -44,7 +46,7 @@ public class CommunityEventsController : ControllerBase
     {
         var now = DateTime.UtcNow;
         var userId = GetCurrentUserId();
-        var isAdmin = User.IsInRole("Admin");
+        var isAdmin = User.IsInRole(AdminRole);
         var query = _db.CommunityEvents
             .AsNoTracking()
             .Where(eventItem => eventItem.IsVisible || isAdmin || eventItem.CreatorId == userId)
@@ -123,7 +125,7 @@ public class CommunityEventsController : ControllerBase
     public async Task<IActionResult> GetById(int id)
     {
         var userId = GetCurrentUserId();
-        var isAdmin = User.IsInRole("Admin");
+        var isAdmin = User.IsInRole(AdminRole);
         var e = await _db.CommunityEvents
             .AsNoTracking()
             .Where(item => item.Id == id &&
@@ -223,7 +225,7 @@ public class CommunityEventsController : ControllerBase
             var created = await _eventService.CreateAsync(
                 userId,
                 request,
-                User.IsInRole("Admin"));
+                User.IsInRole(AdminRole));
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -277,7 +279,7 @@ public class CommunityEventsController : ControllerBase
             });
         }
 
-        var isAdmin = User.IsInRole("Admin");
+        var isAdmin = User.IsInRole(AdminRole);
 
         var error = ValidateEventUpdate(
             eventItem,
@@ -462,10 +464,10 @@ public class CommunityEventsController : ControllerBase
         var eventItem = await FindLockedEventAsync(id);
         if (eventItem is null)
         {
-            return NotFound(new { Message = "Événement introuvable." });
+            return NotFound(new { Message = EventNotFoundMessage });
         }
 
-        if (!CanControlVisibilityOrDelete(eventItem, userId, User.IsInRole("Admin")))
+        if (!CanControlVisibilityOrDelete(eventItem, userId, User.IsInRole(AdminRole)))
         {
             return Forbid();
         }
@@ -501,7 +503,7 @@ public class CommunityEventsController : ControllerBase
             return Unauthorized();
         }
 
-        var isAdmin = User.IsInRole("Admin");
+        var isAdmin = User.IsInRole(AdminRole);
         var cancellationToken = HttpContext.RequestAborted;
 
         // Une même limite couvre tournois et événements. Le verrou empêche
@@ -514,7 +516,7 @@ public class CommunityEventsController : ControllerBase
 
         if (eventItem is null)
         {
-            return NotFound(new { Message = "Événement introuvable." });
+            return NotFound(new { Message = EventNotFoundMessage });
         }
 
         if (!CanControlVisibilityOrDelete(eventItem, userId, isAdmin))
@@ -597,30 +599,37 @@ public class CommunityEventsController : ControllerBase
     public async Task<IActionResult> GetParticipants(int id)
     {
         var userId = GetCurrentUserId();
-        var isAdmin = User.IsInRole("Admin");
-        var exists = await _db.CommunityEvents
-            .AsNoTracking()
-            .AnyAsync(item => item.Id == id &&
-                (item.IsVisible || isAdmin || item.CreatorId == userId));
 
-        if (!exists)
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Unauthorized();
+        }
+
+        var isAdmin = User.IsInRole(AdminRole);
+
+        // Vérifier la visibilité et compter dans une seule requête.
+        var result = await _db.CommunityEvents
+            .AsNoTracking()
+            .Where(item => item.Id == id &&
+                (item.IsVisible || isAdmin || item.CreatorId == userId))
+            .Select(item => new
+            {
+                EventId = item.Id,
+                ParticipantCount = _db.CommunityEventRegistrations
+                    .Count(registration =>
+                        registration.CommunityEventId == item.Id)
+            })
+            .FirstOrDefaultAsync(HttpContext.RequestAborted);
+
+        if (result is null)
         {
             return NotFound(new
             {
-                Message = "Événement introuvable."
+                Message = EventNotFoundMessage
             });
         }
 
-        var count = await _db.CommunityEventRegistrations
-            .AsNoTracking()
-            .CountAsync(registration =>
-                registration.CommunityEventId == id);
-
-        return Ok(new
-        {
-            EventId = id,
-            ParticipantCount = count
-        });
+        return Ok(result);
     }
 
     [HttpGet("{id:int}/participants/mine")]
@@ -634,29 +643,35 @@ public class CommunityEventsController : ControllerBase
             return Unauthorized();
         }
 
-        var exists = await _db.CommunityEvents
+        // Un joueur déjà inscrit peut consulter sa propre participation,
+        // même si l'événement a été masqué depuis son inscription.
+        var result = await _db.CommunityEvents
             .AsNoTracking()
-            .AnyAsync(item => item.Id == id &&
-                (item.IsVisible || item.CreatorId == playerId));
+            .Where(item => item.Id == id)
+            .Select(item => new
+            {
+                EventId = item.Id,
+                CanAccess = item.IsVisible || item.CreatorId == playerId,
+                IsRegistered = _db.CommunityEventRegistrations
+                    .Any(registration =>
+                        registration.CommunityEventId == item.Id &&
+                        registration.PlayerId == playerId)
+            })
+            .Where(item => item.CanAccess || item.IsRegistered)
+            .FirstOrDefaultAsync(HttpContext.RequestAborted);
 
-        if (!exists)
+        if (result is null)
         {
             return NotFound(new
             {
-                Message = "Événement introuvable."
+                Message = EventNotFoundMessage
             });
         }
 
-        var isRegistered = await _db.CommunityEventRegistrations
-            .AsNoTracking()
-            .AnyAsync(registration =>
-                registration.CommunityEventId == id &&
-                registration.PlayerId == playerId);
-
         return Ok(new
         {
-            EventId = id,
-            IsRegistered = isRegistered
+            result.EventId,
+            result.IsRegistered
         });
     }
 
@@ -672,14 +687,7 @@ public class CommunityEventsController : ControllerBase
             return Unauthorized();
         }
 
-        var canRegister = await _db.CommunityEvents.AsNoTracking()
-            .AnyAsync(e => e.Id == id &&
-                (e.IsVisible || e.CreatorId == playerId), HttpContext.RequestAborted);
-        if (!canRegister)
-        {
-            return NotFound(new { Message = "Événement introuvable." });
-        }
-
+        // Le service vérifie la visibilité sous verrou PostgreSQL.
         var result = await _participationService.RegisterAsync(
             id,
             playerId,
@@ -697,7 +705,7 @@ public class CommunityEventsController : ControllerBase
                     }),
 
             CommunityEventParticipationStatus.EventNotFound =>
-                NotFound(),
+                NotFound(new { Message = EventNotFoundMessage }),
 
             CommunityEventParticipationStatus.ParticipationUnavailable =>
                 Conflict(new

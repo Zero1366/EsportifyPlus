@@ -42,6 +42,12 @@ public class TournamentRegistrationService
             tournamentId,
             cancellationToken);
 
+        // Contrôler la visibilité après le verrouillage PostgreSQL.
+        if (!CanAccessTournament(tournament, playerId))
+        {
+            return RegistrationStatus.TournamentNotFound;
+        }
+
         var now = DateTime.UtcNow;
         var registrationError = GetRegistrationError(tournament, now);
 
@@ -105,12 +111,9 @@ public class TournamentRegistrationService
             tournamentId,
             cancellationToken);
 
-        var now = DateTime.UtcNow;
-        var registrationError = GetRegistrationError(tournament, now);
-
-        if (registrationError is not null)
+        if (tournament is null)
         {
-            return registrationError.Value;
+            return RegistrationStatus.TournamentNotFound;
         }
 
         var registration = await _db.TournamentRegistrations
@@ -119,6 +122,23 @@ public class TournamentRegistrationService
                     item.TournamentId == tournamentId &&
                     item.PlayerId == playerId,
                 cancellationToken);
+
+        // Ne pas divulguer l'état d'un tournoi masqué.
+        // Un participant déjà inscrit conserve son droit
+        // de désinscription selon les règles temporelles.
+        if (!CanAccessTournament(tournament, playerId) &&
+            registration is null)
+        {
+            return RegistrationStatus.TournamentNotFound;
+        }
+
+        var now = DateTime.UtcNow;
+        var registrationError = GetRegistrationError(tournament, now);
+
+        if (registrationError is not null)
+        {
+            return registrationError.Value;
+        }
 
         if (registration is null)
         {
@@ -196,6 +216,15 @@ public class TournamentRegistrationService
             .FromSqlInterpolated(
                 $"SELECT * FROM \"Tournaments\" WHERE \"Id\" = {tournamentId} FOR UPDATE")
             .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    private static bool CanAccessTournament(
+        Tournament? tournament,
+        string playerId)
+    {
+        return tournament is not null &&
+               (tournament.IsVisible ||
+                tournament.AdminId == playerId);
     }
 
     private static RegistrationStatus? GetRegistrationError(

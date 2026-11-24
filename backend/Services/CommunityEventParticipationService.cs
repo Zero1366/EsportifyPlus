@@ -41,6 +41,12 @@ public sealed class CommunityEventParticipationService
             eventId,
             cancellationToken);
 
+        // Vérifier la visibilité après le verrouillage PostgreSQL.
+        if (!CanAccessEvent(eventItem, playerId))
+        {
+            return CommunityEventParticipationStatus.EventNotFound;
+        }
+
         var now = DateTime.UtcNow;
         var availability = GetParticipationError(eventItem, now);
 
@@ -96,12 +102,9 @@ public sealed class CommunityEventParticipationService
             eventId,
             cancellationToken);
 
-        var now = DateTime.UtcNow;
-        var availability = GetParticipationError(eventItem, now);
-
-        if (availability.HasValue)
+        if (eventItem is null)
         {
-            return availability.Value;
+            return CommunityEventParticipationStatus.EventNotFound;
         }
 
         var registration = await _db.CommunityEventRegistrations
@@ -110,6 +113,24 @@ public sealed class CommunityEventParticipationService
                     item.CommunityEventId == eventId &&
                     item.PlayerId == playerId,
                 cancellationToken);
+
+        // Un participant déjà inscrit conserve son droit
+        // de désinscription selon les règles métier existantes.
+        // Un joueur non autorisé ne doit pas connaître
+        // l'état d'un événement masqué.
+        if (!CanAccessEvent(eventItem, playerId) &&
+            registration is null)
+        {
+            return CommunityEventParticipationStatus.EventNotFound;
+        }
+
+        var now = DateTime.UtcNow;
+        var availability = GetParticipationError(eventItem, now);
+
+        if (availability.HasValue)
+        {
+            return availability.Value;
+        }
 
         if (registration is null)
         {
@@ -134,6 +155,15 @@ public sealed class CommunityEventParticipationService
             .FromSqlInterpolated(
                 $"SELECT * FROM \"CommunityEvents\" WHERE \"Id\" = {eventId} FOR UPDATE")
             .FirstOrDefaultAsync(cancellationToken);
+    }
+
+    private static bool CanAccessEvent(
+        CommunityEvent? eventItem,
+        string playerId)
+    {
+        return eventItem is not null &&
+               (eventItem.IsVisible ||
+                eventItem.CreatorId == playerId);
     }
 
     private static CommunityEventParticipationStatus? GetParticipationError(
@@ -186,8 +216,12 @@ public sealed class CommunityEventParticipationService
         _db.CommunityEventActivities.Add(new CommunityEventActivity
         {
             CommunityEventId = eventId,
-            SequenceNumber = GetParticipationSequence(registrationId, isLeaving),
-            ActivityType = isLeaving ? "participant_left" : "participant_joined",
+            SequenceNumber = GetParticipationSequence(
+                registrationId,
+                isLeaving),
+            ActivityType = isLeaving
+                ? "participant_left"
+                : "participant_joined",
             Description = isLeaving
                 ? "Un joueur a quitté l'événement communautaire."
                 : "Un joueur a rejoint l'événement communautaire.",
