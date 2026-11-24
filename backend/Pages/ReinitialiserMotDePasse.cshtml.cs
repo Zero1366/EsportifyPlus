@@ -16,6 +16,8 @@ public sealed class ReinitialiserMotDePasseModel : PageModel
     private const string InvalidLinkMessage =
         "Ce lien de réinitialisation est invalide ou expiré.";
 
+    private const int MaxPasswordLength = 1024;
+
     private readonly UserManager<AppUser> _users;
 
     public ReinitialiserMotDePasseModel(UserManager<AppUser> users)
@@ -34,6 +36,7 @@ public sealed class ReinitialiserMotDePasseModel : PageModel
 
     public string? Message { get; private set; }
     public bool IsReset { get; private set; }
+
     public bool CanReset =>
         !string.IsNullOrWhiteSpace(UserId) &&
         !string.IsNullOrWhiteSpace(Code);
@@ -41,13 +44,20 @@ public sealed class ReinitialiserMotDePasseModel : PageModel
     public sealed class PasswordInput
     {
         [Required(ErrorMessage = "Le mot de passe est obligatoire.")]
-        [StringLength(256, MinimumLength = 12,
-            ErrorMessage = "Le mot de passe doit contenir au moins 12 caractères.")]
+        [StringLength(
+            MaxPasswordLength,
+            MinimumLength = 12,
+            ErrorMessage =
+                "Le mot de passe doit contenir entre 12 et 1024 caractères.")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Confirmez votre mot de passe.")]
-        [Compare(nameof(Password),
+        [StringLength(
+            MaxPasswordLength,
+            ErrorMessage = "Le mot de passe de confirmation est trop long.")]
+        [Compare(
+            nameof(Password),
             ErrorMessage = "Les mots de passe ne correspondent pas.")]
         [DataType(DataType.Password)]
         public string ConfirmPassword { get; set; } = string.Empty;
@@ -75,6 +85,7 @@ public sealed class ReinitialiserMotDePasseModel : PageModel
         }
 
         var user = await _users.FindByIdAsync(UserId!);
+
         if (user is null || !user.EmailConfirmed)
         {
             Message = InvalidLinkMessage;
@@ -82,6 +93,7 @@ public sealed class ReinitialiserMotDePasseModel : PageModel
         }
 
         string token;
+
         try
         {
             token = Encoding.UTF8.GetString(
@@ -95,7 +107,9 @@ public sealed class ReinitialiserMotDePasseModel : PageModel
         }
 
         var result = await _users.ResetPasswordAsync(
-            user, token, Input.Password);
+            user,
+            token,
+            Input.Password);
 
         if (result.Succeeded)
         {
@@ -113,7 +127,9 @@ public sealed class ReinitialiserMotDePasseModel : PageModel
         {
             foreach (var error in result.Errors)
             {
-                ModelState.AddModelError("Input.Password", error.Description);
+                ModelState.AddModelError(
+                    "Input.Password",
+                    error.Description);
             }
         }
 

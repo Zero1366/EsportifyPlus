@@ -1,4 +1,3 @@
-
 using System.ComponentModel.DataAnnotations;
 using Esportify.Api.Models;
 using Microsoft.AspNetCore.Identity;
@@ -36,6 +35,9 @@ public sealed class ConnexionModel : PageModel
         public string Email { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Le mot de passe est obligatoire.")]
+        [StringLength(
+            1024,
+            ErrorMessage = "Le mot de passe est trop long.")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
     }

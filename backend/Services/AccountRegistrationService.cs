@@ -1,4 +1,3 @@
-
 using Esportify.Api.Data;
 using Esportify.Api.Models;
 using Microsoft.AspNetCore.Identity;
@@ -13,6 +12,8 @@ public sealed record AccountRegistrationResult(
 
 public sealed class AccountRegistrationService
 {
+    private const int MaxPasswordLength = 1024;
+
     private readonly AppDbContext _db;
     private readonly UserManager<AppUser> _users;
     private readonly EmailConfirmationService _confirmation;
@@ -51,6 +52,11 @@ public sealed class AccountRegistrationService
         if (string.IsNullOrWhiteSpace(password))
         {
             return Failure("Le mot de passe est obligatoire.");
+        }
+
+        if (password.Length > MaxPasswordLength)
+        {
+            return Failure("Le mot de passe est trop long.");
         }
 
         var normalizedEmail = email.Trim();

@@ -52,6 +52,9 @@ public sealed class InscriptionModel : PageModel
         [MinLength(
             12,
             ErrorMessage = "Le mot de passe doit contenir au moins 12 caractères.")]
+        [MaxLength(
+            1024,
+            ErrorMessage = "Le mot de passe est trop long.")]
         public string Password { get; set; } = string.Empty;
     }
 

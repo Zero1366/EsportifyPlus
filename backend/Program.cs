@@ -76,7 +76,7 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddHsts(options =>
 {
-    options.MaxAge = TimeSpan.FromDays(1);
+    options.MaxAge = TimeSpan.FromDays(30);
     options.IncludeSubDomains = false;
     options.Preload = false;
 });
@@ -399,6 +399,10 @@ static async Task ApplySecurityHeaders(
             "camera=(), microphone=(), geolocation=()";
 
         headers["X-Frame-Options"] = "DENY";
+
+        // Politique minimale compatible avec les scripts et styles existants.
+        headers["Content-Security-Policy"] =
+            "frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
 
         if (context.User.Identity?.IsAuthenticated == true)
         {
