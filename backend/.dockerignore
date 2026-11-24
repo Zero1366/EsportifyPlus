@@ -1,8 +1,46 @@
+# Fichiers générés et environnements de développement
 **/bin
 **/obj
 **/.vs
 **/.git
 **/.idea
 **/node_modules
+
+# Variables d'environnement et secrets
 **/.env
 **/.env.*
+**/secrets.json
+
+# Configurations privées
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.Local.json
+
+# Certificats et clés privées
+**/*.pfx
+**/*.p12
+**/*.pem
+**/*.key
+**/*.crt
+**/*.cer
+
+# Bases de données et sauvegardes locales
+**/App_Data
+**/data/keys
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite3
+**/*.bak
+**/*.backup
+**/*.dump
+**/Sauvegardes_PostgreSQL
+
+# Résultats des tests et journaux
+**/TestResults
+**/*.trx
+**/*.log
+
+# Exports Repomix
+**/repomix*.xml
+**/EsportifyPlus.xml

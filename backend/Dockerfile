@@ -1,5 +1,4 @@
-﻿
-# Compilation de l'API avec .NET 10
+﻿# Compilation de l'API avec .NET 10
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 WORKDIR /src
@@ -23,11 +22,13 @@ WORKDIR /app
 
 ENV ASPNETCORE_URLS=http://+:8080 \
     ASPNETCORE_ENVIRONMENT=Production \
-    DOTNET_RUNNING_IN_CONTAINER=true
+    DOTNET_RUNNING_IN_CONTAINER=true \
+    DataProtection__KeysPath=/app/data/keys
 
-# Dossier de stockage persistant pour LiteDB
-RUN mkdir -p /app/data && \
-    chown -R $APP_UID:$APP_UID /app/data
+# Répertoires persistants LiteDB et Data Protection
+RUN mkdir -p /app/App_Data/nosql /app/data/keys && \
+    chown -R $APP_UID:$APP_UID /app/App_Data /app/data && \
+    chmod 700 /app/App_Data/nosql /app/data/keys
 
 USER $APP_UID
 

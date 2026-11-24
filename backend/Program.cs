@@ -3,6 +3,7 @@ using Esportify.Api.Data;
 using Esportify.Api.Models;
 using Esportify.Api.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
@@ -11,6 +12,7 @@ using System.Threading.RateLimiting;
 var builder = WebApplication.CreateBuilder(args);
 
 ConfigureDatabase(builder);
+ConfigureDataProtection(builder);
 ConfigureIdentity(builder);
 ConfigureAuthentication(builder);
 ConfigureAntiforgery(builder);
@@ -203,6 +205,39 @@ static void ConfigureDatabase(WebApplicationBuilder builder)
 
     builder.Services.AddDbContext<AppDbContext>(options =>
         options.UseNpgsql(connectionString));
+}
+
+// Configuration de la persistance des clés Data Protection.
+static void ConfigureDataProtection(WebApplicationBuilder builder)
+{
+    if (builder.Environment.IsEnvironment(AppEnvironmentNames.Testing))
+    {
+        return;
+    }
+
+    var configuredPath =
+        builder.Configuration["DataProtection:KeysPath"];
+
+    // Conserver le comportement existant si aucun chemin
+    // de stockage spécifique n'est configuré.
+    if (string.IsNullOrWhiteSpace(configuredPath))
+    {
+        return;
+    }
+
+    if (!Path.IsPathFullyQualified(configuredPath))
+    {
+        throw new InvalidOperationException(
+            "Le chemin des clés Data Protection doit être absolu.");
+    }
+
+    var keysDirectory = new DirectoryInfo(
+        Path.GetFullPath(configuredPath));
+
+    keysDirectory.Create();
+
+    builder.Services.AddDataProtection()
+        .PersistKeysToFileSystem(keysDirectory);
 }
 
 static void ConfigureIdentity(WebApplicationBuilder builder)

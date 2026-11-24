@@ -15,48 +15,9 @@ public class ProjectNotesService
         IHostEnvironment environment,
         IConfiguration configuration)
     {
-        if (environment.IsEnvironment("Testing"))
-        {
-            var configuredPath = configuration["ProjectNotes:DatabasePath"];
-
-            if (string.IsNullOrWhiteSpace(configuredPath))
-            {
-                throw new InvalidOperationException(
-                    "Le chemin LiteDB de test est obligatoire.");
-            }
-
-            if (!Path.IsPathFullyQualified(configuredPath))
-            {
-                throw new InvalidOperationException(
-                    "Le chemin LiteDB de test doit être absolu.");
-            }
-
-            var testPath = Path.GetFullPath(configuredPath);
-            var temporaryRoot = Path.GetFullPath(Path.GetTempPath());
-            var relative = Path.GetRelativePath(temporaryRoot, testPath);
-
-            if (relative == "." ||
-                relative == ".." ||
-                Path.IsPathRooted(relative) ||
-                relative.StartsWith(
-                    ".." + Path.DirectorySeparatorChar,
-                    StringComparison.Ordinal))
-            {
-                throw new InvalidOperationException(
-                    "LiteDB de test doit être dans " +
-                    "le répertoire temporaire.");
-            }
-
-            _databasePath = testPath;
-        }
-        else
-        {
-            _databasePath = Path.Combine(
-                environment.ContentRootPath,
-                "App_Data",
-                "nosql",
-                "project_notes.db");
-        }
+        _databasePath = ResolveDatabasePath(
+            environment,
+            configuration);
 
         var directory = Path.GetDirectoryName(_databasePath);
 
@@ -69,10 +30,79 @@ public class ProjectNotesService
         Directory.CreateDirectory(directory);
     }
 
+    private static string ResolveDatabasePath(
+        IHostEnvironment environment,
+        IConfiguration configuration)
+    {
+        var configuredPath =
+            configuration["ProjectNotes:DatabasePath"];
+
+        if (environment.IsEnvironment("Testing"))
+        {
+            return ResolveTestDatabasePath(configuredPath);
+        }
+
+        if (string.IsNullOrWhiteSpace(configuredPath))
+        {
+            return Path.Combine(
+                environment.ContentRootPath,
+                "App_Data",
+                "nosql",
+                "project_notes.db");
+        }
+
+        if (!Path.IsPathFullyQualified(configuredPath))
+        {
+            throw new InvalidOperationException(
+                "Le chemin LiteDB configuré doit être absolu.");
+        }
+
+        return Path.GetFullPath(configuredPath);
+    }
+
+    private static string ResolveTestDatabasePath(
+        string? configuredPath)
+    {
+        if (string.IsNullOrWhiteSpace(configuredPath))
+        {
+            throw new InvalidOperationException(
+                "Le chemin LiteDB de test est obligatoire.");
+        }
+
+        if (!Path.IsPathFullyQualified(configuredPath))
+        {
+            throw new InvalidOperationException(
+                "Le chemin LiteDB de test doit être absolu.");
+        }
+
+        var testPath = Path.GetFullPath(configuredPath);
+        var temporaryRoot = Path.GetFullPath(Path.GetTempPath());
+
+        var relative = Path.GetRelativePath(
+            temporaryRoot,
+            testPath);
+
+        if (relative == "." ||
+            relative == ".." ||
+            Path.IsPathRooted(relative) ||
+            relative.StartsWith(
+                ".." + Path.DirectorySeparatorChar,
+                StringComparison.Ordinal))
+        {
+            throw new InvalidOperationException(
+                "LiteDB de test doit être dans " +
+                "le répertoire temporaire.");
+        }
+
+        return testPath;
+    }
+
     public List<ProjectNote> GetAll()
     {
         using var database = new LiteDatabase(_databasePath);
-        var collection = database.GetCollection<ProjectNote>(CollectionName);
+
+        var collection =
+            database.GetCollection<ProjectNote>(CollectionName);
 
         return collection.FindAll()
             .OrderByDescending(note => note.CreatedAtUtc)
@@ -112,7 +142,9 @@ public class ProjectNotesService
         };
 
         using var database = new LiteDatabase(_databasePath);
-        var collection = database.GetCollection<ProjectNote>(CollectionName);
+
+        var collection =
+            database.GetCollection<ProjectNote>(CollectionName);
 
         collection.Insert(note);
 
@@ -127,7 +159,9 @@ public class ProjectNotesService
         }
 
         using var database = new LiteDatabase(_databasePath);
-        var collection = database.GetCollection<ProjectNote>(CollectionName);
+
+        var collection =
+            database.GetCollection<ProjectNote>(CollectionName);
 
         return collection.Delete(new BsonValue(id));
     }
