@@ -806,6 +806,9 @@ function updateEventStatus(card, eventItem) {
         ? quickManagementLockDelayMs
         : classicManagementLockDelayMs;
     const managementLocked = startTime <= now + managementDelay;
+    card.dataset.eventManagementLockAt = new Date(
+        startTime - managementDelay
+    ).toISOString();
 
     if (status) {
         if (isCompleted) {
@@ -827,26 +830,40 @@ function updateEventStatus(card, eventItem) {
     }
 
     // Les actions de gestion sont strictement fermées avant le début.
-    if (isFinished || managementLocked) {
-        const editForm = card.querySelector(
-            "form[data-event-form][data-method='PUT']"
-        );
-        const editDetails = editForm?.closest("details");
-        if (editDetails) {
-            editDetails.hidden = true;
-        }
+    const details = card.querySelector("[data-event-manage-details]");
+    if (details) {
+        details.hidden = isFinished || managementLocked;
     }
 }
 
-// Réévaluer les délais de gestion chaque seconde, sans requête API.
-// La page Razor fournit l'heure de verrouillage calculée par le serveur.
+function updateLocalParticipationLock(card, now) {
+    const controls = card.querySelector("[data-event-participation-controls]");
+    if (!controls) {
+        return;
+    }
+
+    const dates = card.querySelectorAll("time[datetime]");
+    const start = Date.parse(card.dataset.eventStartAt ?? dates[0]?.dateTime ?? "");
+    const end = Date.parse(card.dataset.eventEndAt ?? dates[1]?.dateTime ?? "");
+    const isQuick = card.dataset.eventQuick === "true";
+    const completed = card.dataset.eventCompleted === "true";
+
+    if (completed || end <= now ||
+        (!isQuick && start <= now + registrationLockDelayMs)) {
+        controls.hidden = true;
+    }
+}
+
+// Réévaluer les délais chaque seconde, sans requête API.
 function updateLocalEventLocks() {
     const now = Date.now();
     for (const card of document.querySelectorAll("[data-event-card]")) {
+        updateLocalParticipationLock(card, now);
         const lockAt = Date.parse(card.dataset.eventManagementLockAt ?? "");
         if (!Number.isFinite(lockAt) || now < lockAt) {
             continue;
         }
+
         const details = card.querySelector("[data-event-manage-details]");
         if (details) {
             details.hidden = true;
@@ -1214,12 +1231,14 @@ if (document.querySelector("[data-event-card]")) {
 
     // Le serveur reste l'autorité : ce timer ne fait que masquer
     // les contrôles dès l'expiration des délais.
+    updateLocalEventLocks();
     window.setInterval(updateLocalEventLocks, 1000);
 
     document.addEventListener(
         "visibilitychange",
         () => {
             if (!document.hidden) {
+                updateLocalEventLocks();
                 window.setTimeout(refreshEvents, 0);
             }
         }

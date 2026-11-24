@@ -1,6 +1,7 @@
 @page
 @model Esportify.Api.Pages.TournoisModel
 @using System.Security.Claims
+@using Esportify.Api.Services
 
 @{
     ViewData["Title"] = "Tournois";
@@ -56,8 +57,7 @@
 
     <!-- Une seule catégorie visible à la fois quand JavaScript est disponible. -->
     <nav class="d-flex flex-wrap gap-2" aria-label="Choisir le type de tournoi"
-         data-tournament-tabs data-default-tab="@(isAdmin ? "official" : "community")"
-         aria-label="Catégories de compétitions">
+         data-tournament-tabs data-default-tab="@(isAdmin ? "official" : "community")">
         <button type="button" class="btn btn-outline-secondary"
                 data-tournament-tab="official" aria-controls="official-tournaments-panel">
             Tournois officiels
@@ -157,10 +157,8 @@
                     ? tournoi.SimulatedPlayersCount
                     : registrationCount;
 
-                // Le mode rapide est identifié par le nom généré par l'API.
-                // Pas de migration, mais cet indicateur reste propre aux démos.
-                var isQuickDemo = tournoi.IsOfficial && tournoi.IsSimulated &&
-                    tournoi.Name == "Tournoi rapide (démonstration)";
+                // Le mode rapide est identifié par la propriété métier.
+                var isQuickDemo = tournoi.IsQuickMode;
 
                 <article class="col-12 col-lg-6 rounded-4 border border-secondary-subtle bg-body-tertiary p-3 p-md-4 h-100"
                          data-tournament-card
@@ -453,8 +451,8 @@
     </h2>
 
     <p class="text-body-secondary mb-4">
-        Tournois créés par les joueurs, sans simulation. Les inscriptions et les modifications
-        ferment cinq minutes avant le début ; le créateur peut ensuite enregistrer le résultat.
+        Tournois créés par les joueurs, sans simulation. Les inscriptions ferment cinq minutes
+        avant le début, la gestion trois minutes avant ; le créateur peut ensuite enregistrer le résultat.
     </p>
 
     @if (!Model.Tournois.Any(t => !t.IsOfficial))
@@ -476,7 +474,8 @@
                     Model.RegistrationCounts.GetValueOrDefault(tournoi.Id);
 
                 var started = tournoi.StartDate <= now;
-                var isLocked = tournoi.StartDate <= actionDeadline;
+                var isLocked = TournamentLifecyclePolicy.IsLocked(tournoi, now);
+                var isManagementLocked = TournamentLifecyclePolicy.IsManagementLocked(tournoi, now);
 
                 var isOwner =
                     isPlayer &&
@@ -721,7 +720,7 @@
 
                     <!-- GESTION AVANT VERROUILLAGE -->
 
-                    @if (isOwner && !isLocked)
+                    @if (isOwner && !isManagementLocked)
                     {
                         <details class="border-top border-secondary-subtle mt-5 pt-3">
 
@@ -852,7 +851,7 @@
                 {
                     <span>
                         Organisez une compétition communautaire.
-                        Vous pourrez la modifier ou la supprimer jusqu'à cinq minutes
+                        Vous pourrez la modifier ou la supprimer jusqu'à trois minutes
                         avant son démarrage, puis enregistrer son résultat une fois commencée.
                     </span>
                 }
@@ -977,7 +976,7 @@
     <p class="text-body-secondary mb-4">
         Les joueurs organisent des rencontres amicales autour d'un jeu de leur choix.
         Le créateur est automatiquement inscrit et peut gérer son match avant le verrouillage.
-        Les autres joueurs peuvent le rejoindre ou le quitter avant le début.
+        Les autres joueurs peuvent le rejoindre ou le quitter jusqu’à cinq minutes avant le début.
     </p>
 
     <!-- LISTE DES MATCHS AMICAUX -->

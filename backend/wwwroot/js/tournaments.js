@@ -1,4 +1,3 @@
-
 "use strict";
 
 // =====================================
@@ -622,7 +621,7 @@ async function refreshTournamentRegistrationCount(
     if (progress) {
         progress.value =
             Number.isSafeInteger(capacity) &&
-            capacity > 0
+                capacity > 0
                 ? Math.min(count, capacity)
                 : count;
     }
@@ -640,7 +639,10 @@ async function refreshTournamentRegistrationCount(
 // Le verrouillage des inscriptions
 // reste indépendant du délai de modification.
 
-function getTournamentLockState(card) {
+function getTournamentLockState(
+    card,
+    delayMs = tournamentRegistrationDelayMs
+) {
     const dateElement = card.querySelector(
         "time[datetime]"
     );
@@ -655,10 +657,30 @@ function getTournamentLockState(card) {
 
     return !Number.isNaN(date.getTime()) &&
         date.getTime() <=
-        Date.now() + tournamentRegistrationDelayMs;
+        Date.now() + delayMs;
+}
+
+function updateTournamentManagementLockState(card) {
+    if (!getTournamentLockState(card, tournamentManagementDelayMs)) {
+        return;
+    }
+
+    // Seuls les formulaires de gestion classique présents sur
+    // cette page sont concernés. Les inscriptions restent indépendantes.
+    const managementForm = card.querySelector(
+        "form[data-tournament-mutation][data-method='PUT']"
+    );
+
+    const managementSection = managementForm?.closest("details");
+
+    if (managementSection) {
+        managementSection.hidden = true;
+    }
 }
 
 function updateTournamentLockState(card) {
+    updateTournamentManagementLockState(card);
+
     if (!getTournamentLockState(card)) {
         return false;
     }
