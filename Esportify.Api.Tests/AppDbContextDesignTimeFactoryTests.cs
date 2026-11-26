@@ -3,8 +3,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AppDbContextDesignTimeFactoryTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class AppDbContextDesignTimeFactoryTests
 {
+    /// <summary>Scénario de test : DefaultsToTestDatabaseAndRequiresExplicitLocalDestination.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateDbContext, Equal, GetDbConnection.</remarks>
     [Fact]
     public void DefaultsToTestDatabaseAndRequiresExplicitLocalDestination()
     {
@@ -23,6 +27,8 @@ public sealed class AppDbContextDesignTimeFactoryTests
             context.Database.GetDbConnection().Database);
     }
 
+    /// <summary>Scénario de test : RejectsMainDatabaseWithoutSeparateConfirmation.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : Throws, CreateDbContext.</remarks>
     [Fact]
     public void RejectsMainDatabaseWithoutSeparateConfirmation()
     {
@@ -37,6 +43,8 @@ public sealed class AppDbContextDesignTimeFactoryTests
             new AppDbContextDesignTimeFactory().CreateDbContext([]));
     }
 
+    /// <summary>Scénario de test : AllowsMainDatabaseOnlyWithExplicitTargetAndConfirmation.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateDbContext, Equal, GetDbConnection.</remarks>
     [Fact]
     public void AllowsMainDatabaseOnlyWithExplicitTargetAndConfirmation()
     {
@@ -55,6 +63,8 @@ public sealed class AppDbContextDesignTimeFactoryTests
             context.Database.GetDbConnection().Database);
     }
 
+    /// <summary>Scénario de test : RejectsMissingPortAndRemoteTestHost.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : Throws, CreateDbContext.</remarks>
     [Fact]
     public void RejectsMissingPortAndRemoteTestHost()
     {
@@ -80,6 +90,8 @@ public sealed class AppDbContextDesignTimeFactoryTests
             new AppDbContextDesignTimeFactory().CreateDbContext([]));
     }
 
+    /// <summary>Scénario de test : RejectsApplicationRoleForMigrations.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : Throws, CreateDbContext.</remarks>
     [Fact]
     public void RejectsApplicationRoleForMigrations()
     {
@@ -94,10 +106,21 @@ public sealed class AppDbContextDesignTimeFactoryTests
             new AppDbContextDesignTimeFactory().CreateDbContext([]));
     }
 
+    /// <summary>Classe de tests ou de support des tests : DesignTimeEnvironment.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IDisposable.</remarks>
     private sealed class DesignTimeEnvironment : IDisposable
     {
+        /// <summary>Champ _originalValues de type Dictionary&lt;string, string?&gt;.</summary>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
         private readonly Dictionary<string, string?> _originalValues = new();
 
+        /// <summary>Initialise une instance de DesignTimeEnvironment avec les dépendances indiquées par la signature.</summary>
+        /// <param name="connection">Paramètre connection de type string.</param>
+        /// <param name="target">Paramètre target de type string?.</param>
+        /// <param name="host">Paramètre host de type string?.</param>
+        /// <param name="port">Paramètre port de type string?.</param>
+        /// <param name="mainConfirmation">Paramètre mainConfirmation de type string?.</param>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
         public DesignTimeEnvironment(
             string connection,
             string? target,
@@ -112,6 +135,8 @@ public sealed class AppDbContextDesignTimeFactoryTests
             Set("ESPORTIFY_MAIN_MIGRATION_CONFIRM", mainConfirmation);
         }
 
+        /// <summary>Opération : Dispose (AppDbContextDesignTimeFactoryTests.DesignTimeEnvironment).</summary>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : SetEnvironmentVariable.</remarks>
         public void Dispose()
         {
             foreach (var (name, value) in _originalValues)
@@ -120,6 +145,10 @@ public sealed class AppDbContextDesignTimeFactoryTests
             }
         }
 
+        /// <summary>Opération : Set (AppDbContextDesignTimeFactoryTests.DesignTimeEnvironment).</summary>
+        /// <param name="name">Paramètre name de type string.</param>
+        /// <param name="value">Paramètre value de type string?.</param>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetEnvironmentVariable, SetEnvironmentVariable.</remarks>
         private void Set(string name, string? value)
         {
             _originalValues[name] =

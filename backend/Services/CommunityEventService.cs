@@ -5,26 +5,43 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Centralise les opérations métier des événements communautaires.</summary>
 public class CommunityEventService
 {
+    /// <summary>Champ LockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan LockWindow =
         TimeSpan.FromMinutes(5);
 
     // Préparation du mode rapide avant le début de l'événement.
+    /// <summary>Champ QuickPreparationDuration de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan QuickPreparationDuration =
         TimeSpan.FromMinutes(5);
 
     // Durée de l'événement rapide après sa préparation.
+    /// <summary>Champ QuickEventDuration de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan QuickEventDuration =
         TimeSpan.FromMinutes(15);
 
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
 
+    /// <summary>Initialise une instance de CommunityEventService avec les dépendances indiquées par la signature.</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public CommunityEventService(AppDbContext db)
     {
         _db = db;
     }
 
+    /// <summary>Consultation : GetVisibleEventsAsync (CommunityEventService).</summary>
+    /// <param name="filter">Paramètre filter de type string?.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;List&lt;CommunityEvent&gt;&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : AsNoTracking, ToLowerInvariant, Where, ToListAsync, ThenBy, OrderBy.</remarks>
     public async Task<List<CommunityEvent>> GetVisibleEventsAsync(
         string? filter = null,
         CancellationToken cancellationToken = default)
@@ -44,6 +61,11 @@ public class CommunityEventService
             .ToListAsync(cancellationToken);
     }
 
+    /// <summary>Consultation : GetByIdAsync (CommunityEventService).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;CommunityEvent?&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FirstOrDefaultAsync, AsNoTracking.</remarks>
     public async Task<CommunityEvent?> GetByIdAsync(
         int id,
         CancellationToken cancellationToken = default)
@@ -55,6 +77,13 @@ public class CommunityEventService
                 cancellationToken);
     }
 
+    /// <summary>Création : CreateAsync (CommunityEventService).</summary>
+    /// <param name="creatorId">Paramètre creatorId de type string.</param>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;CommunityEvent&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ThrowIfNull, IsNullOrWhiteSpace, nameof, ValidateRequest, Parse, Add, Trim, SaveChangesAsync.</remarks>
     public async Task<CommunityEvent> CreateAsync(
         string creatorId,
         CreateCommunityEventRequest request,
@@ -146,6 +175,13 @@ public class CommunityEventService
         return entity;
     }
 
+    /// <summary>Validation : ValidateRequest (CommunityEventService).</summary>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <param name="allowQuickDates">Paramètre allowQuickDates de type bool.</param>
+    /// <param name="isUpdate">Paramètre isUpdate de type bool.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ThrowIfNull, ValidateText, TryParse, IsDefined, ValidateCategory, FromMinutes, ValidateDates, ValidatePermissions, ValidateSimulation.</remarks>
     public static string? ValidateRequest(
         CreateCommunityEventRequest request,
         bool isAdmin,
@@ -208,6 +244,10 @@ public class CommunityEventService
         return ValidateSimulation(request, category);
     }
 
+    /// <summary>Validation : ValidateText (CommunityEventService).</summary>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace, Trim.</remarks>
     private static string? ValidateText(
         CreateCommunityEventRequest request)
     {
@@ -226,6 +266,11 @@ public class CommunityEventService
         return null;
     }
 
+    /// <summary>Validation : ValidateCategory (CommunityEventService).</summary>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <param name="category">Paramètre category de type CommunityEventCategory.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace, Trim.</remarks>
     private static string? ValidateCategory(
         CreateCommunityEventRequest request,
         CommunityEventCategory category)
@@ -263,6 +308,11 @@ public class CommunityEventService
         return null;
     }
 
+    /// <summary>Validation : ValidateDates (CommunityEventService).</summary>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <param name="minimumDelay">Paramètre minimumDelay de type TimeSpan.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Add.</remarks>
     private static string? ValidateDates(
         CreateCommunityEventRequest request,
         TimeSpan minimumDelay)
@@ -301,6 +351,11 @@ public class CommunityEventService
         return null;
     }
 
+    /// <summary>Validation : ValidatePermissions (CommunityEventService).</summary>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static string? ValidatePermissions(
         CreateCommunityEventRequest request,
         bool isAdmin)
@@ -328,6 +383,11 @@ public class CommunityEventService
         return null;
     }
 
+    /// <summary>Validation : ValidateSimulation (CommunityEventService).</summary>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <param name="category">Paramètre category de type CommunityEventCategory.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static string? ValidateSimulation(
         CreateCommunityEventRequest request,
         CommunityEventCategory category)

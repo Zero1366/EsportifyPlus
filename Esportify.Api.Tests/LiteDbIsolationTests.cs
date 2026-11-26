@@ -6,8 +6,12 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : LiteDbIsolationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class LiteDbIsolationTests
 {
+    /// <summary>Scénario de test : LiteDb DoitUtiliserUnFichierTemporaire.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, GetFullPath, Combine, GetRequiredService, NotEqual, False, Exists, CreateScope, Create, True, Delete, NettoyerLiteDbTest.</remarks>
     [Fact]
     public async Task LiteDb_DoitUtiliserUnFichierTemporaire()
     {

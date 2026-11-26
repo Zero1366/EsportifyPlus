@@ -1,4 +1,8 @@
-﻿"use strict";
+﻿/**
+ * @file Gère les interactions avec les matchs amicaux et leurs inscriptions.
+ * ESPORTIFY-DOC-FICHIER
+ */
+"use strict";
 
 // =====================================
 // 1. CONFIGURATION ET FONCTIONS COMMUNES
@@ -13,18 +17,30 @@ const friendlyPanel = document.querySelector("[data-tournament-panel='friendly']
 const friendlyInitialLoads = [];
 let friendlyLoadPending = false;
 
+/**
+ * Fonction getFriendlyToken. Appels directs relevés : form?.querySelector. Branches if : 0. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function getFriendlyToken(form) {
     return form?.querySelector(
         "input[name='__RequestVerificationToken']"
     )?.value;
 }
 
+/**
+ * Fonction getFriendlyError. Appels directs relevés : aucun appel direct relevé. Branches if : 0. Retours explicites : 1.
+ * @param {*} error Paramètre déclaré (type non inféré).
+ */
 function getFriendlyError(error) {
     return error instanceof Error
         ? error.message
         : "Une erreur est survenue.";
 }
 
+/**
+ * Fonction saveFriendlyStatus. Appels directs relevés : sessionStorage.setItem. Branches if : 0. Retours explicites : 0.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function saveFriendlyStatus(message) {
     try {
         sessionStorage.setItem(friendlyStatusKey, message);
@@ -33,6 +49,9 @@ function saveFriendlyStatus(message) {
     }
 }
 
+/**
+ * Fonction restoreFriendlyStatus. Appels directs relevés : document.getElementById, sessionStorage.getItem, sessionStorage.removeItem. Branches if : 2. Retours explicites : 1.
+ */
 function restoreFriendlyStatus() {
     const status = document.getElementById(
         "friendly-match-status"
@@ -60,6 +79,10 @@ function restoreFriendlyStatus() {
 // 2. VALIDATION DES DATES
 // =====================================
 
+/**
+ * Fonction validateFriendlyDate. Appels directs relevés : value.trim, Number.isNaN, date.getTime, Date.now, date.toISOString. Branches if : 3. Retours explicites : 1.
+ * @param {*} value Paramètre déclaré (type non inféré).
+ */
 function validateFriendlyDate(value) {
     if (typeof value !== "string" || !value.trim()) {
         throw new Error("La date du match est obligatoire.");
@@ -84,6 +107,11 @@ function validateFriendlyDate(value) {
 // 3. PRÉPARATION DES DONNÉES
 // =====================================
 
+/**
+ * Fonction getFriendlyTextField. Appels directs relevés : formData.get, value.trim. Branches if : 2. Retours explicites : 2.
+ * @param {*} formData Paramètre déclaré (type non inféré).
+ * @param {*} fieldName Paramètre déclaré (type non inféré).
+ */
 function getFriendlyTextField(formData, fieldName) {
     const value = formData.get(fieldName);
 
@@ -98,6 +126,10 @@ function getFriendlyTextField(formData, fieldName) {
     return value.trim();
 }
 
+/**
+ * Fonction getFriendlyMatchData. Appels directs relevés : getFriendlyTextField, Number, validateFriendlyDate, Number.isSafeInteger. Branches if : 4. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function getFriendlyMatchData(form) {
     const formData = new FormData(form);
 
@@ -148,6 +180,10 @@ function getFriendlyMatchData(form) {
 // 4. VALIDATION DES ENDPOINTS API
 // =====================================
 
+/**
+ * Fonction validateFriendlyEndpoint. Appels directs relevés : endpoint.startsWith, url.pathname.startsWith. Branches if : 2. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ */
 function validateFriendlyEndpoint(endpoint) {
     if (typeof endpoint !== "string" ||
         !endpoint.startsWith(friendlyApiRoot)) {
@@ -176,6 +212,13 @@ function validateFriendlyEndpoint(endpoint) {
 // 5. REQUÊTES API
 // =====================================
 
+/**
+ * Fonction asynchrone sendFriendlyRequest. Appels directs relevés : method?.toUpperCase, allowedMethods.includes, JSON.stringify, fetch, validateFriendlyEndpoint, response.json().catch, response.json. Branches if : 5. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ * @param {*} method Paramètre déclaré (type non inféré).
+ * @param {*} token Paramètre déclaré (type non inféré).
+ * @param {*} data Paramètre déclaré (type non inféré).
+ */
 async function sendFriendlyRequest(
     endpoint,
     method,
@@ -244,10 +287,18 @@ async function sendFriendlyRequest(
 // 6. VERROUILLAGE DES MATCHS
 // =====================================
 
+/**
+ * Fonction isFriendlyMatchLocked. Appels directs relevés : aucun appel direct relevé. Branches if : 0. Retours explicites : 1.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function isFriendlyMatchLocked(card) {
     return card.dataset.matchStarted === "true";
 }
 
+/**
+ * Fonction hideFriendlyActions. Appels directs relevés : card.querySelector, editButton.setAttribute. Branches if : 5. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function hideFriendlyActions(card) {
     const joinForm = card.querySelector(
         "[data-friendly-join-form]"
@@ -291,6 +342,10 @@ function hideFriendlyActions(card) {
     }
 }
 
+/**
+ * Fonction updateFriendlyLockState. Appels directs relevés : isFriendlyMatchLocked, hideFriendlyActions, card.querySelector, Number.isNaN, startDate.getTime, Date.now. Branches if : 4. Retours explicites : 4.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function updateFriendlyLockState(card) {
     // Le rendu Razor signale déjà le verrouillage initial.
     // Ce contrôle empêche de réafficher des actions interdites.
@@ -326,6 +381,9 @@ function updateFriendlyLockState(card) {
 // 7. CRÉATION D'UN MATCH AMICAL
 // =====================================
 
+/**
+ * Fonction initializeFriendlyCreation. Appels directs relevés : document.getElementById, friendlyForm.addEventListener. Branches if : 1. Retours explicites : 1.
+ */
 function initializeFriendlyCreation() {
     if (!friendlyForm) {
         return;
@@ -382,6 +440,11 @@ function initializeFriendlyCreation() {
 // 8. COMPTEUR DES PARTICIPANTS
 // =====================================
 
+/**
+ * Fonction asynchrone refreshFriendlyCount. Appels directs relevés : card.querySelector, sendFriendlyRequest, Number.isSafeInteger, String. Branches if : 2. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} matchId Paramètre déclaré (type non inféré).
+ */
 async function refreshFriendlyCount(card, matchId) {
     const countElement = card.querySelector(
         "[data-friendly-registration-count]"
@@ -413,6 +476,10 @@ async function refreshFriendlyCount(card, matchId) {
 // 9. ÉTAT DE PARTICIPATION
 // =====================================
 
+/**
+ * Fonction asynchrone getFriendlyParticipation. Appels directs relevés : sendFriendlyRequest. Branches if : 0. Retours explicites : 1.
+ * @param {*} matchId Paramètre déclaré (type non inféré).
+ */
 async function getFriendlyParticipation(matchId) {
     const result = await sendFriendlyRequest(
         `${friendlyApiRoot}/${matchId}/participants/mine`,
@@ -423,6 +490,12 @@ async function getFriendlyParticipation(matchId) {
         result?.IsRegistered === true;
 }
 
+/**
+ * Fonction displayFriendlyRegistration. Appels directs relevés : card.querySelector, updateFriendlyLockState, Number, Number.isSafeInteger. Branches if : 4. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} isRegistered Paramètre déclaré (type non inféré).
+ * @param {*} count Paramètre déclaré (type non inféré).
+ */
 function displayFriendlyRegistration(
     card,
     isRegistered,
@@ -475,6 +548,11 @@ function displayFriendlyRegistration(
 // 10. INSCRIPTION ET DÉSINSCRIPTION
 // =====================================
 
+/**
+ * Fonction initializeFriendlyRegistration. Appels directs relevés : card.querySelector, joinForm.addEventListener, leaveForm.addEventListener. Branches if : 1. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} matchId Paramètre déclaré (type non inféré).
+ */
 function initializeFriendlyRegistration(card, matchId) {
     const joinForm = card.querySelector(
         "[data-friendly-join-form]"
@@ -494,6 +572,9 @@ function initializeFriendlyRegistration(card, matchId) {
 
     let pending = false;
 
+    /**
+     * Fonction asynchrone updateRegistrationState. Appels directs relevés : Promise.allSettled, refreshFriendlyCount, getFriendlyParticipation, getFriendlyError, displayFriendlyRegistration. Branches if : 2. Retours explicites : 0.
+     */
     async function updateRegistrationState() {
         const [count, participation] = await Promise.allSettled([
             refreshFriendlyCount(card, matchId),
@@ -511,6 +592,12 @@ function initializeFriendlyRegistration(card, matchId) {
         displayFriendlyRegistration(card, participation.value, count.value);
     }
 
+    /**
+     * Fonction asynchrone submitRegistration. Appels directs relevés : form.querySelector, updateFriendlyLockState, getFriendlyToken, sendFriendlyRequest, updateRegistrationState, getFriendlyError. Branches if : 2. Retours explicites : 2.
+     * @param {*} form Paramètre déclaré (type non inféré).
+     * @param {*} method Paramètre déclaré (type non inféré).
+     * @param {*} action Paramètre déclaré (type non inféré).
+     */
     async function submitRegistration(form, method, action) {
         const button = form.querySelector(
             "button[type='submit']"
@@ -599,6 +686,11 @@ function initializeFriendlyRegistration(card, matchId) {
 // 11. MODIFICATION ET SUPPRESSION
 // =====================================
 
+/**
+ * Fonction initializeFriendlyManagement. Appels directs relevés : card.querySelector, editButton.addEventListener, cancelButton.addEventListener, editForm.addEventListener, deleteButton.addEventListener. Branches if : 1. Retours explicites : 1.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} matchId Paramètre déclaré (type non inféré).
+ */
 function initializeFriendlyManagement(card, matchId) {
     const editButton = card.querySelector(
         "[data-friendly-edit-toggle]"
@@ -764,6 +856,10 @@ function initializeFriendlyManagement(card, matchId) {
 // 12. INITIALISATION DES CARTES
 // =====================================
 
+/**
+ * Fonction markFriendlyCountUnavailable. Appels directs relevés : card.querySelector, countElement?.textContent?.trim. Branches if : 1. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function markFriendlyCountUnavailable(card) {
     const countElement = card.querySelector(
         "[data-friendly-registration-count]"
@@ -774,6 +870,11 @@ function markFriendlyCountUnavailable(card) {
     }
 }
 
+/**
+ * Fonction asynchrone loadFriendlyCount. Appels directs relevés : refreshFriendlyCount, markFriendlyCountUnavailable. Branches if : 0. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} matchId Paramètre déclaré (type non inféré).
+ */
 async function loadFriendlyCount(card, matchId) {
     try {
         await refreshFriendlyCount(card, matchId);
@@ -782,10 +883,16 @@ async function loadFriendlyCount(card, matchId) {
     }
 }
 
+/**
+ * Fonction canLoadFriendlyCards. Appels directs relevés : aucun appel direct relevé. Branches if : 0. Retours explicites : 1.
+ */
 function canLoadFriendlyCards() {
     return !document.hidden && !friendlyPanel?.hidden;
 }
 
+/**
+ * Fonction asynchrone loadFriendlyInitialBatches. Appels directs relevés : canLoadFriendlyCards, friendlyInitialLoads.splice, Promise.allSettled, batch.map, loadFriendlyInitialBatches. Branches if : 1. Retours explicites : 2.
+ */
 async function loadFriendlyInitialBatches() {
     if (!canLoadFriendlyCards() || friendlyInitialLoads.length === 0) {
         return;
@@ -796,6 +903,9 @@ async function loadFriendlyInitialBatches() {
     return loadFriendlyInitialBatches();
 }
 
+/**
+ * Fonction asynchrone loadVisibleFriendlyCards. Appels directs relevés : canLoadFriendlyCards, loadFriendlyInitialBatches. Branches if : 1. Retours explicites : 1.
+ */
 async function loadVisibleFriendlyCards() {
     if (friendlyLoadPending || !canLoadFriendlyCards()) {
         return;
@@ -809,6 +919,9 @@ async function loadVisibleFriendlyCards() {
     }
 }
 
+/**
+ * Fonction initializeFriendlyCards. Appels directs relevés : document.querySelectorAll( "[data-friendly-card]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeFriendlyCards() {
     document.querySelectorAll(
         "[data-friendly-card]"
@@ -830,6 +943,9 @@ function initializeFriendlyCards() {
     });
 }
 
+/**
+ * Fonction refreshFriendlyLocks. Appels directs relevés : document.querySelectorAll( "[data-friendly-card]" ).forEach, document.querySelectorAll. Branches if : 1. Retours explicites : 0.
+ */
 function refreshFriendlyLocks() {
     if (!document.hidden) {
         document.querySelectorAll(
@@ -838,6 +954,9 @@ function refreshFriendlyLocks() {
     }
 }
 
+/**
+ * Fonction initializeFriendlyVisibility. Appels directs relevés : observer.observe, document.addEventListener, loadVisibleFriendlyCards. Branches if : 1. Retours explicites : 0.
+ */
 function initializeFriendlyVisibility() {
     if (friendlyPanel) {
         const observer = new MutationObserver(() => {

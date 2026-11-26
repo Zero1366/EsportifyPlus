@@ -8,8 +8,12 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : TournamentConcurrencyTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class TournamentConcurrencyTests
 {
+    /// <summary>Scénario de test : Tournament Must Not Exceed Capacity.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, CreateTournamentAsync, RegistrationUrl, PostAsync, WhenAll, Equal, Count, GetAsync, ParseAsync, ReadAsStreamAsync, GetInt32, GetProperty, CreateAsyncScope.</remarks>
     [Fact]
     public async Task Tournament_Must_Not_Exceed_Capacity()
     {

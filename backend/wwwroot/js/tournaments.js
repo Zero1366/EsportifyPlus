@@ -1,3 +1,7 @@
+/**
+ * @file Gère les interactions avec les tournois et l’actualisation de leurs données.
+ * ESPORTIFY-DOC-FICHIER
+ */
 "use strict";
 
 // =====================================
@@ -47,18 +51,30 @@ const resultIntegerFields = {
 // 2. MESSAGES ET STOCKAGE
 // =====================================
 
+/**
+ * Fonction showCommunityTournamentStatus. Appels directs relevés : aucun appel direct relevé. Branches if : 1. Retours explicites : 0.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function showCommunityTournamentStatus(message) {
     if (communityTournamentStatus) {
         communityTournamentStatus.textContent = message;
     }
 }
 
+/**
+ * Fonction getTournamentError. Appels directs relevés : aucun appel direct relevé. Branches if : 0. Retours explicites : 1.
+ * @param {*} error Paramètre déclaré (type non inféré).
+ */
 function getTournamentError(error) {
     return error instanceof Error
         ? error.message
         : "Une erreur est survenue.";
 }
 
+/**
+ * Fonction saveCommunityTournamentStatus. Appels directs relevés : sessionStorage.setItem, showCommunityTournamentStatus. Branches if : 0. Retours explicites : 0.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function saveCommunityTournamentStatus(message) {
     try {
         sessionStorage.setItem(
@@ -70,6 +86,9 @@ function saveCommunityTournamentStatus(message) {
     }
 }
 
+/**
+ * Fonction restoreCommunityTournamentStatus. Appels directs relevés : sessionStorage.getItem, sessionStorage.removeItem, showCommunityTournamentStatus. Branches if : 1. Retours explicites : 0.
+ */
 function restoreCommunityTournamentStatus() {
     try {
         const message = sessionStorage.getItem(
@@ -92,12 +111,20 @@ function restoreCommunityTournamentStatus() {
 // 3. SÉCURITÉ DES REQUÊTES
 // =====================================
 
+/**
+ * Fonction getTournamentToken. Appels directs relevés : form?.querySelector. Branches if : 0. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function getTournamentToken(form) {
     return form?.querySelector(
         "input[name='__RequestVerificationToken']"
     )?.value;
 }
 
+/**
+ * Fonction getTournamentEndpoint. Appels directs relevés : endpoint.startsWith, url.pathname.startsWith. Branches if : 2. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ */
 function getTournamentEndpoint(endpoint) {
     if (
         typeof endpoint !== "string" ||
@@ -129,6 +156,13 @@ function getTournamentEndpoint(endpoint) {
     return url.pathname + url.search;
 }
 
+/**
+ * Fonction asynchrone tournamentRequest. Appels directs relevés : allowedMethods.includes, JSON.stringify, fetch, getTournamentEndpoint, response.json().catch, response.json. Branches if : 5. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ * @param {*} method Paramètre déclaré (type non inféré).
+ * @param {*} token Paramètre déclaré (type non inféré).
+ * @param {*} body Paramètre déclaré (type non inféré).
+ */
 async function tournamentRequest(
     endpoint,
     method,
@@ -198,6 +232,11 @@ async function tournamentRequest(
 // 4. VALIDATION DES DATES
 // =====================================
 
+/**
+ * Fonction normalizeTournamentDate. Appels directs relevés : value.trim, Number.isNaN, date.getTime, Date.now, date.toISOString. Branches if : 3. Retours explicites : 1.
+ * @param {*} value Paramètre déclaré (type non inféré).
+ * @param {*} method Paramètre déclaré (type non inféré).
+ */
 function normalizeTournamentDate(value, method = "POST") {
     if (
         typeof value !== "string" ||
@@ -238,6 +277,13 @@ function normalizeTournamentDate(value, method = "POST") {
 // 5. VALIDATION DES ENTIERS
 // =====================================
 
+/**
+ * Fonction parseTournamentInteger. Appels directs relevés : String(value).trim, String, Number, Number.isSafeInteger. Branches if : 4. Retours explicites : 2.
+ * @param {*} value Paramètre déclaré (type non inféré).
+ * @param {*} min Paramètre déclaré (type non inféré).
+ * @param {*} max Paramètre déclaré (type non inféré).
+ * @param {*} optional Paramètre déclaré (type non inféré).
+ */
 function parseTournamentInteger(
     value,
     min,
@@ -288,6 +334,10 @@ function parseTournamentInteger(
 // Les champs attendus sont textuels.
 // FormData peut également renvoyer un File.
 
+/**
+ * Fonction getTournamentText. Appels directs relevés : value.trim. Branches if : 2. Retours explicites : 2.
+ * @param {*} value Paramètre déclaré (type non inféré).
+ */
 function getTournamentText(value) {
     if (value == null) {
         return "";
@@ -302,6 +352,11 @@ function getTournamentText(value) {
     return value.trim();
 }
 
+/**
+ * Fonction buildTournamentBody. Appels directs relevés : Object.fromEntries, new FormData(form).entries, getTournamentText, normalizeTournamentDate, parseTournamentInteger, form.querySelector. Branches if : 3. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ * @param {*} method Paramètre déclaré (type non inféré).
+ */
 function buildTournamentBody(form, method) {
     const values = Object.fromEntries(
         new FormData(form).entries()
@@ -359,6 +414,10 @@ function buildTournamentBody(form, method) {
     return values;
 }
 
+/**
+ * Fonction asynchrone submitTournamentMutation. Appels directs relevés : ["POST", "PUT"].includes, buildTournamentBody, tournamentRequest, getTournamentToken. Branches if : 1. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 async function submitTournamentMutation(form) {
     const method = form.dataset.method;
 
@@ -382,6 +441,9 @@ async function submitTournamentMutation(form) {
 // Mode rapide : le serveur définit la durée
 // de préparation, la simulation et la capacité.
 
+/**
+ * Fonction initializeQuickTournamentForm. Appels directs relevés : document.querySelector, createForm?.querySelector, classicFields .map(name => createForm.querySelector(`[name='${name}']`) ) .filter, classicFields .map, classicInputs.map, createForm.querySelector, startInput?.closest, classicBlocks.push, [ ...new Set(classicBlocks) ].map, quickCheckbox.addEventListener, updateMode. Branches if : 3. Retours explicites : 1.
+ */
 function initializeQuickTournamentForm() {
     const createForm = document.querySelector(
         "form[data-tournament-mutation][data-method='POST']"
@@ -488,6 +550,9 @@ function initializeQuickTournamentForm() {
     }
 }
 
+/**
+ * Fonction initializeTournamentMutations. Appels directs relevés : document.querySelectorAll( "form[data-tournament-mutation]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeTournamentMutations() {
     document.querySelectorAll(
         "form[data-tournament-mutation]"
@@ -553,6 +618,11 @@ function initializeTournamentMutations() {
 // 7. INSCRIPTIONS AUX TOURNOIS
 // =====================================
 
+/**
+ * Fonction updateTournamentRegistrationButtons. Appels directs relevés : card.querySelector. Branches if : 2. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} joined Paramètre déclaré (type non inféré).
+ */
 function updateTournamentRegistrationButtons(
     card,
     joined
@@ -574,6 +644,11 @@ function updateTournamentRegistrationButtons(
     }
 }
 
+/**
+ * Fonction asynchrone refreshTournamentRegistrationCount. Appels directs relevés : tournamentRequest, Number, Number.isSafeInteger, card.querySelector, String, Math.min, Math.max. Branches if : 4. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ */
 async function refreshTournamentRegistrationCount(
     card,
     endpoint
@@ -640,6 +715,11 @@ async function refreshTournamentRegistrationCount(
 // Le verrouillage des inscriptions
 // reste indépendant du délai de modification.
 
+/**
+ * Fonction getTournamentLockState. Appels directs relevés : card.querySelector, Number.isNaN, date.getTime, Date.now. Branches if : 1. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} delayMs Paramètre déclaré (type non inféré).
+ */
 function getTournamentLockState(
     card,
     delayMs = tournamentRegistrationDelayMs
@@ -661,6 +741,10 @@ function getTournamentLockState(
         Date.now() + delayMs;
 }
 
+/**
+ * Fonction updateTournamentManagementLockState. Appels directs relevés : getTournamentLockState, card.querySelector, managementForm?.closest. Branches if : 2. Retours explicites : 1.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function updateTournamentManagementLockState(card) {
     if (!getTournamentLockState(card, tournamentManagementDelayMs)) {
         return;
@@ -679,6 +763,10 @@ function updateTournamentManagementLockState(card) {
     }
 }
 
+/**
+ * Fonction updateTournamentLockState. Appels directs relevés : updateTournamentManagementLockState, getTournamentLockState, card.querySelectorAll( "form[data-api-action]" ).forEach, card.querySelectorAll. Branches if : 1. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function updateTournamentLockState(card) {
     updateTournamentManagementLockState(card);
 
@@ -695,6 +783,9 @@ function updateTournamentLockState(card) {
     return true;
 }
 
+/**
+ * Fonction initializeTournamentRegistrations. Appels directs relevés : document.querySelectorAll( "form[data-api-action]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeTournamentRegistrations() {
     document.querySelectorAll(
         "form[data-api-action]"
@@ -791,6 +882,9 @@ function initializeTournamentRegistrations() {
 // 8. SUPPRESSION COMMUNAUTAIRE
 // =====================================
 
+/**
+ * Fonction initializeCommunityTournamentDeletion. Appels directs relevés : document.querySelectorAll( "button[data-community-tournament-delete]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeCommunityTournamentDeletion() {
     document.querySelectorAll(
         "button[data-community-tournament-delete]"
@@ -862,6 +956,10 @@ function initializeCommunityTournamentDeletion() {
 // 9. VALIDATION DES RÉSULTATS
 // =====================================
 
+/**
+ * Fonction buildTournamentResult. Appels directs relevés : Object.fromEntries, new FormData(form).entries, getTournamentText, Object.entries, parseTournamentInteger. Branches if : 2. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function buildTournamentResult(form) {
     const values = Object.fromEntries(
         new FormData(form).entries()
@@ -914,6 +1012,9 @@ function buildTournamentResult(form) {
     return values;
 }
 
+/**
+ * Fonction initializeCommunityTournamentResults. Appels directs relevés : document.querySelectorAll( "form[data-community-tournament-result]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeCommunityTournamentResults() {
     document.querySelectorAll(
         "form[data-community-tournament-result]"
@@ -997,6 +1098,10 @@ function initializeCommunityTournamentResults() {
 let tournamentRefreshPending = false;
 let tournamentRefreshErrorShown = false;
 
+/**
+ * Fonction asynchrone refreshSimulatedTournamentCard. Appels directs relevés : /^\d+$/.test, tournamentRequest, encodeURIComponent, Number, Number.isSafeInteger, card.querySelector, String, Math.min, Math.max. Branches if : 7. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 async function refreshSimulatedTournamentCard(card) {
     const tournamentId =
         card.dataset.tournamentId;
@@ -1081,6 +1186,9 @@ async function refreshSimulatedTournamentCard(card) {
     return false;
 }
 
+/**
+ * Fonction canRefreshSimulatedTournaments. Appels directs relevés : document.querySelector. Branches if : 0. Retours explicites : 1.
+ */
 function canRefreshSimulatedTournaments() {
     const panel = document.querySelector(
         "[data-tournament-panel='official']"
@@ -1089,6 +1197,12 @@ function canRefreshSimulatedTournaments() {
     return !document.hidden && panel !== null && !panel.hidden;
 }
 
+/**
+ * Fonction asynchrone refreshSimulatedTournamentBatches. Appels directs relevés : canRefreshSimulatedTournaments, cards.slice, Promise.allSettled, batch.map, results.push, refreshSimulatedTournamentBatches. Branches if : 1. Retours explicites : 2.
+ * @param {*} cards Paramètre déclaré (type non inféré).
+ * @param {*} index Paramètre déclaré (type non inféré).
+ * @param {*} results Paramètre déclaré (type non inféré).
+ */
 async function refreshSimulatedTournamentBatches(cards, index = 0, results = []) {
     if (index >= cards.length || !canRefreshSimulatedTournaments()) {
         return results;
@@ -1108,6 +1222,9 @@ async function refreshSimulatedTournamentBatches(cards, index = 0, results = [])
     );
 }
 
+/**
+ * Fonction asynchrone refreshSimulatedTournaments. Appels directs relevés : canRefreshSimulatedTournaments, document.querySelectorAll, refreshSimulatedTournamentBatches, results.some, window.location.reload, showCommunityTournamentStatus. Branches if : 6. Retours explicites : 4.
+ */
 async function refreshSimulatedTournaments() {
     if (
         tournamentRefreshPending ||
@@ -1175,6 +1292,9 @@ async function refreshSimulatedTournaments() {
 // 11. TOURNOI IMMÉDIAT DE DÉMONSTRATION
 // =====================================
 
+/**
+ * Fonction initializeImmediateTournamentDemo. Appels directs relevés : document.querySelector, form.querySelector, button.addEventListener. Branches if : 2. Retours explicites : 2.
+ */
 function initializeImmediateTournamentDemo() {
     const form = document.querySelector(
         "form[data-tournament-demo-immediate]"
@@ -1307,6 +1427,9 @@ if (document.querySelector(
 // 13. NAVIGATION COMPACTE PAR CATÉGORIE
 // =====================================
 
+/**
+ * Fonction initializeTournamentCategories. Appels directs relevés : document.querySelector, navigation.querySelectorAll, document.querySelectorAll, buttons.map, destination.querySelector, description.after, destination.append, sessionStorage.getItem, available.has, buttons.forEach, selectCategory. Branches if : 6. Retours explicites : 2.
+ */
 function initializeTournamentCategories() {
     const navigation = document.querySelector(
         "[data-tournament-tabs]"
@@ -1394,6 +1517,11 @@ function initializeTournamentCategories() {
         hashToTab[window.location.hash] ||
         preferred;
 
+    /**
+     * Fonction selectCategory. Appels directs relevés : available.has, button.classList.toggle, button.setAttribute, String, button.focus, window.history.replaceState, sessionStorage.setItem, refreshSimulatedTournaments. Branches if : 4. Retours explicites : 1.
+     * @param {*} category Paramètre déclaré (type non inféré).
+     * @param {*} moveFocus Paramètre déclaré (type non inféré).
+     */
     function selectCategory(
         category,
         moveFocus = false

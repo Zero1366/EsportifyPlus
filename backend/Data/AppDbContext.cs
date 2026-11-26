@@ -4,34 +4,56 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Data;
 
+/// <summary>Contexte Entity Framework Core pour Identity et les entités métier stockées dans PostgreSQL.</summary>
+/// <remarks>Types de base ou interfaces : IdentityDbContext&lt;AppUser&gt;.</remarks>
 public class AppDbContext : IdentityDbContext<AppUser>
 {
+    /// <summary>Initialise une instance de AppDbContext avec les dépendances indiquées par la signature.</summary>
+    /// <param name="options">Paramètre options de type DbContextOptions&lt;AppDbContext&gt;.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AppDbContext(DbContextOptions<AppDbContext> options)
         : base(options)
     {
     }
 
+    /// <summary>Propriété Tournaments de type DbSet&lt;Tournament&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public DbSet<Tournament> Tournaments
         => Set<Tournament>();
 
+    /// <summary>Propriété FriendlyMatches de type DbSet&lt;FriendlyMatch&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public DbSet<FriendlyMatch> FriendlyMatches
         => Set<FriendlyMatch>();
 
+    /// <summary>Propriété TournamentRegistrations de type DbSet&lt;TournamentRegistration&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public DbSet<TournamentRegistration> TournamentRegistrations
         => Set<TournamentRegistration>();
 
+    /// <summary>Propriété FriendlyMatchRegistrations de type DbSet&lt;FriendlyMatchRegistration&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public DbSet<FriendlyMatchRegistration> FriendlyMatchRegistrations
         => Set<FriendlyMatchRegistration>();
 
+    /// <summary>Propriété CommunityEvents de type DbSet&lt;CommunityEvent&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public DbSet<CommunityEvent> CommunityEvents
         => Set<CommunityEvent>();
 
+    /// <summary>Propriété CommunityEventRegistrations de type DbSet&lt;CommunityEventRegistration&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public DbSet<CommunityEventRegistration> CommunityEventRegistrations
         => Set<CommunityEventRegistration>();
 
+    /// <summary>Propriété CommunityEventActivities de type DbSet&lt;CommunityEventActivity&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public DbSet<CommunityEventActivity> CommunityEventActivities
         => Set<CommunityEventActivity>();
 
+    /// <summary>Configure le modèle relationnel EF Core, notamment les relations, index et contraintes métier.</summary>
+    /// <param name="builder">Paramètre builder de type ModelBuilder.</param>
+    /// <remarks>Appels observés dans la syntaxe : OnModelCreating, OnDelete, IsRequired, HasForeignKey, WithMany, HasOne, Entity, HasDefaultValue, Property, HasColumnType, ToTable, HasCheckConstraint, IsUnique, HasIndex.</remarks>
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

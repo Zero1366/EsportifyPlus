@@ -9,8 +9,12 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : SecurityStampTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class SecurityStampTests
 {
+    /// <summary>Scénario de test : SessionEstRevoqueeApresChangementDuSecurityStamp.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, WithWebHostBuilder, ConfigureTestServices, PostConfigure, CreateClient, NewGuid, CreateScope, GetRequiredService, CreateAsync, True, Join, Select, GetAsync, Equal.</remarks>
     [Fact]
     public async Task SessionEstRevoqueeApresChangementDuSecurityStamp()
     {

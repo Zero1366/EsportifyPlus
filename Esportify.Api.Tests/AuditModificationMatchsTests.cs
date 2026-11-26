@@ -8,16 +8,27 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditModificationMatchsTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditModificationMatchsTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditModificationMatchsTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditModificationMatchsTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Opération : Request (AuditModificationMatchsTests).</summary>
+    /// <param name="capacity">Paramètre capacity de type int.</param>
+    /// <returns>Résultat de type object.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : AddDays.</remarks>
     private static object Request(int capacity = 4) => new
     {
         name = "Match modifie",
@@ -27,6 +38,10 @@ public sealed class AuditModificationMatchsTests
         maxPlayers = capacity
     };
 
+    /// <summary>Création : CreateAsync (AuditModificationMatchsTests).</summary>
+    /// <param name="creator">Paramètre creator de type HttpClient.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : PostAsJsonAsync, ToString, NewGuid, AddDays, ReadAsStringAsync, True, Parse, GetInt32, GetProperty.</remarks>
     private static async Task<int> CreateAsync(HttpClient creator)
     {
         using var response = await creator.PostAsJsonAsync(
@@ -50,6 +65,9 @@ public sealed class AuditModificationMatchsTests
         return json.RootElement.GetProperty("id").GetInt32();
     }
 
+    /// <summary>Opération : CleanAsync (AuditModificationMatchsTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindAsync, Remove, SaveChangesAsync.</remarks>
     private async Task CleanAsync(int id)
     {
         await using var scope = _fixture.Factory.Services.CreateAsyncScope();
@@ -63,6 +81,8 @@ public sealed class AuditModificationMatchsTests
         }
     }
 
+    /// <summary>Scénario de test : Createur PeutModifierMatch.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateAsync, PutAsJsonAsync, Request, Equal, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, CleanAsync.</remarks>
     [Fact]
     public async Task Createur_PeutModifierMatch()
     {
@@ -94,6 +114,8 @@ public sealed class AuditModificationMatchsTests
         }
     }
 
+    /// <summary>Scénario de test : AutreJoueur NePeutPasModifierMatch.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateAsync, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, PutAsJsonAsync, Request, Equal, CleanAsync.</remarks>
     [Fact]
     public async Task AutreJoueur_NePeutPasModifierMatch()
     {
@@ -132,6 +154,8 @@ public sealed class AuditModificationMatchsTests
         }
     }
 
+    /// <summary>Scénario de test : CapaciteInferieureAuxInscrits EstRefusee.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateAsync, PostAsync, Equal, CreateAsyncScope, GetRequiredService, ToListAsync, Select, Where, AsNoTracking, Contains, PutAsJsonAsync, Request, SingleAsync.</remarks>
     [Fact]
     public async Task CapaciteInferieureAuxInscrits_EstRefusee()
     {
@@ -186,6 +210,8 @@ public sealed class AuditModificationMatchsTests
         }
     }
 
+    /// <summary>Scénario de test : MatchInexistant Retourne404.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PutAsJsonAsync, Request, Equal.</remarks>
     [Fact]
     public async Task MatchInexistant_Retourne404()
     {

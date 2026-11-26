@@ -4,10 +4,17 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : Audit350DerniersCasTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class Audit350DerniersCasTests : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de Audit350DerniersCasTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public Audit350DerniersCasTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
@@ -15,6 +22,8 @@ public sealed class Audit350DerniersCasTests : IClassFixture<TestDatabaseFixture
 
     // Vérifie des pages réellement remplies, distinctes et limitées.
     // Deux tournois temporaires assurent la présence d'au moins deux résultats.
+    /// <summary>Scénario de test : Tournois PaginationValide RenvoieDesPagesDistinctes.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, GetAsync, Equal, Parse, ReadAsStringAsync, GetArrayLength, GetInt32, GetProperty, NotEqual, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task Tournois_PaginationValide_RenvoieDesPagesDistinctes()
     {
@@ -69,6 +78,8 @@ public sealed class Audit350DerniersCasTests : IClassFixture<TestDatabaseFixture
     }
 
     // La fixture possède plusieurs comptes : les pages doivent être distinctes.
+    /// <summary>Scénario de test : Administration PaginationValide RenvoieDesComptesDistincts.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal, Parse, ReadAsStringAsync, GetInt32, GetProperty, True, GetArrayLength, NotEqual, GetString.</remarks>
     [Fact]
     public async Task Administration_PaginationValide_RenvoieDesComptesDistincts()
     {

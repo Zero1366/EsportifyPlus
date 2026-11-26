@@ -10,23 +10,49 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Controllers;
 
+/// <summary>Expose les opérations administratives de consultation, suspension, réactivation et suppression des comptes.</summary>
+/// <remarks>Attributs déclarés : ApiController ; Route("api/admin") ; Authorize(Roles = "Admin"). Types de base ou interfaces : ControllerBase.</remarks>
 [ApiController]
 [Route("api/admin")]
 [Authorize(Roles = "Admin")]
 public class AdminController : ControllerBase
 {
+    /// <summary>Taille de page par défaut de la liste des comptes : 150.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 150.</remarks>
     private const int DefaultPageSize = 150;
+    /// <summary>Plafond de comptes par page et de la route historique non paginée : 300.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 300.</remarks>
     private const int MaximumPageSize = 300;
+    /// <summary>Longueur maximale de la recherche dans les comptes : 100 caractères.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 100.</remarks>
     private const int MaximumSearchLength = 100;
+    /// <summary>Durée de suspension administrative d’un compte joueur : sept jours.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 7.</remarks>
     private const int SuspensionDays = 7;
+    /// <summary>Nom du rôle Identity administrateur.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string AdminRole = "Admin";
+    /// <summary>Nom du rôle Identity joueur.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string PlayerRole = "Player";
+    /// <summary>Message de réponse utilisé lorsque le compte recherché est introuvable.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string UserNotFoundMessage = "Utilisateur introuvable.";
+    /// <summary>Message de validation utilisé lorsque l’identifiant du compte est absent.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string UserIdRequiredMessage = "Identifiant utilisateur obligatoire.";
 
+    /// <summary>Champ _users de type UserManager&lt;AppUser&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly UserManager<AppUser> _users;
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
 
+    /// <summary>Initialise une instance de AdminController avec les dépendances indiquées par la signature.</summary>
+    /// <param name="users">Paramètre users de type UserManager&lt;AppUser&gt;.</param>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AdminController(
         UserManager<AppUser> users,
         AppDbContext db)
@@ -38,6 +64,10 @@ public class AdminController : ControllerBase
     // Route historique : réponse tableau conservée pour les petits jeux de données.
     // Au-delà du plafond, imposer explicitement la route paginée :
     // ne jamais tronquer silencieusement la liste des comptes.
+    /// <summary>Liste les comptes sans pagination jusqu’au plafond de 300 et refuse une liste plus grande.</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpGet("users"). Appels observés dans la syntaxe : ToListAsync, Take, ThenBy, OrderBy, AsNoTracking, Conflict, BuildUserListAsync, Ok.</remarks>
     [HttpGet("users")]
     public async Task<IActionResult> GetUsers(
         CancellationToken cancellationToken)
@@ -63,6 +93,13 @@ public class AdminController : ControllerBase
     }
 
     // Liste paginée utilisée par l’interface d’administration.
+    /// <summary>Recherche et pagine les comptes avec validation de la taille de page, de la recherche et du décalage.</summary>
+    /// <param name="search">Paramètre search de type string?.</param>
+    /// <param name="page">Paramètre page de type int.</param>
+    /// <param name="pageSize">Paramètre pageSize de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpGet("users/paged"). Appels observés dans la syntaxe : BadRequest, AsNoTracking, IsNullOrWhiteSpace, Replace, Where, ILike, CountAsync, ToListAsync, Take, Skip, ThenBy, OrderBy, BuildUserListAsync, Ok.</remarks>
     [HttpGet("users/paged")]
     public async Task<IActionResult> GetPagedUsers(
         [FromQuery] string? search,
@@ -148,6 +185,11 @@ public class AdminController : ControllerBase
         });
     }
 
+    /// <summary>Recherche un compte par identifiant et retourne ses informations, ses rôles et son état de suspension, ou une réponse 404.</summary>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("users/{id}"). Appels observés dans la syntaxe : IsNullOrWhiteSpace, BadRequest, FirstOrDefaultAsync, AsNoTracking, NotFound, GetRolesAsync, Ok, IsSuspended.</remarks>
     [HttpGet("users/{id}")]
     public async Task<IActionResult> GetUser(
         string id,
@@ -189,6 +231,10 @@ public class AdminController : ControllerBase
         });
     }
 
+    /// <summary>Suspend un compte joueur pendant sept jours dans une transaction et renouvelle son SecurityStamp.</summary>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpPost("users/{id}/suspend") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : IsNullOrWhiteSpace, BadRequest, BeginTransactionAsync, FindLockedUserAsync, NotFound, IsInRoleAsync, Conflict, IsSuspended, SetLockoutEnabledAsync, AddDays, SetLockoutEndDateAsync, UpdateSecurityStampAsync, CommitAsync, Ok.</remarks>
     [HttpPost("users/{id}/suspend")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SuspendUser(string id)
@@ -293,6 +339,10 @@ public class AdminController : ControllerBase
         });
     }
 
+    /// <summary>Déverrouille un joueur suspendu et réinitialise son compteur d’échecs.</summary>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpPost("users/{id}/reactivate") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : IsNullOrWhiteSpace, BadRequest, BeginTransactionAsync, FindLockedUserAsync, NotFound, IsInRoleAsync, Conflict, IsSuspended, SetLockoutEndDateAsync, ResetAccessFailedCountAsync, CommitAsync, Ok.</remarks>
     [HttpPost("users/{id}/reactivate")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ReactivateUser(string id)
@@ -369,6 +419,11 @@ public class AdminController : ControllerBase
         });
     }
 
+    /// <summary>Supprime un compte sous transaction après contrôle des droits, du dernier administrateur et des ressources encore possédées.</summary>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpDelete("users/{id}") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : IsNullOrWhiteSpace, BadRequest, FindFirstValue, Equals, Conflict, BeginTransactionAsync, ExecuteSqlRawAsync, FindLockedUserAsync, NotFound, IsInRoleAsync, GetUsersInRoleAsync, CanDeleteAdmin, AnyAsync, ToListAsync.</remarks>
     [HttpDelete("users/{id}")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteUser(
@@ -518,6 +573,9 @@ public class AdminController : ControllerBase
         }
     }
 
+    /// <summary>Retourne les comptes du rôle Player avec identifiant, pseudonyme et adresse électronique.</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpGet("players"). Appels observés dans la syntaxe : GetUsersInRoleAsync, Ok, Select.</remarks>
     [HttpGet("players")]
     public async Task<IActionResult> GetPlayers()
     {
@@ -531,6 +589,10 @@ public class AdminController : ControllerBase
         }));
     }
 
+    /// <summary>Recherche le compte demandé et vérifie son appartenance au rôle Player avant de retourner ses informations.</summary>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("players/{id}"). Appels observés dans la syntaxe : IsNullOrWhiteSpace, BadRequest, FindByIdAsync, IsInRoleAsync, NotFound, Ok.</remarks>
     [HttpGet("players/{id}")]
     public async Task<IActionResult> GetPlayer(string id)
     {
@@ -562,6 +624,11 @@ public class AdminController : ControllerBase
     }
 
     // À appeler dans une transaction : le verrou reste actif jusqu'à sa fin.
+    /// <summary>Charge et verrouille un compte Identity par SELECT FOR UPDATE.</summary>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;AppUser?&gt;.</returns>
+    /// <remarks>Appels observés dans la syntaxe : FirstOrDefaultAsync, FromSqlInterpolated.</remarks>
     private Task<AppUser?> FindLockedUserAsync(
         string id,
         CancellationToken cancellationToken)
@@ -572,6 +639,9 @@ public class AdminController : ControllerBase
             .FirstOrDefaultAsync(cancellationToken);
     }
 
+    /// <summary>Vérifie si le verrouillage du compte est activé et encore valide à la date courante UTC.</summary>
+    /// <param name="user">Paramètre user de type AppUser.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
     private static bool IsSuspended(AppUser user)
     {
         return user.LockoutEnabled &&
@@ -579,6 +649,11 @@ public class AdminController : ControllerBase
                user.LockoutEnd.Value > DateTimeOffset.UtcNow;
     }
 
+    /// <summary>Construit les données de présentation des comptes et récupère leurs rôles par une requête groupée.</summary>
+    /// <param name="users">Paramètre users de type List&lt;AppUser&gt;.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;List&lt;object&gt;&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToList, Select, ToListAsync, Join, Where, AsNoTracking, Contains, ToDictionary, GroupBy, ToArray, OfType, GetValueOrDefault, Empty, IsSuspended.</remarks>
     private async Task<List<object>> BuildUserListAsync(
         List<AppUser> users,
         CancellationToken cancellationToken)

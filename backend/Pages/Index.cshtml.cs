@@ -7,55 +7,97 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Pages;
 
+/// <summary>Modèle Razor de la page d’accueil.</summary>
+/// <remarks>Types de base ou interfaces : PageModel.</remarks>
 public sealed class IndexModel : PageModel
 {
+    /// <summary>Constante CompletedActivity de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string CompletedActivity = "completed";
+    /// <summary>Constante PublicArchiveLimit de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 5.</remarks>
     private const int PublicArchiveLimit = 5;
 
+    /// <summary>Champ NormalManagementWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan NormalManagementWindow =
         TimeSpan.FromMinutes(3);
 
+    /// <summary>Champ QuickManagementWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan QuickManagementWindow =
         TimeSpan.FromMinutes(1);
 
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
 
+    /// <summary>Initialise une instance de IndexModel avec les dépendances indiquées par la signature.</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public IndexModel(AppDbContext db)
     {
         _db = db;
     }
 
+    /// <summary>Propriété PlayerDisplayName de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public string PlayerDisplayName { get; private set; } = "Joueur";
 
+    /// <summary>Propriété DernierTournoiEnCours de type Tournament?.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public Tournament? DernierTournoiEnCours { get; private set; }
 
+    /// <summary>Propriété TournoisAVenir de type List&lt;Tournament&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<Tournament> TournoisAVenir { get; private set; } = [];
 
     // Archives publiques récentes, limitées à cinq au total sur l’accueil.
+    /// <summary>Propriété TournoisArchives de type List&lt;Tournament&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<Tournament> TournoisArchives { get; private set; } = [];
 
+    /// <summary>Propriété TournoisAGerer de type List&lt;Tournament&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<Tournament> TournoisAGerer { get; private set; } = [];
 
+    /// <summary>Propriété EvenementsAVenir de type List&lt;CommunityEvent&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<CommunityEvent> EvenementsAVenir { get; private set; } = [];
 
+    /// <summary>Propriété EvenementsEnCours de type List&lt;CommunityEvent&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<CommunityEvent> EvenementsEnCours { get; private set; } = [];
 
+    /// <summary>Propriété EvenementsArchives de type List&lt;CommunityEvent&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<CommunityEvent> EvenementsArchives { get; private set; } = [];
 
     // Les archives masquées ne sont jamais exposées dans les listes publiques.
     // Le propriétaire et l'Admin peuvent les retrouver dans l'espace de gestion.
+    /// <summary>Propriété ArchivesTournoisAGerer de type List&lt;Tournament&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<Tournament> ArchivesTournoisAGerer { get; private set; } = [];
 
+    /// <summary>Propriété ArchivesEvenementsAGerer de type List&lt;CommunityEvent&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public List<CommunityEvent> ArchivesEvenementsAGerer { get; private set; } = [];
 
+    /// <summary>Propriété RapportsEvenements de type Dictionary&lt;int, string&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public Dictionary<int, string> RapportsEvenements { get; private set; } = [];
 
+    /// <summary>Propriété HistoriqueEvenements de type Dictionary&lt;int, List&lt;CommunityEventActivity&gt;&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
     public Dictionary<int, List<CommunityEventActivity>> HistoriqueEvenements
     {
         get;
         private set;
     } = [];
 
+    /// <summary>Opération : OnGetAsync (IndexModel).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ChargerPseudoAsync, ChargerTournoisAsync, ChargerTournoisAGererAsync, ChargerEvenementsAsync, LimiterArchivesPubliques, ChargerArchivesAGererAsync, ChargerRapportsEtHistoriqueAsync.</remarks>
     public async Task OnGetAsync(CancellationToken cancellationToken)
     {
         await ChargerPseudoAsync(cancellationToken);
@@ -70,6 +112,9 @@ public sealed class IndexModel : PageModel
         await ChargerRapportsEtHistoriqueAsync(cancellationToken);
     }
 
+    /// <summary>Opération : ChargerPseudoAsync (IndexModel).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsInRole, FindFirstValue, IsNullOrWhiteSpace, FirstOrDefaultAsync, Select, Where, Trim.</remarks>
     private async Task ChargerPseudoAsync(
         CancellationToken cancellationToken)
     {
@@ -97,6 +142,10 @@ public sealed class IndexModel : PageModel
         }
     }
 
+    /// <summary>Opération : ChargerTournoisAsync (IndexModel).</summary>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FirstOrDefaultAsync, ThenByDescending, OrderByDescending, Where, AsNoTracking, ToListAsync, ThenBy, OrderBy, Take.</remarks>
     private async Task ChargerTournoisAsync(
         DateTime now,
         CancellationToken cancellationToken)
@@ -134,6 +183,10 @@ public sealed class IndexModel : PageModel
             .ToListAsync(cancellationToken);
     }
 
+    /// <summary>Opération : ChargerTournoisAGererAsync (IndexModel).</summary>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsInRole, FindFirstValue, IsNullOrWhiteSpace, Add, ToListAsync, ThenBy, OrderBy, Where, AsNoTracking, ToList, CanManage, IsManagementLocked.</remarks>
     private async Task ChargerTournoisAGererAsync(
         DateTime now,
         CancellationToken cancellationToken)
@@ -200,6 +253,10 @@ public sealed class IndexModel : PageModel
             .ToList();
     }
 
+    /// <summary>Opération : ChargerEvenementsAsync (IndexModel).</summary>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToListAsync, ThenBy, OrderBy, Where, AsNoTracking, Take, ThenByDescending, OrderByDescending.</remarks>
     private async Task ChargerEvenementsAsync(
         DateTime now,
         CancellationToken cancellationToken)
@@ -237,6 +294,8 @@ public sealed class IndexModel : PageModel
             .ToListAsync(cancellationToken);
     }
 
+    /// <summary>Opération : LimiterArchivesPubliques (IndexModel).</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToList, Take, ThenByDescending, OrderByDescending, Concat, Select, ToHashSet, Where, Contains.</remarks>
     private void LimiterArchivesPubliques()
     {
         // Les deux requêtes ont déjà retenu les cinq archives les plus récentes
@@ -265,6 +324,9 @@ public sealed class IndexModel : PageModel
             .Where(e => eventIds.Contains(e.Id)).ToList();
     }
 
+    /// <summary>Opération : ChargerArchivesAGererAsync (IndexModel).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsInRole, FindFirstValue, IsNullOrWhiteSpace, ToListAsync, ThenByDescending, OrderByDescending, Where, AsNoTracking.</remarks>
     private async Task ChargerArchivesAGererAsync(
         CancellationToken cancellationToken)
     {
@@ -303,6 +365,9 @@ public sealed class IndexModel : PageModel
             .ToListAsync(cancellationToken);
     }
 
+    /// <summary>Opération : ChargerRapportsEtHistoriqueAsync (IndexModel).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToList, Select, ToListAsync, ThenByDescending, OrderByDescending, Where, Contains, ToDictionary, GroupBy, First, ChargerHistoriqueEvenementsAsync.</remarks>
     private async Task ChargerRapportsEtHistoriqueAsync(
         CancellationToken cancellationToken)
     {
@@ -338,6 +403,9 @@ public sealed class IndexModel : PageModel
         await ChargerHistoriqueEvenementsAsync(cancellationToken);
     }
 
+    /// <summary>Opération : ChargerHistoriqueEvenementsAsync (IndexModel).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToList, Select, Where, ToListAsync, SelectMany, AsNoTracking, Contains, Take, ThenByDescending, OrderByDescending, ToDictionary, GroupBy.</remarks>
     private async Task ChargerHistoriqueEvenementsAsync(
         CancellationToken cancellationToken)
     {

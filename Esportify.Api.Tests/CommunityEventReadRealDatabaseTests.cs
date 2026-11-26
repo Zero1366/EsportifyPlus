@@ -8,15 +8,24 @@ namespace Esportify.Api.Tests;
 
 // Vérifie la lecture des événements sur le vrai fournisseur PostgreSQL de test.
 // Aucune migration, aucune suppression globale et aucun serveur SMTP réel.
+/// <summary>Classe de tests ou de support des tests : CommunityEventReadRealDatabaseTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class CommunityEventReadRealDatabaseTests : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de CommunityEventReadRealDatabaseTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public CommunityEventReadRealDatabaseTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Scénario de test : GetVisibleEventsAsync FiltreLesCategoriesEtRespecteLeTri.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, NewGuid, CreateEvent, AddDays, AddRange, SaveChangesAsync, GetVisibleEventsAsync, Contains, True, FindIndex, DoesNotContain, DeleteCreatedEventsAsync.</remarks>
     [Fact]
     public async Task GetVisibleEventsAsync_FiltreLesCategoriesEtRespecteLeTri()
     {
@@ -56,6 +65,8 @@ public sealed class CommunityEventReadRealDatabaseTests : IClassFixture<TestData
         }
     }
 
+    /// <summary>Scénario de test : GetByIdAsync RetrouveUnEvenementEtRejetteUnIdentifiantAbsent.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, CreateEvent, NewGuid, AddDays, Add, SaveChangesAsync, GetByIdAsync, NotNull, Equal, Null, DeleteCreatedEventsAsync.</remarks>
     [Fact]
     public async Task GetByIdAsync_RetrouveUnEvenementEtRejetteUnIdentifiantAbsent()
     {
@@ -91,6 +102,12 @@ public sealed class CommunityEventReadRealDatabaseTests : IClassFixture<TestData
         }
     }
 
+    /// <summary>Création : CreateEvent (CommunityEventReadRealDatabaseTests).</summary>
+    /// <param name="name">Paramètre name de type string.</param>
+    /// <param name="isOfficial">Paramètre isOfficial de type bool.</param>
+    /// <param name="start">Paramètre start de type DateTime.</param>
+    /// <returns>Résultat de type CommunityEvent.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : AddHours.</remarks>
     private CommunityEvent CreateEvent(string name, bool isOfficial, DateTime start)
     {
         return new CommunityEvent
@@ -106,6 +123,10 @@ public sealed class CommunityEventReadRealDatabaseTests : IClassFixture<TestData
         };
     }
 
+    /// <summary>Suppression : DeleteCreatedEventsAsync (CommunityEventReadRealDatabaseTests).</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <param name="ids">Paramètre ids de type IReadOnlyCollection&lt;int&gt;.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToListAsync, Where, Contains, RemoveRange, SaveChangesAsync.</remarks>
     private static async Task DeleteCreatedEventsAsync(AppDbContext db, IReadOnlyCollection<int> ids)
     {
         if (ids.Count == 0)

@@ -13,13 +13,21 @@ namespace Esportify.Api.Tests;
 public sealed class JuryFunctionalTests :
     IClassFixture<EsportifyWebApplicationFactory>
 {
+    /// <summary>Champ _factory de type EsportifyWebApplicationFactory.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly EsportifyWebApplicationFactory _factory;
 
+    /// <summary>Initialise une instance de JuryFunctionalTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="factory">Paramètre factory de type EsportifyWebApplicationFactory.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public JuryFunctionalTests(EsportifyWebApplicationFactory factory)
     {
         _factory = factory;
     }
 
+    /// <summary>Création : CreateClient (JuryFunctionalTests).</summary>
+    /// <returns>Résultat de type HttpClient.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateClient.</remarks>
     private HttpClient CreateClient()
     {
         return _factory.CreateClient(
@@ -30,6 +38,8 @@ public sealed class JuryFunctionalTests :
             });
     }
 
+    /// <summary>Scénario de test : CsrfEndpointReturnsNonEmptyToken.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateClient, GetAsync, Equal, ParseAsync, ReadAsStreamAsync, True, TryGetProperty, False, IsNullOrWhiteSpace, GetString.</remarks>
     [Fact]
     public async Task CsrfEndpointReturnsNonEmptyToken()
     {
@@ -50,6 +60,9 @@ public sealed class JuryFunctionalTests :
     }
 
     // P0.3 : les API de compétition ne sont pas accessibles aux anonymes.
+    /// <summary>Scénario de test : AnonymousUsersCannotReadCompetitionApis.</summary>
+    /// <param name="path">Paramètre path de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : CreateClient, GetAsync, Contains.</remarks>
     [Theory]
     [InlineData("/api/tournaments")]
     [InlineData("/api/community-events")]
@@ -69,6 +82,8 @@ public sealed class JuryFunctionalTests :
             });
     }
 
+    /// <summary>Scénario de test : AnonymousUserCannotCreateTournament.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateClient, PostAsJsonAsync, AddDays, Contains.</remarks>
     [Fact]
     public async Task AnonymousUserCannotCreateTournament()
     {

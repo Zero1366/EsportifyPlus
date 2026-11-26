@@ -1,3 +1,7 @@
+/**
+ * @file Gère les interactions de l’interface d’administration.
+ * ESPORTIFY-DOC-FICHIER
+ */
 "use strict";
 
 // =====================================
@@ -44,12 +48,19 @@ const INTEGER_FIELDS = {
 // 2. MESSAGES ADMINISTRATEUR
 // =====================================
 
+/**
+ * Fonction showAdminStatus. Appels directs relevés : aucun appel direct relevé. Branches if : 1. Retours explicites : 0.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function showAdminStatus(message) {
     if (adminStatusElement) {
         adminStatusElement.textContent = message;
     }
 }
 
+/**
+ * Fonction readSavedStatus. Appels directs relevés : sessionStorage.getItem. Branches if : 0. Retours explicites : 2.
+ */
 function readSavedStatus() {
     try {
         return sessionStorage.getItem(STATUS_KEY);
@@ -58,6 +69,10 @@ function readSavedStatus() {
     }
 }
 
+/**
+ * Fonction saveStatus. Appels directs relevés : sessionStorage.setItem. Branches if : 0. Retours explicites : 0.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function saveStatus(message) {
     try {
         sessionStorage.setItem(STATUS_KEY, message);
@@ -66,6 +81,9 @@ function saveStatus(message) {
     }
 }
 
+/**
+ * Fonction restoreStatus. Appels directs relevés : readSavedStatus, showAdminStatus, sessionStorage.removeItem. Branches if : 1. Retours explicites : 1.
+ */
 function restoreStatus() {
     const message = readSavedStatus();
 
@@ -86,6 +104,10 @@ function restoreStatus() {
 // 3. VALIDATION DES ENDPOINTS
 // =====================================
 
+/**
+ * Fonction validateAdminEndpoint. Appels directs relevés : endpoint.startsWith, url.pathname.startsWith. Branches if : 2. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ */
 function validateAdminEndpoint(endpoint) {
     if (typeof endpoint !== "string" ||
         !endpoint.startsWith("/api/") ||
@@ -104,12 +126,20 @@ function validateAdminEndpoint(endpoint) {
     return url.pathname + url.search;
 }
 
+/**
+ * Fonction getAntiforgeryToken. Appels directs relevés : form?.querySelector. Branches if : 0. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function getAntiforgeryToken(form) {
     return form?.querySelector(
         "input[name='__RequestVerificationToken']"
     )?.value;
 }
 
+/**
+ * Fonction getErrorMessage. Appels directs relevés : aucun appel direct relevé. Branches if : 0. Retours explicites : 1.
+ * @param {*} error Paramètre déclaré (type non inféré).
+ */
 function getErrorMessage(error) {
     return error instanceof Error
         ? error.message
@@ -120,6 +150,10 @@ function getErrorMessage(error) {
 // 4. REQUÊTES API
 // =====================================
 
+/**
+ * Fonction asynchrone parseResponse. Appels directs relevés : response.headers.get, contentType.includes, response.json().catch, response.json. Branches if : 2. Retours explicites : 3.
+ * @param {*} response Paramètre déclaré (type non inféré).
+ */
 async function parseResponse(response) {
     if (response.status === 204) {
         return null;
@@ -135,6 +169,13 @@ async function parseResponse(response) {
     return response.json().catch(() => null);
 }
 
+/**
+ * Fonction asynchrone sendRequest. Appels directs relevés : allowedMethods.includes, JSON.stringify, fetch, validateAdminEndpoint, parseResponse. Branches if : 4. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ * @param {*} method Paramètre déclaré (type non inféré).
+ * @param {*} token Paramètre déclaré (type non inféré).
+ * @param {*} body Paramètre déclaré (type non inféré).
+ */
 async function sendRequest(endpoint, method, token, body) {
     const allowedMethods = ["POST", "PUT", "DELETE"];
 
@@ -180,6 +221,11 @@ async function sendRequest(endpoint, method, token, body) {
     return result;
 }
 
+/**
+ * Fonction asynchrone getRequest. Appels directs relevés : fetch, validateAdminEndpoint, parseResponse. Branches if : 1. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ * @param {*} signal Paramètre déclaré (type non inféré).
+ */
 async function getRequest(endpoint, signal) {
     const response = await fetch(
         validateAdminEndpoint(endpoint),
@@ -210,6 +256,11 @@ async function getRequest(endpoint, signal) {
 // 5. VALIDATION DES NOMBRES
 // =====================================
 
+/**
+ * Fonction convertInteger. Appels directs relevés : String(value).trim, String, Number, Number.isSafeInteger. Branches if : 3. Retours explicites : 2.
+ * @param {*} value Paramètre déclaré (type non inféré).
+ * @param {*} config Paramètre déclaré (type non inféré).
+ */
 function convertInteger(value, config) {
     const rawValue = String(value).trim();
 
@@ -241,6 +292,10 @@ function convertInteger(value, config) {
 // 6. PRÉPARATION DES DONNÉES
 // =====================================
 
+/**
+ * Fonction buildRequestBody. Appels directs relevés : Object.fromEntries, new FormData(form).entries, form.querySelectorAll( "input[type='checkbox'][name]" ).forEach, form.querySelectorAll, Object.entries, Object.hasOwn, convertInteger, Number.isNaN, date.getTime, date.toISOString, values.MvpPlayerName.trim. Branches if : 6. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function buildRequestBody(form) {
     const values = Object.fromEntries(
         new FormData(form).entries()
@@ -302,6 +357,11 @@ function buildRequestBody(form) {
 // 7. EXÉCUTION DES ACTIONS
 // =====================================
 
+/**
+ * Fonction asynchrone executeAction. Appels directs relevés : action, saveStatus, window.location.reload, showAdminStatus, getErrorMessage. Branches if : 1. Retours explicites : 1.
+ * @param {*} button Paramètre déclaré (type non inféré).
+ * @param {*} action Paramètre déclaré (type non inféré).
+ */
 async function executeAction(button, action) {
     if (!button || button.disabled) {
         return;
@@ -330,6 +390,10 @@ async function executeAction(button, action) {
 // 8. FORMULAIRES ADMINISTRATEUR
 // =====================================
 
+/**
+ * Fonction confirmCompletion. Appels directs relevés : Object.hasOwn, window.confirm. Branches if : 1. Retours explicites : 2.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function confirmCompletion(form) {
     if (!Object.hasOwn(form.dataset, "confirmCompletion")) {
         return true;
@@ -341,6 +405,10 @@ function confirmCompletion(form) {
     );
 }
 
+/**
+ * Fonction asynchrone submitAdminForm. Appels directs relevés : getAntiforgeryToken, Object.hasOwn, buildRequestBody, sendRequest. Branches if : 1. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 async function submitAdminForm(form) {
     const token = getAntiforgeryToken(form);
 
@@ -360,6 +428,9 @@ async function submitAdminForm(form) {
     );
 }
 
+/**
+ * Fonction initializeAdminForms. Appels directs relevés : document.querySelectorAll( "form[data-admin-api]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeAdminForms() {
     document.querySelectorAll(
         "form[data-admin-api]"
@@ -391,6 +462,9 @@ function initializeAdminForms() {
 // 9. SUPPRESSION DES ÉLÉMENTS
 // =====================================
 
+/**
+ * Fonction initializeDeleteButtons. Appels directs relevés : document.querySelectorAll( "button[data-admin-delete]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeDeleteButtons() {
     document.querySelectorAll(
         "button[data-admin-delete]"
@@ -442,6 +516,10 @@ function initializeDeleteButtons() {
 // 10. CONSTRUCTION DU TABLEAU UTILISATEURS
 // =====================================
 
+/**
+ * Fonction createCell. Appels directs relevés : document.createElement, String. Branches if : 0. Retours explicites : 1.
+ * @param {*} value Paramètre déclaré (type non inféré).
+ */
 function createCell(value) {
     const cell = document.createElement("td");
 
@@ -453,6 +531,10 @@ function createCell(value) {
     return cell;
 }
 
+/**
+ * Fonction createEmptyRow. Appels directs relevés : document.createElement, createCell, row.append. Branches if : 0. Retours explicites : 1.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function createEmptyRow(message) {
     const row = document.createElement("tr");
     const cell = createCell(message);
@@ -463,6 +545,10 @@ function createEmptyRow(message) {
     return row;
 }
 
+/**
+ * Fonction normalizeUsersResponse. Appels directs relevés : Array.isArray, Number, Number.isSafeInteger. Branches if : 2. Retours explicites : 1.
+ * @param {*} result Paramètre déclaré (type non inféré).
+ */
 function normalizeUsersResponse(result) {
     if (!result || !Array.isArray(result.items)) {
         throw new TypeError("Format de la réponse paginée non reconnu.");
@@ -487,6 +573,9 @@ function normalizeUsersResponse(result) {
 // 11. GESTION DES COMPTES UTILISATEURS
 // =====================================
 
+/**
+ * Fonction initializeAdminUsers. Appels directs relevés : document.querySelector, tableBody.closest, document.createElement, pageIndicator.setAttribute, pagination.append, table?.parentElement?.after, previousButton.addEventListener, nextButton.addEventListener, pageSizeSelect.addEventListener, searchInput.addEventListener, loadUsers. Branches if : 1. Retours explicites : 1.
+ */
 function initializeAdminUsers() {
     const tableBody = document.querySelector("[data-admin-users]");
     const usersStatusElement = document.querySelector("#admin-users-status");
@@ -536,6 +625,10 @@ function initializeAdminUsers() {
     pagination.hidden = true;
     table?.parentElement?.after(pagination);
 
+    /**
+     * Fonction createUserRow. Appels directs relevés : document.createElement, Array.isArray, userRoles.join, userRoles.some, row.append, createCell, actionCell.append, deleteButton.setAttribute, deleteButton.addEventListener. Branches if : 1. Retours explicites : 2.
+     * @param {*} user Paramètre déclaré (type non inféré).
+     */
     function createUserRow(user) {
         const row = document.createElement("tr");
         row.className = "border-bottom border-secondary";
@@ -618,6 +711,10 @@ function initializeAdminUsers() {
         return row;
     }
 
+    /**
+     * Fonction buildUsersUrl. Appels directs relevés : validateAdminEndpoint, Number, [50, 100, 150, 300].includes, url.searchParams.set, String, searchInput.value.trim. Branches if : 2. Retours explicites : 1.
+     * @param {*} page Paramètre déclaré (type non inféré).
+     */
     function buildUsersUrl(page) {
         const url = new URL(
             validateAdminEndpoint(endpoint),
@@ -638,6 +735,11 @@ function initializeAdminUsers() {
         return { requestUrl: url.pathname + url.search, search };
     }
 
+    /**
+     * Fonction displayUsers. Appels directs relevés : tableBody.replaceChildren, tableBody.append, createEmptyRow, createUserRow, Math.min. Branches if : 1. Retours explicites : 0.
+     * @param {*} data Paramètre déclaré (type non inféré).
+     * @param {*} search Paramètre déclaré (type non inféré).
+     */
     function displayUsers(data, search) {
         tableBody.replaceChildren();
         if (data.users.length === 0) {
@@ -663,6 +765,10 @@ function initializeAdminUsers() {
         nextButton.disabled = data.page >= data.totalPages;
     }
 
+    /**
+     * Fonction asynchrone loadUsers. Appels directs relevés : activeRequest?.abort, showMessage, buildUsersUrl, getRequest, normalizeUsersResponse, loadUsers, displayUsers, getErrorMessage. Branches if : 4. Retours explicites : 3.
+     * @param {*} page Paramètre déclaré (type non inféré).
+     */
     async function loadUsers(page = 1) {
         // Ignorer les réponses périmées pendant la recherche et la navigation.
         activeRequest?.abort();
@@ -738,6 +844,9 @@ function initializeAdminUsers() {
 // 12. NAVIGATION COMPTES / NOTES
 // =====================================
 
+/**
+ * Fonction initializeAdminNavigation. Appels directs relevés : document.querySelector, document.querySelectorAll, navigation.querySelectorAll, button.addEventListener, sessionStorage.getItem, validSections.has, showSection. Branches if : 5. Retours explicites : 2.
+ */
 function initializeAdminNavigation() {
     const navigation = document.querySelector("[data-admin-navigation]");
     const panels = [...document.querySelectorAll("[data-admin-panel]")];
@@ -754,6 +863,10 @@ function initializeAdminNavigation() {
     const sectionKey = "esportify-admin-section";
     const validSections = new Set(["users", "notes"]);
 
+    /**
+     * Fonction showSection. Appels directs relevés : validSections.has, button.classList.toggle, button.setAttribute, String, sessionStorage.setItem. Branches if : 1. Retours explicites : 1.
+     * @param {*} section Paramètre déclaré (type non inféré).
+     */
     function showSection(section) {
         if (!validSections.has(section)) {
             return;

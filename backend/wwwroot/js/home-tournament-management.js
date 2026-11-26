@@ -1,4 +1,8 @@
-﻿
+﻿/**
+ * @file Gère les actions de gestion des tournois depuis l’accueil.
+ * ESPORTIFY-DOC-FICHIER
+ */
+
 "use strict";
 
 // =====================================
@@ -30,6 +34,11 @@
     // 1. MESSAGES
     // =====================================
 
+    /**
+     * Fonction showMessage. Appels directs relevés : globalStatus.classList.toggle. Branches if : 1. Retours explicites : 1.
+     * @param {*} message Paramètre déclaré (type non inféré).
+     * @param {*} isError Paramètre déclaré (type non inféré).
+     */
     function showMessage(message, isError = false) {
         if (!globalStatus) {
             return;
@@ -53,6 +62,10 @@
         );
     }
 
+    /**
+     * Fonction rememberSuccess. Appels directs relevés : sessionStorage.setItem. Branches if : 0. Retours explicites : 0.
+     * @param {*} message Paramètre déclaré (type non inféré).
+     */
     function rememberSuccess(message) {
         try {
             sessionStorage.setItem(statusKey, message);
@@ -61,6 +74,9 @@
         }
     }
 
+    /**
+     * Fonction restoreSuccess. Appels directs relevés : sessionStorage.getItem, sessionStorage.removeItem, showMessage. Branches if : 1. Retours explicites : 1.
+     */
     function restoreSuccess() {
         try {
             const message = sessionStorage.getItem(
@@ -78,6 +94,10 @@
         }
     }
 
+    /**
+     * Fonction errorText. Appels directs relevés : aucun appel direct relevé. Branches if : 0. Retours explicites : 1.
+     * @param {*} error Paramètre déclaré (type non inféré).
+     */
     function errorText(error) {
         return error instanceof Error
             ? error.message
@@ -88,6 +108,11 @@
     // 2. LECTURE ET VALIDATION
     // =====================================
 
+    /**
+     * Fonction findField. Appels directs relevés : form.querySelector. Branches if : 1. Retours explicites : 1.
+     * @param {*} form Paramètre déclaré (type non inféré).
+     * @param {*} name Paramètre déclaré (type non inféré).
+     */
     function findField(form, name) {
         const field = form.querySelector(
             '[name="' + name + '"]'
@@ -102,6 +127,13 @@
         return field;
     }
 
+    /**
+     * Fonction fieldText. Appels directs relevés : findField(form, name).value.trim, findField. Branches if : 1. Retours explicites : 1.
+     * @param {*} form Paramètre déclaré (type non inféré).
+     * @param {*} name Paramètre déclaré (type non inféré).
+     * @param {*} minimum Paramètre déclaré (type non inféré).
+     * @param {*} maximum Paramètre déclaré (type non inféré).
+     */
     function fieldText(form, name, minimum, maximum) {
         const value = findField(form, name).value.trim();
 
@@ -120,6 +152,11 @@
         return value;
     }
 
+    /**
+     * Fonction readPayload. Appels directs relevés : fieldText, findField( form, "MaxPlayers" ).value.trim, findField, Number, Number.isSafeInteger, Number.isNaN, newStart.getTime, Date.now, newStart.toISOString. Branches if : 3. Retours explicites : 1.
+     * @param {*} form Paramètre déclaré (type non inféré).
+     * @param {*} card Paramètre déclaré (type non inféré).
+     */
     function readPayload(form, card) {
         const name = fieldText(
             form,
@@ -199,6 +236,10 @@
     // 3. SÉCURITÉ DES REQUÊTES
     // =====================================
 
+    /**
+     * Fonction csrfToken. Appels directs relevés : form.querySelector. Branches if : 1. Retours explicites : 1.
+     * @param {*} form Paramètre déclaré (type non inféré).
+     */
     function csrfToken(form) {
         const field = form.querySelector(
             '[name="__RequestVerificationToken"]'
@@ -219,6 +260,10 @@
     }
 
     // Fonction corrigée : aucune expression régulière.
+    /**
+     * Fonction endpointFor. Appels directs relevés : Number, Number.isSafeInteger, String. Branches if : 1. Retours explicites : 1.
+     * @param {*} card Paramètre déclaré (type non inféré).
+     */
     function endpointFor(card) {
         const rawId = card.dataset.tournamentId;
         const id = Number(rawId);
@@ -237,6 +282,13 @@
         return apiPrefix + id;
     }
 
+    /**
+     * Fonction asynchrone send. Appels directs relevés : endpoint.startsWith, JSON.stringify, fetch, response.json().catch, response.json. Branches if : 5. Retours explicites : 1.
+     * @param {*} endpoint Paramètre déclaré (type non inféré).
+     * @param {*} method Paramètre déclaré (type non inféré).
+     * @param {*} token Paramètre déclaré (type non inféré).
+     * @param {*} payload Paramètre déclaré (type non inféré).
+     */
     async function send(endpoint, method, token, payload) {
         if (method !== "PUT" && method !== "DELETE") {
             throw new Error(
@@ -301,6 +353,10 @@
     // 4. CHRONOMÈTRE ET VERROUILLAGE
     // =====================================
 
+    /**
+     * Fonction lockTimestamp. Appels directs relevés : Date.parse, Number.isFinite. Branches if : 0. Retours explicites : 1.
+     * @param {*} card Paramètre déclaré (type non inféré).
+     */
     function lockTimestamp(card) {
         const value = Date.parse(
             card.dataset.lockAt || ""
@@ -311,12 +367,20 @@
             : null;
     }
 
+    /**
+     * Fonction isLocked. Appels directs relevés : lockTimestamp, Date.now. Branches if : 0. Retours explicites : 1.
+     * @param {*} card Paramètre déclaré (type non inféré).
+     */
     function isLocked(card) {
         const lock = lockTimestamp(card);
 
         return lock === null || Date.now() >= lock;
     }
 
+    /**
+     * Fonction duration. Appels directs relevés : Math.max, Math.ceil, Math.floor, [hours, minutes, remainder] .map(number => String(number).padStart(2, "0") ) .join, [hours, minutes, remainder] .map. Branches if : 0. Retours explicites : 1.
+     * @param {*} milliseconds Paramètre déclaré (type non inféré).
+     */
     function duration(milliseconds) {
         const seconds = Math.max(
             0,
@@ -338,6 +402,10 @@
             .join(":");
     }
 
+    /**
+     * Fonction closeForm. Appels directs relevés : card.querySelector, toggle.setAttribute. Branches if : 2. Retours explicites : 0.
+     * @param {*} card Paramètre déclaré (type non inféré).
+     */
     function closeForm(card) {
         const form = card.querySelector(
             "[data-home-tournament-edit]"
@@ -359,6 +427,10 @@
         }
     }
 
+    /**
+     * Fonction renderCard. Appels directs relevés : lockTimestamp, isLocked, card.querySelector, duration, Date.now, state.classList.toggle, closeForm. Branches if : 6. Retours explicites : 0.
+     * @param {*} card Paramètre déclaré (type non inféré).
+     */
     function renderCard(card) {
         const lock = lockTimestamp(card);
         const locked = isLocked(card);
@@ -418,6 +490,9 @@
         }
     }
 
+    /**
+     * Fonction refreshTimers. Appels directs relevés : cards.forEach. Branches if : 0. Retours explicites : 0.
+     */
     function refreshTimers() {
         cards.forEach(renderCard);
     }
@@ -426,6 +501,10 @@
     // 5. MODIFICATION DES TOURNOIS
     // =====================================
 
+    /**
+     * Fonction initializeCard. Appels directs relevés : card.querySelector, toggle.addEventListener, cancel.addEventListener, form.addEventListener, remove.addEventListener. Branches if : 4. Retours explicites : 0.
+     * @param {*} card Paramètre déclaré (type non inféré).
+     */
     function initializeCard(card) {
         const toggle = card.querySelector(
             "[data-home-edit-toggle]"

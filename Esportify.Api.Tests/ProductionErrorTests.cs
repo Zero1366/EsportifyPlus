@@ -3,8 +3,12 @@ using System.Net;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : ProductionErrorTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class ProductionErrorTests
 {
+    /// <summary>Scénario de test : ErreurInterne RetourneMessageGenerique.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateClient, GetAsync, ReadAsStringAsync, Equal, Contains, DoesNotContain.</remarks>
     [Fact]
     public async Task ErreurInterne_RetourneMessageGenerique()
     {

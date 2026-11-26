@@ -4,17 +4,26 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditAdministrationTournoisApprofondiTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditAdministrationTournoisApprofondiTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditAdministrationTournoisApprofondiTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditAdministrationTournoisApprofondiTests(
         TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Scénario de test : Administration CycleCompletSuspensionReactiver.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal, PostAsync.</remarks>
     [Fact]
     public async Task Administration_CycleCompletSuspensionReactiver()
     {
@@ -68,6 +77,8 @@ public sealed class AuditAdministrationTournoisApprofondiTests
         }
     }
 
+    /// <summary>Scénario de test : Administration ProtegeLesComptesAdministrateurs.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsync, Equal, DeleteAsync, GetAsync.</remarks>
     [Fact]
     public async Task Administration_ProtegeLesComptesAdministrateurs()
     {
@@ -92,6 +103,8 @@ public sealed class AuditAdministrationTournoisApprofondiTests
         Assert.Equal(HttpStatusCode.OK, stillPresent.StatusCode);
     }
 
+    /// <summary>Scénario de test : Administration OperationsSurIdentifiantInexistant Retournent404.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, ToString, NewGuid, PostAsync, Equal.</remarks>
     [Fact]
     public async Task Administration_OperationsSurIdentifiantInexistant_Retournent404()
     {
@@ -113,6 +126,8 @@ public sealed class AuditAdministrationTournoisApprofondiTests
         Assert.Equal(HttpStatusCode.NotFound, reactivate.StatusCode);
     }
 
+    /// <summary>Scénario de test : Administration RechercheTropLongue.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Fact]
     public async Task Administration_RechercheTropLongue()
     {
@@ -127,6 +142,8 @@ public sealed class AuditAdministrationTournoisApprofondiTests
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : Administration AccepteRechercheDe100Caracteres.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal, Parse, ReadAsStringAsync, GetProperty.</remarks>
     [Fact]
     public async Task Administration_AccepteRechercheDe100Caracteres()
     {
@@ -148,6 +165,8 @@ public sealed class AuditAdministrationTournoisApprofondiTests
             document.RootElement.GetProperty("items").ValueKind);
     }
 
+    /// <summary>Scénario de test : Tournois JoueurNePeutCreerSimulation.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsJsonAsync, AddDays, Equal.</remarks>
     [Fact]
     public async Task Tournois_JoueurNePeutCreerSimulation()
     {

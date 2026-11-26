@@ -7,8 +7,16 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditInscriptionsComplementairesTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class AuditInscriptionsComplementairesTests
 {
+    /// <summary>Opération : CountRegistrationsAsync (AuditInscriptionsComplementairesTests).</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="playerId">Identifiant du joueur.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, CountAsync, AsNoTracking.</remarks>
     private static async Task<int> CountRegistrationsAsync(
         TestDatabaseFixture fixture,
         int tournamentId,
@@ -23,6 +31,8 @@ public sealed class AuditInscriptionsComplementairesTests
                              r.PlayerId == playerId);
     }
 
+    /// <summary>Scénario de test : Mine RetourneInscriptionDuJoueurPuisTableauVide.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, CreateTournamentAsync, RegistrationUrl, GetAsync, Equal, Parse, ReadAsStringAsync, GetArrayLength, CountRegistrationsAsync, PostAsync, GetInt32, GetProperty, DeleteAsync.</remarks>
     [Fact]
     public async Task Mine_RetourneInscriptionDuJoueurPuisTableauVide()
     {
@@ -92,6 +102,8 @@ public sealed class AuditInscriptionsComplementairesTests
         }
     }
 
+    /// <summary>Scénario de test : TournoiInexistant CountEtMineRetournent404.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, RegistrationUrl, GetAsync, Equal.</remarks>
     [Fact]
     public async Task TournoiInexistant_CountEtMineRetournent404()
     {
@@ -110,6 +122,8 @@ public sealed class AuditInscriptionsComplementairesTests
         Assert.Equal(HttpStatusCode.NotFound, mine.StatusCode);
     }
 
+    /// <summary>Scénario de test : DesinscriptionSansInscriptionRetourne404.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, CreateTournamentAsync, Equal, CountRegistrationsAsync, DeleteAsync, RegistrationUrl, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task DesinscriptionSansInscriptionRetourne404()
     {
@@ -141,6 +155,8 @@ public sealed class AuditInscriptionsComplementairesTests
         }
     }
 
+    /// <summary>Scénario de test : AdministrateurNePeutPasSInscrireCommeJoueur.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, CreateTournamentAsync, PostAsync, RegistrationUrl, Equal, CountRegistrationsAsync, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task AdministrateurNePeutPasSInscrireCommeJoueur()
     {

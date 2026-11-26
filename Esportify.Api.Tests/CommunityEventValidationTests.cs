@@ -6,8 +6,12 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : CommunityEventValidationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class CommunityEventValidationTests
 {
+    /// <summary>Scénario de test : PlayerCannotPromoteCommunityEventToOfficial.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, ValidateRequest, NotNull, Contains.</remarks>
     [Fact]
     public void PlayerCannotPromoteCommunityEventToOfficial()
     {
@@ -20,6 +24,8 @@ public class CommunityEventValidationTests
         Assert.Contains("administrateurs", error, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Scénario de test : CommunityEventCannotContainSimulationOrDonationValues.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, ValidateRequest, NotNull, Contains.</remarks>
     [Fact]
     public void CommunityEventCannotContainSimulationOrDonationValues()
     {
@@ -32,6 +38,8 @@ public class CommunityEventValidationTests
         Assert.Contains("événements communautaires", error, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Scénario de test : OfficialSimulationAcceptsValidFictionalDonationProgress.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, ValidateRequest, Null.</remarks>
     [Fact]
     public void OfficialSimulationAcceptsValidFictionalDonationProgress()
     {
@@ -48,6 +56,8 @@ public class CommunityEventValidationTests
         Assert.Null(error);
     }
 
+    /// <summary>Scénario de test : SimulationRejectsInconsistentDatesAndDonationTotals.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, NotNull, ValidateRequest.</remarks>
     [Fact]
     public void SimulationRejectsInconsistentDatesAndDonationTotals()
     {
@@ -74,6 +84,8 @@ public class CommunityEventValidationTests
         Assert.NotNull(CommunityEventService.ValidateRequest(invalidDates, isAdmin: true));
     }
 
+    /// <summary>Scénario de test : CharitySimulationRequiresPositiveGoalAndCause.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, ValidateRequest, NotNull, Contains.</remarks>
     [Fact]
     public void CharitySimulationRequiresPositiveGoalAndCause()
     {
@@ -89,6 +101,8 @@ public class CommunityEventValidationTests
         Assert.Contains("objectif", error, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Scénario de test : ClassicEventCannotHaveDonationGoal.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, ValidateRequest, NotNull, Contains.</remarks>
     [Fact]
     public void ClassicEventCannotHaveDonationGoal()
     {
@@ -101,6 +115,8 @@ public class CommunityEventValidationTests
         Assert.Contains("caritatif", error, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Scénario de test : CharityGoalCannotBeSavedWithoutSimulation.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, ValidateRequest, NotNull, Contains.</remarks>
     [Fact]
     public void CharityGoalCannotBeSavedWithoutSimulation()
     {
@@ -117,6 +133,8 @@ public class CommunityEventValidationTests
         Assert.Contains("simulation active", error, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Scénario de test : EventDatesMustBeUtcAndStartInTheFuture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, SpecifyKind, AddDays, ValidateRequest, NotNull, Contains.</remarks>
     [Fact]
     public void EventDatesMustBeUtcAndStartInTheFuture()
     {
@@ -131,6 +149,8 @@ public class CommunityEventValidationTests
         Assert.Contains("UTC", error, StringComparison.Ordinal);
     }
 
+    /// <summary>Scénario de test : EventValidationRejectsPastStartAndEndBeforeStart.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, AddMinutes, AddTicks, GetValueOrDefault, Contains, ValidateRequest.</remarks>
     [Fact]
     public void EventValidationRejectsPastStartAndEndBeforeStart()
     {
@@ -151,6 +171,8 @@ public class CommunityEventValidationTests
             StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Scénario de test : EventValidationRejectsUnknownCategoryAndNegativeSimulationCount.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : ValidRequest, Contains, ValidateRequest.</remarks>
     [Fact]
     public void EventValidationRejectsUnknownCategoryAndNegativeSimulationCount()
     {
@@ -173,6 +195,8 @@ public class CommunityEventValidationTests
             StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>Scénario de test : CommunityCreationInitializesWithoutSimulationValues.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, CreateAsync, ValidRequest, False, Equal.</remarks>
     [Fact]
     public async Task CommunityCreationInitializesWithoutSimulationValues()
     {
@@ -191,6 +215,8 @@ public class CommunityEventValidationTests
         Assert.Equal(0, created.SimulatedGamesCount);
     }
 
+    /// <summary>Scénario de test : AdminCreationInitializesOfficialCharitySimulation.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, ValidRequest, CreateAsync, True, Equal.</remarks>
     [Fact]
     public async Task AdminCreationInitializesOfficialCharitySimulation()
     {
@@ -215,6 +241,9 @@ public class CommunityEventValidationTests
         Assert.Equal(0, created.SimulatedDonations);
     }
 
+    /// <summary>Opération : ValidRequest (CommunityEventValidationTests).</summary>
+    /// <returns>Résultat de type CreateCommunityEventRequest.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : AddDays.</remarks>
     private static CreateCommunityEventRequest ValidRequest()
     {
         return new CreateCommunityEventRequest
@@ -226,6 +255,9 @@ public class CommunityEventValidationTests
         };
     }
 
+    /// <summary>Création : CreateContext (CommunityEventValidationTests).</summary>
+    /// <returns>Résultat de type AppDbContext.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : UseInMemoryDatabase, ToString, NewGuid.</remarks>
     private static AppDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()

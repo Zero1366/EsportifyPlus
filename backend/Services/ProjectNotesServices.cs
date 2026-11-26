@@ -3,14 +3,27 @@ using LiteDB;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Gère les notes de projet persistées dans LiteDB.</summary>
 public class ProjectNotesService
 {
+    /// <summary>Constante CollectionName de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string CollectionName = "project_notes";
+    /// <summary>Constante MaxTitleLength de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 100.</remarks>
     private const int MaxTitleLength = 100;
+    /// <summary>Constante MaxContentLength de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 5000.</remarks>
     private const int MaxContentLength = 5000;
 
+    /// <summary>Champ _databasePath de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly string _databasePath;
 
+    /// <summary>Initialise une instance de ProjectNotesService avec les dépendances indiquées par la signature.</summary>
+    /// <param name="environment">Paramètre environment de type IHostEnvironment.</param>
+    /// <param name="configuration">Paramètre configuration de type IConfiguration.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public ProjectNotesService(
         IHostEnvironment environment,
         IConfiguration configuration)
@@ -30,6 +43,11 @@ public class ProjectNotesService
         Directory.CreateDirectory(directory);
     }
 
+    /// <summary>Opération : ResolveDatabasePath (ProjectNotesService).</summary>
+    /// <param name="environment">Paramètre environment de type IHostEnvironment.</param>
+    /// <param name="configuration">Paramètre configuration de type IConfiguration.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsEnvironment, ResolveTestDatabasePath, IsNullOrWhiteSpace, Combine, IsPathFullyQualified, GetFullPath.</remarks>
     private static string ResolveDatabasePath(
         IHostEnvironment environment,
         IConfiguration configuration)
@@ -60,6 +78,10 @@ public class ProjectNotesService
         return Path.GetFullPath(configuredPath);
     }
 
+    /// <summary>Opération : ResolveTestDatabasePath (ProjectNotesService).</summary>
+    /// <param name="configuredPath">Paramètre configuredPath de type string?.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace, IsPathFullyQualified, GetFullPath, GetTempPath, GetRelativePath, IsPathRooted, StartsWith.</remarks>
     private static string ResolveTestDatabasePath(
         string? configuredPath)
     {
@@ -97,6 +119,9 @@ public class ProjectNotesService
         return testPath;
     }
 
+    /// <summary>Récupère les notes de projet.</summary>
+    /// <returns>Résultat de type List&lt;ProjectNote&gt;.</returns>
+    /// <remarks>Appels observés dans la syntaxe : GetCollection, ToList, ThenBy, OrderByDescending, FindAll.</remarks>
     public List<ProjectNote> GetAll()
     {
         using var database = new LiteDatabase(_databasePath);
@@ -110,6 +135,11 @@ public class ProjectNotesService
             .ToList();
     }
 
+    /// <summary>Crée une note de projet.</summary>
+    /// <param name="title">Paramètre title de type string.</param>
+    /// <param name="content">Paramètre content de type string.</param>
+    /// <returns>Résultat de type ProjectNote.</returns>
+    /// <remarks>Appels observés dans la syntaxe : IsNullOrWhiteSpace, Trim, GetCollection, Insert.</remarks>
     public ProjectNote Create(string title, string content)
     {
         if (string.IsNullOrWhiteSpace(title) ||
@@ -151,6 +181,10 @@ public class ProjectNotesService
         return note;
     }
 
+    /// <summary>Supprime une note de projet à partir de son identifiant.</summary>
+    /// <param name="id">Paramètre id de type Guid.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Appels observés dans la syntaxe : GetCollection, Delete.</remarks>
     public bool Delete(Guid id)
     {
         if (id == Guid.Empty)

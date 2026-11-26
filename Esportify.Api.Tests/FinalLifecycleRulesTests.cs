@@ -4,8 +4,12 @@ using Microsoft.Extensions.Options;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : FinalLifecycleRulesTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class FinalLifecycleRulesTests
 {
+    /// <summary>Scénario de test : PlayerCanManageOnlyTheirOwnCommunityTournament.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : True, CanManage, False.</remarks>
     [Fact]
     public void PlayerCanManageOnlyTheirOwnCommunityTournament()
     {
@@ -29,6 +33,8 @@ public class FinalLifecycleRulesTests
             isAdmin: true));
     }
 
+    /// <summary>Scénario de test : PlayerCannotManageAnOfficialTournament.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : False, CanManage.</remarks>
     [Fact]
     public void PlayerCannotManageAnOfficialTournament()
     {
@@ -44,6 +50,8 @@ public class FinalLifecycleRulesTests
             isAdmin: false));
     }
 
+    /// <summary>Scénario de test : StartedTournamentCannotBeDeleted.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AddSeconds, GetDeleteConflict, NotNull, Contains.</remarks>
     [Fact]
     public void StartedTournamentCannotBeDeleted()
     {
@@ -60,6 +68,8 @@ public class FinalLifecycleRulesTests
         Assert.Contains("verrouillée", conflict);
     }
 
+    /// <summary>Scénario de test : TournamentWithinFiveMinutesCannotBeDeleted.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AddMinutes, NotNull, GetDeleteConflict.</remarks>
     [Fact]
     public void TournamentWithinFiveMinutesCannotBeDeleted()
     {
@@ -72,6 +82,8 @@ public class FinalLifecycleRulesTests
         Assert.NotNull(TournamentLifecyclePolicy.GetDeleteConflict(tournament, now));
     }
 
+    /// <summary>Scénario de test : FutureTournamentCanBeDeleted.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AddMinutes, Null, GetDeleteConflict.</remarks>
     [Fact]
     public void FutureTournamentCanBeDeleted()
     {
@@ -85,6 +97,8 @@ public class FinalLifecycleRulesTests
             TournamentLifecyclePolicy.GetDeleteConflict(tournament, now));
     }
 
+    /// <summary>Scénario de test : SimulatedTournamentCannotBeManuallyCompleted.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AddMinutes, Equal, GetCompletionError.</remarks>
     [Fact]
     public void SimulatedTournamentCannotBeManuallyCompleted()
     {
@@ -101,6 +115,8 @@ public class FinalLifecycleRulesTests
                 DateTime.UtcNow));
     }
 
+    /// <summary>Scénario de test : SmtpSenderDoesNotAttemptDeliveryWithoutConfiguration.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : Create, SendAsync, False.</remarks>
     [Fact]
     public async Task SmtpSenderDoesNotAttemptDeliveryWithoutConfiguration()
     {

@@ -5,14 +5,28 @@ using Npgsql;
 
 namespace Esportify.Api.Data;
 
+/// <summary>Construit le contexte EF Core au moment des opérations de migration.</summary>
+/// <remarks>Types de base ou interfaces : IDesignTimeDbContextFactory&lt;AppDbContext&gt;.</remarks>
 public sealed class AppDbContextDesignTimeFactory
     : IDesignTimeDbContextFactory<AppDbContext>
 {
+    /// <summary>Constante TestDatabaseName de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string TestDatabaseName = "esportify_test";
+    /// <summary>Constante MainDatabaseName de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string MainDatabaseName = "esportify";
+    /// <summary>Constante MigrationUserName de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string MigrationUserName = "esportify_owner";
+    /// <summary>Constante MainMigrationConfirmation de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string MainMigrationConfirmation = "I_HAVE_VALIDATED_BACKUP";
 
+    /// <summary>Création : CreateDbContext (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="args">Paramètre args de type string[].</param>
+    /// <returns>Résultat de type AppDbContext.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetRequiredEnvironmentVariable, GetTargetDatabase, ValidateMainDatabaseConfirmation, GetExpectedPort, ValidateConnection, UseNpgsql.</remarks>
     public AppDbContext CreateDbContext(string[] args)
     {
         var connectionString = GetRequiredEnvironmentVariable(
@@ -39,6 +53,10 @@ public sealed class AppDbContextDesignTimeFactory
         return new AppDbContext(options);
     }
 
+    /// <summary>Consultation : GetRequiredEnvironmentVariable (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="name">Paramètre name de type string.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetEnvironmentVariable, IsNullOrWhiteSpace, Trim.</remarks>
     private static string GetRequiredEnvironmentVariable(string name)
     {
         var value = Environment.GetEnvironmentVariable(name);
@@ -52,6 +70,9 @@ public sealed class AppDbContextDesignTimeFactory
         return value.Trim();
     }
 
+    /// <summary>Consultation : GetTargetDatabase (AppDbContextDesignTimeFactory).</summary>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetEnvironmentVariable, IsNullOrWhiteSpace, ToLowerInvariant, Trim.</remarks>
     private static string GetTargetDatabase()
     {
         var target = Environment.GetEnvironmentVariable(
@@ -72,6 +93,9 @@ public sealed class AppDbContextDesignTimeFactory
         return database;
     }
 
+    /// <summary>Validation : ValidateMainDatabaseConfirmation (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="targetDatabase">Paramètre targetDatabase de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetEnvironmentVariable, Equals.</remarks>
     private static void ValidateMainDatabaseConfirmation(string targetDatabase)
     {
         if (targetDatabase != MainDatabaseName)
@@ -94,6 +118,9 @@ public sealed class AppDbContextDesignTimeFactory
         }
     }
 
+    /// <summary>Consultation : GetExpectedPort (AppDbContextDesignTimeFactory).</summary>
+    /// <returns>Résultat de type int.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetRequiredEnvironmentVariable, TryParse.</remarks>
     private static int GetExpectedPort()
     {
         var value = GetRequiredEnvironmentVariable(
@@ -110,6 +137,13 @@ public sealed class AppDbContextDesignTimeFactory
         return port;
     }
 
+    /// <summary>Validation : ValidateConnection (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="connectionString">Paramètre connectionString de type string.</param>
+    /// <param name="targetDatabase">Paramètre targetDatabase de type string.</param>
+    /// <param name="expectedHost">Paramètre expectedHost de type string.</param>
+    /// <param name="expectedPort">Paramètre expectedPort de type int.</param>
+    /// <returns>Résultat de type NpgsqlConnectionStringBuilder.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ValidateExplicitParameters, ValidateHostAndPort, ValidateDatabaseAndUser.</remarks>
     private static NpgsqlConnectionStringBuilder ValidateConnection(
         string connectionString,
         string targetDatabase,
@@ -139,6 +173,9 @@ public sealed class AppDbContextDesignTimeFactory
         return connection;
     }
 
+    /// <summary>Validation : ValidateExplicitParameters (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="suppliedOptions">Paramètre suppliedOptions de type DbConnectionStringBuilder.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ContainsKey.</remarks>
     private static void ValidateExplicitParameters(
         DbConnectionStringBuilder suppliedOptions)
     {
@@ -153,6 +190,12 @@ public sealed class AppDbContextDesignTimeFactory
         }
     }
 
+    /// <summary>Validation : ValidateHostAndPort (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="connection">Paramètre connection de type NpgsqlConnectionStringBuilder.</param>
+    /// <param name="targetDatabase">Paramètre targetDatabase de type string.</param>
+    /// <param name="expectedHost">Paramètre expectedHost de type string.</param>
+    /// <param name="expectedPort">Paramètre expectedPort de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : NormalizeHost, IsNullOrWhiteSpace, Contains, Equals, IsLocalHost.</remarks>
     private static void ValidateHostAndPort(
         NpgsqlConnectionStringBuilder connection,
         string targetDatabase,
@@ -187,6 +230,10 @@ public sealed class AppDbContextDesignTimeFactory
         }
     }
 
+    /// <summary>Validation : ValidateDatabaseAndUser (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="connection">Paramètre connection de type NpgsqlConnectionStringBuilder.</param>
+    /// <param name="targetDatabase">Paramètre targetDatabase de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Equals.</remarks>
     private static void ValidateDatabaseAndUser(
         NpgsqlConnectionStringBuilder connection,
         string targetDatabase)
@@ -212,6 +259,10 @@ public sealed class AppDbContextDesignTimeFactory
         }
     }
 
+    /// <summary>Contrôle : IsLocalHost (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="host">Paramètre host de type string.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Equals.</remarks>
     private static bool IsLocalHost(string host)
     {
         return string.Equals(
@@ -228,6 +279,10 @@ public sealed class AppDbContextDesignTimeFactory
                    StringComparison.Ordinal);
     }
 
+    /// <summary>Opération : NormalizeHost (AppDbContextDesignTimeFactory).</summary>
+    /// <param name="host">Paramètre host de type string.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Trim.</remarks>
     private static string NormalizeHost(string host)
     {
         return host.Trim().Trim('[', ']');

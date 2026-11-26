@@ -4,14 +4,26 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Exécute périodiquement les opérations de simulation des tournois.</summary>
+/// <remarks>Types de base ou interfaces : BackgroundService.</remarks>
 public sealed class TournamentSimulationBackgroundService : BackgroundService
 {
+    /// <summary>Champ CheckInterval de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan CheckInterval =
         TimeSpan.FromSeconds(30);
 
+    /// <summary>Champ _scopeFactory de type IServiceScopeFactory.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly IServiceScopeFactory _scopeFactory;
+    /// <summary>Champ _logger de type ILogger&lt;TournamentSimulationBackgroundService&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly ILogger<TournamentSimulationBackgroundService> _logger;
 
+    /// <summary>Initialise une instance de TournamentSimulationBackgroundService avec les dépendances indiquées par la signature.</summary>
+    /// <param name="scopeFactory">Paramètre scopeFactory de type IServiceScopeFactory.</param>
+    /// <param name="logger">Paramètre logger de type ILogger&lt;TournamentSimulationBackgroundService&gt;.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public TournamentSimulationBackgroundService(
         IServiceScopeFactory scopeFactory,
         ILogger<TournamentSimulationBackgroundService> logger)
@@ -20,6 +32,9 @@ public sealed class TournamentSimulationBackgroundService : BackgroundService
         _logger = logger;
     }
 
+    /// <summary>Opération : ExecuteAsync (TournamentSimulationBackgroundService).</summary>
+    /// <param name="stoppingToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : LogInformation, ProcessTournamentsSafelyAsync, WaitForNextTickAsync.</remarks>
     protected override async Task ExecuteAsync(
         CancellationToken stoppingToken)
     {
@@ -49,6 +64,9 @@ public sealed class TournamentSimulationBackgroundService : BackgroundService
         }
     }
 
+    /// <summary>Opération : ProcessTournamentsSafelyAsync (TournamentSimulationBackgroundService).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ProcessTournamentsAsync, LogError.</remarks>
     private async Task ProcessTournamentsSafelyAsync(
         CancellationToken cancellationToken)
     {
@@ -69,6 +87,9 @@ public sealed class TournamentSimulationBackgroundService : BackgroundService
         }
     }
 
+    /// <summary>Opération : ProcessTournamentsAsync (TournamentSimulationBackgroundService).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, ToListAsync, Select, ThenBy, OrderBy, Where, AsNoTracking, ThrowIfCancellationRequested, LogWarning, ProcessTournamentAsync, LogError.</remarks>
     private async Task ProcessTournamentsAsync(
         CancellationToken cancellationToken)
     {
@@ -152,6 +173,12 @@ public sealed class TournamentSimulationBackgroundService : BackgroundService
         }
     }
 
+    /// <summary>Opération : ProcessTournamentAsync (TournamentSimulationBackgroundService).</summary>
+    /// <param name="simulation">Paramètre simulation de type TournamentSimulationService.</param>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="startDate">Paramètre startDate de type DateTime.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ThrowIfCancellationRequested, AddSimulatedPlayersAsync, LogInformation, CompleteTournamentAsync.</remarks>
     private async Task ProcessTournamentAsync(
         TournamentSimulationService simulation,
         int tournamentId,
@@ -194,6 +221,12 @@ public sealed class TournamentSimulationBackgroundService : BackgroundService
         }
     }
 
+    /// <summary>Type d’enregistrement PendingTournament.</summary>
+    /// <param name="Id">Paramètre Id de type int.</param>
+    /// <param name="StartDate">Paramètre StartDate de type DateTime.</param>
+    /// <param name="IsQuickMode">Paramètre IsQuickMode de type bool.</param>
+    /// <param name="QuickStartDate">Paramètre QuickStartDate de type DateTime?.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private sealed record PendingTournament(
         int Id,
         DateTime StartDate,

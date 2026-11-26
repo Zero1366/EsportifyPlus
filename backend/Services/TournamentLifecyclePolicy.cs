@@ -3,20 +3,33 @@ using Esportify.Api.Models;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Centralise les règles temporelles et d’autorisation de gestion des tournois.</summary>
 public static class TournamentLifecyclePolicy
 {
     // Délai historique conservé pour les inscriptions.
+    /// <summary>Champ RegistrationLockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan RegistrationLockWindow =
         TimeSpan.FromMinutes(5);
 
     // Gestion des tournois classiques.
+    /// <summary>Champ NormalManagementLockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan NormalManagementLockWindow =
         TimeSpan.FromMinutes(3);
 
     // Gestion des tournois rapides.
+    /// <summary>Champ QuickManagementLockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan QuickManagementLockWindow =
         TimeSpan.FromMinutes(1);
 
+    /// <summary>Contrôle : CanManage (TournamentLifecyclePolicy).</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="userId">Identifiant du compte utilisateur.</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ThrowIfNull, IsNullOrWhiteSpace, Equals.</remarks>
     public static bool CanManage(
         Tournament tournament,
         string userId,
@@ -47,6 +60,11 @@ public static class TournamentLifecyclePolicy
 
     // Verrouillage historique conservé pour les appels existants.
     // Les inscriptions restent indépendantes du délai de gestion.
+    /// <summary>Contrôle : IsLocked (TournamentLifecyclePolicy).</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="utcNow">Date et heure UTC utilisées comme référence.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ThrowIfNull, Add.</remarks>
     public static bool IsLocked(
         Tournament tournament,
         DateTime utcNow)
@@ -59,6 +77,11 @@ public static class TournamentLifecyclePolicy
     }
 
     // Verrouillage réservé aux opérations UPDATE et DELETE.
+    /// <summary>Évalue le verrouillage des opérations de gestion selon le mode et les dates du tournoi.</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="utcNow">Date et heure UTC utilisées comme référence.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Appels observés dans la syntaxe : ThrowIfNull, Add.</remarks>
     public static bool IsManagementLocked(
         Tournament tournament,
         DateTime utcNow)
@@ -96,6 +119,11 @@ public static class TournamentLifecyclePolicy
             utcNow.Add(NormalManagementLockWindow);
     }
 
+    /// <summary>Retourne un motif de conflit lorsque la mise à jour est interdite.</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="utcNow">Date et heure UTC utilisées comme référence.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Appels observés dans la syntaxe : ThrowIfNull, IsManagementLocked.</remarks>
     public static string? GetUpdateConflict(
         Tournament tournament,
         DateTime utcNow)
@@ -119,6 +147,11 @@ public static class TournamentLifecyclePolicy
               "3 minutes avant le début du tournoi.";
     }
 
+    /// <summary>Retourne un motif de conflit lorsque la suppression est interdite.</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="utcNow">Date et heure UTC utilisées comme référence.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Appels observés dans la syntaxe : ThrowIfNull, IsManagementLocked.</remarks>
     public static string? GetDeleteConflict(
         Tournament tournament,
         DateTime utcNow)
@@ -142,6 +175,11 @@ public static class TournamentLifecyclePolicy
               "3 minutes avant le début du tournoi.";
     }
 
+    /// <summary>Vérifie les conditions temporelles et métier requises pour clôturer un tournoi.</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="utcNow">Date et heure UTC utilisées comme référence.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Appels observés dans la syntaxe : ThrowIfNull.</remarks>
     public static string? GetCompletionError(
         Tournament tournament,
         DateTime utcNow)

@@ -8,16 +8,26 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditClotureTournoisTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditClotureTournoisTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditClotureTournoisTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditClotureTournoisTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Opération : ValidResult (AuditClotureTournoisTests).</summary>
+    /// <returns>Résultat de type object.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static object ValidResult() => new
     {
         teamOneName = "Alpha",
@@ -29,6 +39,9 @@ public sealed class AuditClotureTournoisTests
         roundsPlayed = 8
     };
 
+    /// <summary>Création : CreateStartedTournamentAsync (AuditClotureTournoisTests).</summary>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, AddHours, Add, SaveChangesAsync.</remarks>
     private async Task<int> CreateStartedTournamentAsync()
     {
         await using var scope = _fixture.Factory.Services
@@ -54,6 +67,9 @@ public sealed class AuditClotureTournoisTests
         return item.Id;
     }
 
+    /// <summary>Suppression : DeleteOwnTournamentAsync (AuditClotureTournoisTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindAsync, Remove, SaveChangesAsync.</remarks>
     private async Task DeleteOwnTournamentAsync(int id)
     {
         await using var scope = _fixture.Factory.Services
@@ -71,6 +87,10 @@ public sealed class AuditClotureTournoisTests
         }
     }
 
+    /// <summary>Opération : ReadTournamentAsync (AuditClotureTournoisTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat de type Task&lt;Tournament&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking.</remarks>
     private async Task<Tournament> ReadTournamentAsync(int id)
     {
         await using var scope = _fixture.Factory.Services
@@ -83,6 +103,9 @@ public sealed class AuditClotureTournoisTests
             .SingleAsync(t => t.Id == id);
     }
 
+    /// <summary>Opération : AssertNotCompleted (AuditClotureTournoisTests).</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : False, Null.</remarks>
     private static void AssertNotCompleted(Tournament tournament)
     {
         Assert.False(tournament.IsCompleted);
@@ -91,6 +114,8 @@ public sealed class AuditClotureTournoisTests
         Assert.Null(tournament.TeamTwoName);
     }
 
+    /// <summary>Scénario de test : RefuseClotureAvantDebut.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, PostAsJsonAsync, ValidResult, Equal, AssertNotCompleted, ReadTournamentAsync, DeleteOwnTournamentAsync.</remarks>
     [Fact]
     public async Task RefuseClotureAvantDebut()
     {
@@ -114,6 +139,8 @@ public sealed class AuditClotureTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : RefuseClotureParAutreJoueur.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateStartedTournamentAsync, PostAsJsonAsync, ValidResult, Equal, AssertNotCompleted, ReadTournamentAsync, DeleteOwnTournamentAsync.</remarks>
     [Fact]
     public async Task RefuseClotureParAutreJoueur()
     {
@@ -137,6 +164,8 @@ public sealed class AuditClotureTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : RefuseDeuxEquipesIdentiques.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateStartedTournamentAsync, PostAsJsonAsync, Equal, AssertNotCompleted, ReadTournamentAsync, DeleteOwnTournamentAsync.</remarks>
     [Fact]
     public async Task RefuseDeuxEquipesIdentiques()
     {
@@ -168,6 +197,8 @@ public sealed class AuditClotureTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : ClotureArchiveEtSuppressionAdmin.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateStartedTournamentAsync, PostAsJsonAsync, ValidResult, Equal, ReadTournamentAsync, True, NotNull, DeleteAsync, CreateAsyncScope, GetRequiredService, False, AnyAsync, AsNoTracking.</remarks>
     [Fact]
     public async Task ClotureArchiveEtSuppressionAdmin()
     {

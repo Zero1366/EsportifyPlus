@@ -13,8 +13,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : NegativeSecurityAndValidationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class NegativeSecurityAndValidationTests
 {
+    /// <summary>Scénario de test : CannotDeleteTheLastAdmin.</summary>
+    /// <param name="currentAdminCount">Paramètre currentAdminCount de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : False, CanDeleteAdmin.</remarks>
     [Theory]
     [InlineData(0)]
     [InlineData(1)]
@@ -24,12 +29,16 @@ public sealed class NegativeSecurityAndValidationTests
             AdminAccountDeletionPolicy.CanDeleteAdmin(currentAdminCount));
     }
 
+    /// <summary>Scénario de test : CanDeleteAnAdminOnlyWhenAnotherAdminRemains.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : True, CanDeleteAdmin.</remarks>
     [Fact]
     public void CanDeleteAnAdminOnlyWhenAnotherAdminRemains()
     {
         Assert.True(AdminAccountDeletionPolicy.CanDeleteAdmin(2));
     }
 
+    /// <summary>Scénario de test : AdminControllersRequireTheAdminRole.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AssertControllerRequiresRole, AssertActionRequiresRole, nameof.</remarks>
     [Fact]
     public void AdminControllersRequireTheAdminRole()
     {
@@ -47,6 +56,11 @@ public sealed class NegativeSecurityAndValidationTests
             "Admin");
     }
 
+    /// <summary>Scénario de test : MutatingActionsRequireRolesAndAntiforgery.</summary>
+    /// <param name="controllerType">Paramètre controllerType de type Type.</param>
+    /// <param name="actionName">Paramètre actionName de type string.</param>
+    /// <param name="expectedRole">Paramètre expectedRole de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : nameof, GetAction, Null, GetCustomAttribute, True, HasRoleRequirement, NotNull.</remarks>
     [Theory]
     [InlineData(typeof(TournamentsController), nameof(TournamentsController.Create), "Player")]
     [InlineData(typeof(TournamentsController), nameof(TournamentsController.Update), "Player")]
@@ -91,6 +105,10 @@ public sealed class NegativeSecurityAndValidationTests
                 inherit: true));
     }
 
+    /// <summary>Scénario de test : PublicAuthenticationMutationsStillRequireAntiforgery.</summary>
+    /// <param name="controllerType">Paramètre controllerType de type Type.</param>
+    /// <param name="actionName">Paramètre actionName de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : nameof, GetAction, NotNull, GetCustomAttribute.</remarks>
     [Theory]
     [InlineData(typeof(AuthRegistrationController), nameof(AuthRegistrationController.Register))]
     [InlineData(typeof(AuthRegistrationController), nameof(AuthRegistrationController.ResendConfirmation))]
@@ -106,6 +124,8 @@ public sealed class NegativeSecurityAndValidationTests
                 inherit: true));
     }
 
+    /// <summary>Scénario de test : LogoutRequiresAuthenticationAndAntiforgery.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : GetAction, nameof, NotNull, GetCustomAttribute.</remarks>
     [Fact]
     public void LogoutRequiresAuthenticationAndAntiforgery()
     {
@@ -122,6 +142,8 @@ public sealed class NegativeSecurityAndValidationTests
                 inherit: true));
     }
 
+    /// <summary>Scénario de test : CompletionRequestRejectsMissingNamesAndScores.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : Validate, Contains, nameof.</remarks>
     [Fact]
     public void CompletionRequestRejectsMissingNamesAndScores()
     {
@@ -151,6 +173,10 @@ public sealed class NegativeSecurityAndValidationTests
                 nameof(request.TeamTwoScore)));
     }
 
+    /// <summary>Scénario de test : CompletionRequestRejectsOutOfRangeStatistics.</summary>
+    /// <param name="value">Paramètre value de type int.</param>
+    /// <param name="memberName">Paramètre memberName de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : nameof, Validate, Contains.</remarks>
     [Theory]
     [InlineData(0, nameof(CompleteTournamentRequest.MatchDurationMinutes))]
     [InlineData(1441, nameof(CompleteTournamentRequest.MatchDurationMinutes))]
@@ -184,6 +210,8 @@ public sealed class NegativeSecurityAndValidationTests
             error => error.MemberNames.Contains(memberName));
     }
 
+    /// <summary>Scénario de test : CompletionRequestAcceptsValidRequiredFieldsWithoutOptionalStatistics.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : Empty, Validate.</remarks>
     [Fact]
     public void CompletionRequestAcceptsValidRequiredFieldsWithoutOptionalStatistics()
     {
@@ -198,6 +226,8 @@ public sealed class NegativeSecurityAndValidationTests
         Assert.Empty(Validate(request));
     }
 
+    /// <summary>Scénario de test : RegistrationEntitiesDeclareUniqueCompositeIndexes.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : UseInMemoryDatabase, ToString, NewGuid, AssertUniqueIndex, nameof.</remarks>
     [Fact]
     public void RegistrationEntitiesDeclareUniqueCompositeIndexes()
     {
@@ -223,6 +253,8 @@ public sealed class NegativeSecurityAndValidationTests
             nameof(CommunityEventRegistration.PlayerId));
     }
 
+    /// <summary>Scénario de test : TournamentLifecycleRejectsDeletingCompletedTournament.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AddDays, Equal, GetDeleteConflict.</remarks>
     [Fact]
     public void TournamentLifecycleRejectsDeletingCompletedTournament()
     {
@@ -241,6 +273,8 @@ public sealed class NegativeSecurityAndValidationTests
                 now));
     }
 
+    /// <summary>Scénario de test : TournamentLifecycleRejectsCompletionBeforeStartAndDuplicateCompletion.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AddMinutes, Contains, GetCompletionError.</remarks>
     [Fact]
     public void TournamentLifecycleRejectsCompletionBeforeStartAndDuplicateCompletion()
     {
@@ -270,6 +304,10 @@ public sealed class NegativeSecurityAndValidationTests
                 now));
     }
 
+    /// <summary>Validation : Validate (NegativeSecurityAndValidationTests).</summary>
+    /// <param name="model">Paramètre model de type object.</param>
+    /// <returns>Résultat de type IReadOnlyList&lt;ValidationResult&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : TryValidateObject.</remarks>
     private static IReadOnlyList<ValidationResult> Validate(object model)
     {
         var results = new List<ValidationResult>();
@@ -283,6 +321,11 @@ public sealed class NegativeSecurityAndValidationTests
         return results;
     }
 
+    /// <summary>Opération : AssertUniqueIndex (NegativeSecurityAndValidationTests).</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <param name="propertyNames">Paramètre propertyNames de type string[].</param>
+    /// <typeparam name="TEntity">Paramètre de type TEntity.</typeparam>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FindEntityType, NotNull, Contains, GetIndexes, SequenceEqual, Select.</remarks>
     private static void AssertUniqueIndex<TEntity>(
         AppDbContext db,
         params string[] propertyNames)
@@ -301,6 +344,11 @@ public sealed class NegativeSecurityAndValidationTests
                     .SequenceEqual(propertyNames));
     }
 
+    /// <summary>Consultation : GetAction (NegativeSecurityAndValidationTests).</summary>
+    /// <param name="controllerType">Paramètre controllerType de type Type.</param>
+    /// <param name="actionName">Paramètre actionName de type string.</param>
+    /// <returns>Résultat de type MethodInfo.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Single, GetMethods.</remarks>
     private static MethodInfo GetAction(
         Type controllerType,
         string actionName)
@@ -312,6 +360,10 @@ public sealed class NegativeSecurityAndValidationTests
             .Single(method => method.Name == actionName);
     }
 
+    /// <summary>Opération : AssertControllerRequiresRole (NegativeSecurityAndValidationTests).</summary>
+    /// <param name="controllerType">Paramètre controllerType de type Type.</param>
+    /// <param name="expectedRole">Paramètre expectedRole de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToArray, GetCustomAttributes, Contains, Select, Trim.</remarks>
     private static void AssertControllerRequiresRole(
         Type controllerType,
         string expectedRole)
@@ -331,6 +383,11 @@ public sealed class NegativeSecurityAndValidationTests
                     StringComparer.Ordinal) == true);
     }
 
+    /// <summary>Opération : AssertActionRequiresRole (NegativeSecurityAndValidationTests).</summary>
+    /// <param name="controllerType">Paramètre controllerType de type Type.</param>
+    /// <param name="actionName">Paramètre actionName de type string.</param>
+    /// <param name="expectedRole">Paramètre expectedRole de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetAction, True, HasRoleRequirement.</remarks>
     private static void AssertActionRequiresRole(
         Type controllerType,
         string actionName,
@@ -347,6 +404,12 @@ public sealed class NegativeSecurityAndValidationTests
                 expectedRole));
     }
 
+    /// <summary>Contrôle : HasRoleRequirement (NegativeSecurityAndValidationTests).</summary>
+    /// <param name="controllerType">Paramètre controllerType de type Type.</param>
+    /// <param name="action">Paramètre action de type MethodInfo.</param>
+    /// <param name="expectedRole">Paramètre expectedRole de type string.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Concat, GetCustomAttributes, Any, Contains, Select, Trim.</remarks>
     private static bool HasRoleRequirement(
         Type controllerType,
         MethodInfo action,

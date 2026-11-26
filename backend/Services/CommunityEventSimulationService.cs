@@ -7,13 +7,24 @@ using System.Security.Cryptography;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Gère l’évolution des événements communautaires simulés.</summary>
 public sealed class CommunityEventSimulationService
 {
+    /// <summary>Constante SimulationIntervalSeconds de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 30.</remarks>
     private const int SimulationIntervalSeconds = 30;
+    /// <summary>Constante FictionalContribution de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string FictionalContribution = "fictional_contribution";
+    /// <summary>Constante GamesPlayed de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string GamesPlayed = "games_played";
+    /// <summary>Constante Completed de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string Completed = "completed";
 
+    /// <summary>Champ FictionalDonorNames de type string[].</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly string[] FictionalDonorNames =
     [
         "Nova",
@@ -30,6 +41,8 @@ public sealed class CommunityEventSimulationService
         "Vortex"
     ];
 
+    /// <summary>Champ FictionalPlayerNames de type string[].</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly string[] FictionalPlayerNames =
     [
         "PlayerNova",
@@ -46,10 +59,21 @@ public sealed class CommunityEventSimulationService
         "PlayerVortex"
     ];
 
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
+    /// <summary>Champ _scopeFactory de type IServiceScopeFactory?.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly IServiceScopeFactory? _scopeFactory;
+    /// <summary>Champ _logger de type ILogger&lt;CommunityEventSimulationService&gt;?.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly ILogger<CommunityEventSimulationService>? _logger;
 
+    /// <summary>Initialise une instance de CommunityEventSimulationService avec les dépendances indiquées par la signature.</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <param name="scopeFactory">Paramètre scopeFactory de type IServiceScopeFactory?.</param>
+    /// <param name="logger">Paramètre logger de type ILogger&lt;CommunityEventSimulationService&gt;?.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public CommunityEventSimulationService(
         AppDbContext db,
         IServiceScopeFactory? scopeFactory = null,
@@ -60,6 +84,10 @@ public sealed class CommunityEventSimulationService
         _logger = logger;
     }
 
+    /// <summary>Opération : ProcessDueEventsAsync (CommunityEventSimulationService).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ToListAsync, Select, ThenBy, OrderBy, Where, AsNoTracking, ThrowIfCancellationRequested, ProcessEventAsync, CreateAsyncScope, GetRequiredService.</remarks>
     public async Task<int> ProcessDueEventsAsync(
         CancellationToken cancellationToken)
     {
@@ -127,6 +155,11 @@ public sealed class CommunityEventSimulationService
         return processed;
     }
 
+    /// <summary>Opération : ProcessEventAsync (CommunityEventSimulationService).</summary>
+    /// <param name="eventId">Identifiant de l’événement.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : BeginTransactionAsync, FirstOrDefaultAsync, FromSqlInterpolated, CompleteDueEventAsync, CommitAsync, SimulateIntervalAsync, SaveChangesAsync.</remarks>
     private async Task<bool> ProcessEventAsync(
         int eventId,
         CancellationToken cancellationToken)
@@ -190,6 +223,11 @@ public sealed class CommunityEventSimulationService
         return true;
     }
 
+    /// <summary>Opération : CompleteDueEventAsync (CommunityEventSimulationService).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : EnsureInitialSimulationAsync, CompleteEventAsync.</remarks>
     private async Task CompleteDueEventAsync(
         CommunityEvent eventItem,
         DateTime now,
@@ -211,6 +249,10 @@ public sealed class CommunityEventSimulationService
             cancellationToken);
     }
 
+    /// <summary>Opération : EnsureInitialSimulationAsync (CommunityEventSimulationService).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : AnyAsync, SimulateIntervalAsync, SaveChangesAsync.</remarks>
     private async Task EnsureInitialSimulationAsync(
         CommunityEvent eventItem,
         CancellationToken cancellationToken)
@@ -238,6 +280,11 @@ public sealed class CommunityEventSimulationService
         }
     }
 
+    /// <summary>Opération : CompleteEventAsync (CommunityEventSimulationService).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CountAsync, AddActivity, SaveChangesAsync.</remarks>
     private async Task CompleteEventAsync(
         CommunityEvent eventItem,
         DateTime now,
@@ -288,6 +335,12 @@ public sealed class CommunityEventSimulationService
         await _db.SaveChangesAsync(cancellationToken);
     }
 
+    /// <summary>Opération : SimulateIntervalAsync (CommunityEventSimulationService).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Floor, AnyAsync, GetInt32, GenerateMatchResults, AddActivity, SimulateDonations.</remarks>
     private async Task<bool> SimulateIntervalAsync(
         CommunityEvent eventItem,
         DateTime now,
@@ -349,6 +402,10 @@ public sealed class CommunityEventSimulationService
     // Résultats fictifs de rencontres.
     // Les données sont enregistrées dans la description
     // des activités existantes, sans nouvelle table SQL.
+    /// <summary>Opération : GenerateMatchResults (CommunityEventSimulationService).</summary>
+    /// <param name="gamesCount">Paramètre gamesCount de type int.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetInt32, Add, Join.</remarks>
     private static string GenerateMatchResults(int gamesCount)
     {
         var results = new List<string>(gamesCount);
@@ -393,6 +450,11 @@ public sealed class CommunityEventSimulationService
         return string.Join(" ", results);
     }
 
+    /// <summary>Opération : SimulateDonations (CommunityEventSimulationService).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="sequenceBase">Paramètre sequenceBase de type long.</param>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace, GetInt32, Min, GenerateDonorName, AddActivity.</remarks>
     private void SimulateDonations(
         CommunityEvent eventItem,
         long sequenceBase,
@@ -451,6 +513,11 @@ public sealed class CommunityEventSimulationService
         eventItem.SimulatedDonations += totalContribution;
     }
 
+    /// <summary>Opération : GenerateDonorName (CommunityEventSimulationService).</summary>
+    /// <param name="sequenceBase">Paramètre sequenceBase de type long.</param>
+    /// <param name="donorIndex">Paramètre donorIndex de type int.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetInt32.</remarks>
     private static string GenerateDonorName(
         long sequenceBase,
         int donorIndex)
@@ -464,6 +531,14 @@ public sealed class CommunityEventSimulationService
         return $"{name}-{intervalNumber:D4}-{donorIndex + 1}";
     }
 
+    /// <summary>Opération : AddActivity (CommunityEventSimulationService).</summary>
+    /// <param name="eventId">Identifiant de l’événement.</param>
+    /// <param name="sequenceNumber">Paramètre sequenceNumber de type long.</param>
+    /// <param name="activityType">Paramètre activityType de type string.</param>
+    /// <param name="description">Paramètre description de type string.</param>
+    /// <param name="amount">Paramètre amount de type decimal.</param>
+    /// <param name="occurredAt">Paramètre occurredAt de type DateTime.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Add.</remarks>
     private void AddActivity(
         int eventId,
         long sequenceNumber,

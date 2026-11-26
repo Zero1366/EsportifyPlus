@@ -8,16 +8,27 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditEvenementsMatchsProtectionsTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditEvenementsMatchsProtectionsTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditEvenementsMatchsProtectionsTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditEvenementsMatchsProtectionsTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Opération : ReadCreatedId (AuditEvenementsMatchsProtectionsTests).</summary>
+    /// <param name="response">Paramètre response de type HttpResponseMessage.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ReadAsStringAsync, True, Parse, GetInt32, GetProperty.</remarks>
     private static async Task<int> ReadCreatedId(HttpResponseMessage response)
     {
         var body = await response.Content.ReadAsStringAsync();
@@ -30,6 +41,11 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         return document.RootElement.GetProperty("id").GetInt32();
     }
 
+    /// <summary>Création : CreateMatch (AuditEvenementsMatchsProtectionsTests).</summary>
+    /// <param name="creator">Paramètre creator de type HttpClient.</param>
+    /// <param name="capacity">Paramètre capacity de type int.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : PostAsJsonAsync, ToString, NewGuid, AddDays, ReadCreatedId.</remarks>
     private static async Task<int> CreateMatch(HttpClient creator, int capacity = 4)
     {
         using var response = await creator.PostAsJsonAsync(
@@ -46,6 +62,10 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         return await ReadCreatedId(response);
     }
 
+    /// <summary>Création : CreateEvent (AuditEvenementsMatchsProtectionsTests).</summary>
+    /// <param name="creator">Paramètre creator de type HttpClient.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : PostAsJsonAsync, ToString, NewGuid, AddDays, ReadCreatedId.</remarks>
     private static async Task<int> CreateEvent(HttpClient creator)
     {
         using var response = await creator.PostAsJsonAsync(
@@ -64,6 +84,9 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         return await ReadCreatedId(response);
     }
 
+    /// <summary>Opération : RemoveMatch (AuditEvenementsMatchsProtectionsTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindAsync, Remove, SaveChangesAsync.</remarks>
     private async Task RemoveMatch(int id)
     {
         await using var scope = _fixture.Factory.Services.CreateAsyncScope();
@@ -77,6 +100,9 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         }
     }
 
+    /// <summary>Opération : RemoveEvent (AuditEvenementsMatchsProtectionsTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindAsync, Remove, SaveChangesAsync.</remarks>
     private async Task RemoveEvent(int id)
     {
         await using var scope = _fixture.Factory.Services.CreateAsyncScope();
@@ -90,6 +116,8 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         }
     }
 
+    /// <summary>Scénario de test : Match AutreJoueur NePeutPasSupprimer.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateMatch, DeleteAsync, Equal, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, True, AnyAsync, RemoveMatch.</remarks>
     [Fact]
     public async Task Match_AutreJoueur_NePeutPasSupprimer()
     {
@@ -119,6 +147,8 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         }
     }
 
+    /// <summary>Scénario de test : Match Createur NePeutPasQuitter.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateMatch, DeleteAsync, Equal, GetAsync, Parse, ReadAsStringAsync, True, GetBoolean, GetProperty, CreateAsyncScope, GetRequiredService, AnyAsync, AsNoTracking.</remarks>
     [Fact]
     public async Task Match_Createur_NePeutPasQuitter()
     {
@@ -150,6 +180,8 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         }
     }
 
+    /// <summary>Scénario de test : Match Complet RefuseUnJoueurSupplementaire.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateMatch, PostAsync, Equal, GetAsync, Parse, ReadAsStringAsync, GetInt32, GetProperty, CreateAsyncScope, GetRequiredService, Where, AsNoTracking, CountAsync.</remarks>
     [Fact]
     public async Task Match_Complet_RefuseUnJoueurSupplementaire()
     {
@@ -199,6 +231,8 @@ public sealed class AuditEvenementsMatchsProtectionsTests
         }
     }
 
+    /// <summary>Scénario de test : Evenement NonInscrit NePeutPasSeDesinscrire.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateEvent, DeleteAsync, Equal, GetAsync, Parse, ReadAsStringAsync, False, GetBoolean, GetProperty, CreateAsyncScope, GetRequiredService, AnyAsync, AsNoTracking.</remarks>
     [Fact]
     public async Task Evenement_NonInscrit_NePeutPasSeDesinscrire()
     {

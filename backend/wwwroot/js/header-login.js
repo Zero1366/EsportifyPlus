@@ -1,4 +1,8 @@
-﻿"use strict";
+﻿/**
+ * @file Gère le panneau de connexion intégré au bandeau.
+ * ESPORTIFY-DOC-FICHIER
+ */
+"use strict";
 
 /* ESPORTIFY+ - Connexion intégrée au bandeau de navigation. */
 
@@ -13,6 +17,11 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    /**
+     * Fonction setLoginOpen. Appels directs relevés : header.classList.toggle, trigger.setAttribute, String, email?.focus, trigger.focus. Branches if : 2. Retours explicites : 0.
+     * @param {*} open Paramètre déclaré (type non inféré).
+     * @param {*} restoreFocus Paramètre déclaré (type non inféré).
+     */
     function setLoginOpen(open, restoreFocus = false) {
         header.classList.toggle("login-open", open);
         panel.hidden = !open;

@@ -15,9 +15,14 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : EvenementsPageTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class EvenementsPageTests
 {
     // Pages réellement accessibles sans authentification.
+    /// <summary>Scénario de test : PagesPubliques SontAccessiblesSansPostgreSql.</summary>
+    /// <param name="path">Paramètre path de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : CreateAnonymousClient, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData("/")]
     [InlineData("/a-propos")]
@@ -35,6 +40,9 @@ public sealed class EvenementsPageTests
     }
 
     // P0.2 : les visiteurs anonymes ne peuvent pas ouvrir les compétitions.
+    /// <summary>Scénario de test : PagesCompetitions RedirigentVisiteurVersConnexion.</summary>
+    /// <param name="path">Paramètre path de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : CreateAnonymousClient, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData("/Tournois")]
     [InlineData("/Evenements")]
@@ -52,6 +60,8 @@ public sealed class EvenementsPageTests
     }
 
     // La pagination filtre côté serveur : un onglet à la fois.
+    /// <summary>Scénario de test : EvenementsModel ChargeActivitesEtInscriptionsDuJoueur.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateInMemoryContext, SeedEventsAsync, CreatePageModel, OnGetAsync, Equal, True, False, Single, Contains.</remarks>
     [Fact]
     public async Task EvenementsModel_ChargeActivitesEtInscriptionsDuJoueur()
     {
@@ -89,6 +99,10 @@ public sealed class EvenementsPageTests
             activity.Description == "A persisted fictional session.");
     }
 
+    /// <summary>Scénario de test : EvenementsModel FiltreSelonType.</summary>
+    /// <param name="filter">Paramètre filter de type string.</param>
+    /// <param name="official">Paramètre official de type bool.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : CreateInMemoryContext, SeedEventsAsync, CreatePageModel, OnGetAsync, Equal, Single.</remarks>
     [Theory]
     [InlineData("official", true)]
     [InlineData("community", false)]
@@ -111,6 +125,10 @@ public sealed class EvenementsPageTests
         Assert.Equal(official, selected.IsOfficial);
     }
 
+    /// <summary>Création : CreateAnonymousClient (EvenementsPageTests).</summary>
+    /// <param name="factory">Paramètre factory de type EventPageWebApplicationFactory.</param>
+    /// <returns>Résultat de type HttpClient.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateClient.</remarks>
     private static HttpClient CreateAnonymousClient(
         EventPageWebApplicationFactory factory)
     {
@@ -121,6 +139,9 @@ public sealed class EvenementsPageTests
         });
     }
 
+    /// <summary>Création : CreateInMemoryContext (EvenementsPageTests).</summary>
+    /// <returns>Résultat de type AppDbContext.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : UseInMemoryDatabase, NewGuid.</remarks>
     private static AppDbContext CreateInMemoryContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -130,6 +151,10 @@ public sealed class EvenementsPageTests
         return new AppDbContext(options);
     }
 
+    /// <summary>Création : CreatePageModel (EvenementsPageTests).</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <returns>Résultat de type EvenementsModel.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static EvenementsModel CreatePageModel(AppDbContext db)
     {
         var claims = new[]
@@ -151,6 +176,10 @@ public sealed class EvenementsPageTests
         };
     }
 
+    /// <summary>Opération : SeedEventsAsync (EvenementsPageTests).</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <returns>Résultat de type Task&lt;(int OfficialId, int CommunityId)&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : AddDays, AddRange, SaveChangesAsync, Add.</remarks>
     private static async Task<(int OfficialId, int CommunityId)>
         SeedEventsAsync(AppDbContext db)
     {
@@ -200,9 +229,14 @@ public sealed class EvenementsPageTests
     }
 
     // Factory HTTP isolée : remplace le DbContext par EF InMemory.
+    /// <summary>Classe de tests ou de support des tests : EventPageWebApplicationFactory.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : WebApplicationFactory&lt;Program&gt;.</remarks>
     private sealed class EventPageWebApplicationFactory
         : WebApplicationFactory<Program>
     {
+        /// <summary>Opération : ConfigureWebHost (EvenementsPageTests.EventPageWebApplicationFactory).</summary>
+        /// <param name="builder">Paramètre builder de type IWebHostBuilder.</param>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : UseEnvironment, NewGuid, ConfigureTestServices, RemoveAll, AddDbContext, UseInMemoryDatabase.</remarks>
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment("Testing");

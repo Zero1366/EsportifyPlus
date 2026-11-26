@@ -7,16 +7,23 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Gère les participants simulés et les résultats des tournois simulés.</summary>
 public sealed class TournamentSimulationService
 {
     // Délai historique des simulations classiques.
+    /// <summary>Champ LockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan LockWindow =
         TimeSpan.FromMinutes(5);
 
     // Durée réelle de la simulation rapide, après préparation.
+    /// <summary>Propriété QuickDemoDuration de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get.</remarks>
     public static TimeSpan QuickDemoDuration { get; } =
         TimeSpan.FromMinutes(15);
 
+    /// <summary>Champ TeamNames de type string[].</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly string[] TeamNames =
     [
         "Shadow Wolves",
@@ -29,13 +36,23 @@ public sealed class TournamentSimulationService
         "Thunder Hawks"
     ];
 
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
 
+    /// <summary>Initialise une instance de TournamentSimulationService avec les dépendances indiquées par la signature.</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public TournamentSimulationService(AppDbContext db)
     {
         _db = db;
     }
 
+    /// <summary>Opération : AddSimulatedPlayersAsync (TournamentSimulationService).</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : BeginTransactionAsync, FindLockedTournamentAsync, CanAddSimulatedPlayers, CountAsync, Min, GetInt32, SaveChangesAsync, CommitAsync.</remarks>
     public async Task<int> AddSimulatedPlayersAsync(
         int tournamentId,
         CancellationToken cancellationToken = default)
@@ -91,6 +108,11 @@ public sealed class TournamentSimulationService
         return addedPlayers;
     }
 
+    /// <summary>Opération : CompleteTournamentAsync (TournamentSimulationService).</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : BeginTransactionAsync, FindLockedTournamentAsync, CanCompleteTournament, CountAsync, GenerateMatchResult, SaveChangesAsync, CommitAsync.</remarks>
     public async Task<bool> CompleteTournamentAsync(
         int tournamentId,
         CancellationToken cancellationToken = default)
@@ -150,6 +172,11 @@ public sealed class TournamentSimulationService
         return true;
     }
 
+    /// <summary>Recherche : FindLockedTournamentAsync (TournamentSimulationService).</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;Tournament?&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FirstOrDefaultAsync, FromSqlInterpolated.</remarks>
     private async Task<Tournament?> FindLockedTournamentAsync(
         int tournamentId,
         CancellationToken cancellationToken)
@@ -160,6 +187,11 @@ public sealed class TournamentSimulationService
             .FirstOrDefaultAsync(cancellationToken);
     }
 
+    /// <summary>Contrôle : CanAddSimulatedPlayers (TournamentSimulationService).</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Add.</remarks>
     private static bool CanAddSimulatedPlayers(
         Tournament tournament,
         DateTime now)
@@ -200,6 +232,11 @@ public sealed class TournamentSimulationService
         return tournament.StartDate > now.Add(LockWindow);
     }
 
+    /// <summary>Contrôle : CanCompleteTournament (TournamentSimulationService).</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="now">Paramètre now de type DateTime.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static bool CanCompleteTournament(
         Tournament tournament,
         DateTime now)
@@ -232,6 +269,9 @@ public sealed class TournamentSimulationService
         return true;
     }
 
+    /// <summary>Opération : GenerateMatchResult (TournamentSimulationService).</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetInt32.</remarks>
     private static void GenerateMatchResult(
         Tournament tournament)
     {

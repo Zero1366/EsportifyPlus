@@ -7,17 +7,30 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : EsportifyAdminRegressionCibleeTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class EsportifyAdminRegressionCibleeTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Constante LegacyMaximumUsers de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 300.</remarks>
     private const int LegacyMaximumUsers = 300;
 
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de EsportifyAdminRegressionCibleeTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public EsportifyAdminRegressionCibleeTests(
         TestDatabaseFixture fixture)
         => _fixture = fixture;
 
+    /// <summary>Opération : ReadUserAsync (EsportifyAdminRegressionCibleeTests).</summary>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <returns>Résultat de type Task&lt;AppUser&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindByIdAsync.</remarks>
     private async Task<AppUser> ReadUserAsync(string id)
     {
         await using var scope =
@@ -33,6 +46,10 @@ public sealed class EsportifyAdminRegressionCibleeTests
 
     // Les joueurs de la fixture sont partagés.
     // Une assertion ne doit pas laisser un compte suspendu.
+    /// <summary>Opération : ReactivateIfLockedAsync (EsportifyAdminRegressionCibleeTests).</summary>
+    /// <param name="admin">Paramètre admin de type HttpClient.</param>
+    /// <param name="id">Paramètre id de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindByIdAsync, GetLockoutEndDateAsync, PostAsync, Equal.</remarks>
     private async Task ReactivateIfLockedAsync(
         HttpClient admin,
         string id)
@@ -63,6 +80,8 @@ public sealed class EsportifyAdminRegressionCibleeTests
         }
     }
 
+    /// <summary>Scénario de test : Suspension EnregistreVerrouillageEtChangeSecurityStamp.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, ReadUserAsync, PostAsync, Equal, True, NotNull, AddMinutes, AddDays, NotEqual, ReactivateIfLockedAsync.</remarks>
     [Fact]
     public async Task Suspension_EnregistreVerrouillageEtChangeSecurityStamp()
     {
@@ -118,6 +137,8 @@ public sealed class EsportifyAdminRegressionCibleeTests
         }
     }
 
+    /// <summary>Scénario de test : Reactivation ReinitialiseLeCompteurDEchecs.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateAsyncScope, GetRequiredService, FindByIdAsync, Equal, GetAccessFailedCountAsync, True, AccessFailedAsync, PostAsync, ReadUserAsync, ReactivateIfLockedAsync, ResetAccessFailedCountAsync.</remarks>
     [Fact]
     public async Task Reactivation_ReinitialiseLeCompteurDEchecs()
     {
@@ -197,6 +218,8 @@ public sealed class EsportifyAdminRegressionCibleeTests
         }
     }
 
+    /// <summary>Scénario de test : RefusSuspensionAdmin PreserveLeSecurityStamp.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, ReadUserAsync, PostAsync, Equal.</remarks>
     [Fact]
     public async Task RefusSuspensionAdmin_PreserveLeSecurityStamp()
     {
@@ -226,6 +249,8 @@ public sealed class EsportifyAdminRegressionCibleeTests
             after.LockoutEnd);
     }
 
+    /// <summary>Scénario de test : ReactivationCompteActif EstRefuseeSansMutation.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, ReadUserAsync, PostAsync, Equal.</remarks>
     [Fact]
     public async Task ReactivationCompteActif_EstRefuseeSansMutation()
     {
@@ -259,6 +284,8 @@ public sealed class EsportifyAdminRegressionCibleeTests
             after.LockoutEnd);
     }
 
+    /// <summary>Scénario de test : ListeHistoriqueEtPagee RestentCompatibles.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal, Parse, ReadAsStringAsync, GetProperty, GetInt32, True, Min, GetArrayLength, AssertLegacyLimitAsync, AssertLegacyListAsync.</remarks>
     [Fact]
     public async Task ListeHistoriqueEtPagee_RestentCompatibles()
     {
@@ -308,6 +335,9 @@ public sealed class EsportifyAdminRegressionCibleeTests
         }
     }
 
+    /// <summary>Opération : AssertLegacyLimitAsync (EsportifyAdminRegressionCibleeTests).</summary>
+    /// <param name="response">Paramètre response de type HttpResponseMessage.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Equal, Parse, ReadAsStringAsync, GetString, GetProperty, Contains.</remarks>
     private static async Task AssertLegacyLimitAsync(
         HttpResponseMessage response)
     {
@@ -326,6 +356,10 @@ public sealed class EsportifyAdminRegressionCibleeTests
         Assert.Contains("/api/admin/users/paged", message);
     }
 
+    /// <summary>Opération : AssertLegacyListAsync (EsportifyAdminRegressionCibleeTests).</summary>
+    /// <param name="response">Paramètre response de type HttpResponseMessage.</param>
+    /// <param name="expectedTotal">Paramètre expectedTotal de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Equal, Parse, ReadAsStringAsync, GetArrayLength, ToHashSet, Select, EnumerateArray, GetString, GetProperty, Contains.</remarks>
     private async Task AssertLegacyListAsync(
         HttpResponseMessage response,
         int expectedTotal)

@@ -10,17 +10,29 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Controllers;
 
+/// <summary>Expose les opérations sur les matchs amicaux et leurs participants.</summary>
+/// <remarks>Attributs déclarés : ApiController ; Route("api/friendly-matches"). Types de base ou interfaces : ControllerBase.</remarks>
 [ApiController]
 [Route("api/friendly-matches")]
 public class FriendlyMatchesController : ControllerBase
 {
+    /// <summary>Champ LockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan LockWindow =
         TimeSpan.FromMinutes(5);
 
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
+    /// <summary>Champ _registrationService de type FriendlyMatchRegistrationService.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly FriendlyMatchRegistrationService
         _registrationService;
 
+    /// <summary>Initialise une instance de FriendlyMatchesController avec les dépendances indiquées par la signature.</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <param name="registrationService">Paramètre registrationService de type FriendlyMatchRegistrationService.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public FriendlyMatchesController(
         AppDbContext db,
         FriendlyMatchRegistrationService registrationService)
@@ -29,6 +41,10 @@ public class FriendlyMatchesController : ControllerBase
         _registrationService = registrationService;
     }
 
+    /// <summary>Liste les matchs par date puis identifiant avec le nom du créateur et le nombre de participants.</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet ; Authorize(Roles = "Player,Admin"). Appels observés dans la syntaxe : ToListAsync, Select, ThenBy, OrderBy, AsNoTracking, Count, Ok.</remarks>
     [HttpGet]
     [Authorize(Roles = "Player,Admin")]
     public async Task<IActionResult> GetAll(
@@ -57,6 +73,11 @@ public class FriendlyMatchesController : ControllerBase
         return Ok(matches);
     }
 
+    /// <summary>Charge les informations du match et son nombre de participants, ou retourne une réponse 404.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("{id:int}") ; Authorize(Roles = "Player,Admin"). Appels observés dans la syntaxe : FirstOrDefaultAsync, Select, Where, AsNoTracking, Count, MatchNotFound, Ok.</remarks>
     [HttpGet("{id:int}")]
     [Authorize(Roles = "Player,Admin")]
     public async Task<IActionResult> GetById(
@@ -90,6 +111,11 @@ public class FriendlyMatchesController : ControllerBase
         return Ok(match);
     }
 
+    /// <summary>Crée un match et inscrit son créateur dans la même sauvegarde EF Core.</summary>
+    /// <param name="request">Données de la requête (CreateFriendlyMatchRequest?).</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpPost ; Authorize(Roles = "Player") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : ValidateMatchRequest, BadRequest, GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, Trim, Add, RegisterCreator, SaveChangesAsync, CreatedAtAction, nameof.</remarks>
     [HttpPost]
     [Authorize(Roles = "Player")]
     [ValidateAntiForgeryToken]
@@ -153,6 +179,12 @@ public class FriendlyMatchesController : ControllerBase
             });
     }
 
+    /// <summary>Modifie le match du créateur sous verrou après contrôle temporel et de capacité.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="request">Données de la requête (CreateFriendlyMatchRequest?).</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpPut("{id:int}") ; Authorize(Roles = "Player") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, ValidateMatchRequest, BadRequest, BeginTransactionAsync, FindLockedMatchAsync, MatchNotFound, Forbid, IsMatchLocked, MatchLocked, CountAsync, Conflict, Add.</remarks>
     [HttpPut("{id:int}")]
     [Authorize(Roles = "Player")]
     [ValidateAntiForgeryToken]
@@ -253,6 +285,11 @@ public class FriendlyMatchesController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Supprime le match du créateur avant verrouillage et laisse la cascade SQL supprimer ses inscriptions.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpDelete("{id:int}") ; Authorize(Roles = "Player") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, BeginTransactionAsync, FindLockedMatchAsync, MatchNotFound, Forbid, IsMatchLocked, MatchLocked, Remove, SaveChangesAsync, CommitAsync, NoContent.</remarks>
     [HttpDelete("{id:int}")]
     [Authorize(Roles = "Player")]
     [ValidateAntiForgeryToken]
@@ -301,6 +338,11 @@ public class FriendlyMatchesController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Identifie le joueur, délègue son inscription au service et traduit le statut métier en réponse HTTP.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpPost("{id:int}/join") ; Authorize(Roles = "Player") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, JoinAsync, StatusCode, MatchNotFound, MatchLocked, Conflict. Statuts référencés : FriendlyRegistrationStatus.Success, FriendlyRegistrationStatus.MatchNotFound, FriendlyRegistrationStatus.MatchStarted, FriendlyRegistrationStatus.AlreadyRegistered, FriendlyRegistrationStatus.MatchFull.</remarks>
     [HttpPost("{id:int}/join")]
     [Authorize(Roles = "Player")]
     [ValidateAntiForgeryToken]
@@ -356,6 +398,11 @@ public class FriendlyMatchesController : ControllerBase
         };
     }
 
+    /// <summary>Identifie le joueur, délègue sa désinscription au service et traduit le statut métier en réponse HTTP.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpDelete("{id:int}/leave") ; Authorize(Roles = "Player") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, LeaveAsync, NoContent, MatchNotFound, MatchLocked, NotFound, Conflict. Statuts référencés : FriendlyRegistrationStatus.Success, FriendlyRegistrationStatus.MatchNotFound, FriendlyRegistrationStatus.MatchStarted, FriendlyRegistrationStatus.RegistrationNotFound, FriendlyRegistrationStatus.CreatorCannotLeave.</remarks>
     [HttpDelete("{id:int}/leave")]
     [Authorize(Roles = "Player")]
     [ValidateAntiForgeryToken]
@@ -409,6 +456,11 @@ public class FriendlyMatchesController : ControllerBase
         };
     }
 
+    /// <summary>Vérifie l’existence du match avant de retourner le nombre d’inscriptions.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("{id:int}/participants/count") ; Authorize(Roles = "Player,Admin"). Appels observés dans la syntaxe : MatchExistsAsync, MatchNotFound, GetRegistrationCountAsync, Ok.</remarks>
     [HttpGet("{id:int}/participants/count")]
     [Authorize(Roles = "Player,Admin")]
     public async Task<IActionResult> GetParticipantCount(
@@ -434,6 +486,11 @@ public class FriendlyMatchesController : ControllerBase
         });
     }
 
+    /// <summary>Vérifie l’identité du joueur et l’existence du match avant de retourner son état d’inscription.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("{id:int}/participants/mine") ; Authorize(Roles = "Player"). Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, MatchExistsAsync, MatchNotFound, IsRegisteredAsync, Ok.</remarks>
     [HttpGet("{id:int}/participants/mine")]
     [Authorize(Roles = "Player")]
     public async Task<IActionResult> GetMyParticipation(
@@ -467,6 +524,11 @@ public class FriendlyMatchesController : ControllerBase
         });
     }
 
+    /// <summary>Valide le nom, la description, le jeu, la capacité et la date UTC du match amical.</summary>
+    /// <param name="request">Données de la requête (CreateFriendlyMatchRequest?).</param>
+    /// <param name="utcNow">Date et heure UTC utilisées comme référence.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Appels observés dans la syntaxe : IsNullOrWhiteSpace, Trim, Add.</remarks>
     private static string? ValidateMatchRequest(
         CreateFriendlyMatchRequest? request,
         DateTime utcNow)
@@ -512,6 +574,11 @@ public class FriendlyMatchesController : ControllerBase
         return null;
     }
 
+    /// <summary>Vérifie si le début du match est atteint ou se situe dans les cinq prochaines minutes.</summary>
+    /// <param name="match">Paramètre match de type FriendlyMatch.</param>
+    /// <param name="utcNow">Date et heure UTC utilisées comme référence.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Appels observés dans la syntaxe : Add.</remarks>
     private static bool IsMatchLocked(
         FriendlyMatch match,
         DateTime utcNow)
@@ -519,6 +586,9 @@ public class FriendlyMatchesController : ControllerBase
         return match.StartDate <= utcNow.Add(LockWindow);
     }
 
+    /// <summary>Retourne un conflit HTTP signalant le verrouillage temporel du match.</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Conflict.</remarks>
     private IActionResult MatchLocked()
     {
         return Conflict(new
@@ -530,6 +600,11 @@ public class FriendlyMatchesController : ControllerBase
         });
     }
 
+    /// <summary>Charge et verrouille la ligne du match amical par SELECT FOR UPDATE.</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;FriendlyMatch?&gt;.</returns>
+    /// <remarks>Appels observés dans la syntaxe : FirstOrDefaultAsync, FromSqlInterpolated.</remarks>
     private async Task<FriendlyMatch?> FindLockedMatchAsync(
         int id,
         CancellationToken cancellationToken)
@@ -540,6 +615,9 @@ public class FriendlyMatchesController : ControllerBase
             .FirstOrDefaultAsync(cancellationToken);
     }
 
+    /// <summary>Retourne une réponse HTTP 404 pour un match amical introuvable.</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : NotFound.</remarks>
     private IActionResult MatchNotFound()
     {
         return NotFound(new
@@ -548,6 +626,9 @@ public class FriendlyMatchesController : ControllerBase
         });
     }
 
+    /// <summary>Lit l’identifiant du compte courant à partir des claims du principal HTTP.</summary>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FindFirstValue.</remarks>
     private string? GetCurrentUserId()
     {
         return User.FindFirstValue(

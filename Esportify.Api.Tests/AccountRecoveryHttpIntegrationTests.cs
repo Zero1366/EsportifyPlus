@@ -9,11 +9,19 @@ using System.Text.RegularExpressions;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AccountRecoveryHttpIntegrationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class AccountRecoveryHttpIntegrationTests
 {
+    /// <summary>Constante InitialPassword de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string InitialPassword = "InitialPassword123!";
+    /// <summary>Constante NewPassword de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string NewPassword = "NewPassword123!";
 
+    /// <summary>Scénario de test : MotDePasseOublie CompteConfirme EnvoieUnLienEtNeRevelePasLesComptes.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateClient, CreateScope, GetRequiredService, CreateUserAsync, PostFormAsync, Equal, Single, Contains, GetAsync, ReadAsStringAsync, NewGuid, DeleteUserAsync.</remarks>
     [Fact]
     public async Task MotDePasseOublie_CompteConfirme_EnvoieUnLienEtNeRevelePasLesComptes()
     {
@@ -61,6 +69,8 @@ public sealed class AccountRecoveryHttpIntegrationTests
         }
     }
 
+    /// <summary>Scénario de test : ReinitialiserMotDePasse RejetteJetonInvalidePuisModifieMotDePasse.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateClient, CreateScope, GetRequiredService, CreateUserAsync, GeneratePasswordResetTokenAsync, Base64UrlEncode, GetBytes, EscapeDataString, PostFormAsync, Equal, Contains, HtmlDecode, ReadAsStringAsync.</remarks>
     [Fact]
     public async Task ReinitialiserMotDePasse_RejetteJetonInvalidePuisModifieMotDePasse()
     {
@@ -153,6 +163,8 @@ public sealed class AccountRecoveryHttpIntegrationTests
         }
     }
 
+    /// <summary>Scénario de test : RenvoyerConfirmation EnvoieSeulementPourCompteNonConfirme.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateClient, CreateScope, GetRequiredService, CreateUserAsync, PostFormAsync, Equal, Single, Contains, GetAsync, ReadAsStringAsync, NewGuid, DeleteUserAsync.</remarks>
     [Fact]
     public async Task RenvoyerConfirmation_EnvoieSeulementPourCompteNonConfirme()
     {
@@ -204,6 +216,10 @@ public sealed class AccountRecoveryHttpIntegrationTests
         }
     }
 
+    /// <summary>Création : CreateClient (AccountRecoveryHttpIntegrationTests).</summary>
+    /// <param name="factory">Paramètre factory de type EsportifyWebApplicationFactory.</param>
+    /// <returns>Résultat de type HttpClient.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateClient.</remarks>
     private static HttpClient CreateClient(EsportifyWebApplicationFactory factory)
     {
         return factory.CreateClient(new WebApplicationFactoryClientOptions
@@ -213,6 +229,11 @@ public sealed class AccountRecoveryHttpIntegrationTests
         });
     }
 
+    /// <summary>Création : CreateUserAsync (AccountRecoveryHttpIntegrationTests).</summary>
+    /// <param name="users">Paramètre users de type UserManager&lt;AppUser&gt;.</param>
+    /// <param name="confirmed">Paramètre confirmed de type bool.</param>
+    /// <returns>Résultat de type Task&lt;AppUser&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : NewGuid, CreateAsync, True, Join, Select.</remarks>
     private static async Task<AppUser> CreateUserAsync(
         UserManager<AppUser> users, bool confirmed)
     {
@@ -232,6 +253,10 @@ public sealed class AccountRecoveryHttpIntegrationTests
         return user;
     }
 
+    /// <summary>Suppression : DeleteUserAsync (AccountRecoveryHttpIntegrationTests).</summary>
+    /// <param name="services">Paramètre services de type IServiceProvider.</param>
+    /// <param name="user">Paramètre user de type AppUser.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateScope, GetRequiredService, FindByIdAsync, DeleteAsync, True, Join, Select.</remarks>
     private static async Task DeleteUserAsync(
         IServiceProvider services,
         AppUser user)
@@ -255,6 +280,12 @@ public sealed class AccountRecoveryHttpIntegrationTests
             string.Join(", ", result.Errors.Select(error => error.Code)));
     }
 
+    /// <summary>Opération : PostFormAsync (AccountRecoveryHttpIntegrationTests).</summary>
+    /// <param name="client">Paramètre client de type HttpClient.</param>
+    /// <param name="url">Paramètre url de type string.</param>
+    /// <param name="fields">Paramètre fields de type (string Name, string Value)[].</param>
+    /// <returns>Résultat de type Task&lt;HttpResponseMessage&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetAsync, Equal, ReadAsStringAsync, Match, True, Append, Select, HtmlDecode, PostAsync.</remarks>
     private static async Task<HttpResponseMessage> PostFormAsync(
         HttpClient client,
         string url,

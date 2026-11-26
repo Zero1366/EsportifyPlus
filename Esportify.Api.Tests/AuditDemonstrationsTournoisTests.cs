@@ -9,17 +9,28 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditDemonstrationsTournoisTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditDemonstrationsTournoisTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditDemonstrationsTournoisTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditDemonstrationsTournoisTests(
         TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Opération : ReadIdAsync (AuditDemonstrationsTournoisTests).</summary>
+    /// <param name="response">Paramètre response de type HttpResponseMessage.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ReadAsStringAsync, True, Parse, GetInt32, GetProperty.</remarks>
     private static async Task<int> ReadIdAsync(
         HttpResponseMessage response)
     {
@@ -36,6 +47,9 @@ public sealed class AuditDemonstrationsTournoisTests
             .GetInt32();
     }
 
+    /// <summary>Suppression : DeleteCreatedTournamentAsync (AuditDemonstrationsTournoisTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindAsync, Remove, SaveChangesAsync.</remarks>
     private async Task DeleteCreatedTournamentAsync(int id)
     {
         await using var scope = _fixture.Factory.Services
@@ -53,6 +67,8 @@ public sealed class AuditDemonstrationsTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : DemoImmediate CreeUnResultatArchive.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsync, ReadIdAsync, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, True, NotNull, Equal, False, IsNullOrWhiteSpace, NotEqual, InRange.</remarks>
     [Fact]
     public async Task DemoImmediate_CreeUnResultatArchive()
     {
@@ -116,6 +132,8 @@ public sealed class AuditDemonstrationsTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : DemoRapide CreeUneSimulationFuture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsync, ReadIdAsync, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, True, False, Null, InRange, AddMinutes, Equal, FromMinutes.</remarks>
     [Fact]
     public async Task DemoRapide_CreeUneSimulationFuture()
     {
@@ -182,6 +200,9 @@ public sealed class AuditDemonstrationsTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : Demo InterditeAuxJoueurs.</summary>
+    /// <param name="route">Paramètre route de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, PostAsync, Equal.</remarks>
     [Theory]
     [InlineData("/api/tournaments/demo-immediate")]
     [InlineData("/api/tournaments/demo-quick")]
@@ -197,6 +218,8 @@ public sealed class AuditDemonstrationsTournoisTests
             response.StatusCode);
     }
 
+    /// <summary>Scénario de test : DemoRapide InterditInscriptionReelle.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsync, ReadIdAsync, RegistrationUrl, Equal, CreateAsyncScope, GetRequiredService, CountAsync, DeleteCreatedTournamentAsync.</remarks>
     [Fact]
     public async Task DemoRapide_InterditInscriptionReelle()
     {
@@ -246,6 +269,8 @@ public sealed class AuditDemonstrationsTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : DemoRapide NePeutEtreSupprimeeCommeArchive.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsync, ReadIdAsync, DeleteAsync, Equal, CreateAsyncScope, GetRequiredService, True, AnyAsync, DeleteCreatedTournamentAsync.</remarks>
     [Fact]
     public async Task DemoRapide_NePeutEtreSupprimeeCommeArchive()
     {

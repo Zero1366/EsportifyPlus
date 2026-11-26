@@ -4,8 +4,12 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Esportify.Api.Data;
 
+/// <summary>Initialise les rôles Identity utilisés par le projet.</summary>
 public static class IdentitySeeder
 {
+    /// <summary>Opération : InitializeAsync (IdentitySeeder).</summary>
+    /// <param name="services">Paramètre services de type IServiceProvider.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetRequiredService, RoleExistsAsync, CreateAsync, Join, Select.</remarks>
     public static async Task InitializeAsync(
         IServiceProvider services)
     {

@@ -9,16 +9,27 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditModificationTournoisTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditModificationTournoisTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditModificationTournoisTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditModificationTournoisTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Modification : UpdateData (AuditModificationTournoisTests).</summary>
+    /// <param name="capacity">Paramètre capacity de type int.</param>
+    /// <returns>Résultat de type object.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : AddDays.</remarks>
     private static object UpdateData(int capacity = 4) => new
     {
         name = "Tournoi modifie",
@@ -27,6 +38,8 @@ public sealed class AuditModificationTournoisTests
         maxPlayers = capacity
     };
 
+    /// <summary>Scénario de test : Proprietaire PeutModifierSonTournoi.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, PutAsJsonAsync, UpdateData, Equal, GetAsync, Parse, ReadAsStringAsync, GetString, GetProperty, False, GetBoolean, CreateAsyncScope, GetRequiredService.</remarks>
     [Fact]
     public async Task Proprietaire_PeutModifierSonTournoi()
     {
@@ -83,6 +96,8 @@ public sealed class AuditModificationTournoisTests
             .AnyAsync(r => r.TournamentId == id));
     }
 
+    /// <summary>Scénario de test : AutreJoueur NePeutPasModifierTournoi.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, PutAsJsonAsync, UpdateData, Equal, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task AutreJoueur_NePeutPasModifierTournoi()
     {
@@ -123,6 +138,8 @@ public sealed class AuditModificationTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : CapaciteInferieureAuxInscrits EstRefusee.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, PostAsync, RegistrationUrl, Equal, CreateAsyncScope, GetRequiredService, ToListAsync, Select, Where, AsNoTracking, Contains, PutAsJsonAsync, UpdateData.</remarks>
     [Fact]
     public async Task CapaciteInferieureAuxInscrits_EstRefusee()
     {
@@ -214,6 +231,8 @@ public sealed class AuditModificationTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : AutreJoueur NePeutPasSupprimerTournoi.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, DeleteAsync, Equal, GetAsync, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, False, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task AutreJoueur_NePeutPasSupprimerTournoi()
     {
@@ -252,6 +271,8 @@ public sealed class AuditModificationTournoisTests
         }
     }
 
+    /// <summary>Scénario de test : ModificationTournoiInexistant Retourne404.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PutAsJsonAsync, UpdateData, Equal.</remarks>
     [Fact]
     public async Task ModificationTournoiInexistant_Retourne404()
     {

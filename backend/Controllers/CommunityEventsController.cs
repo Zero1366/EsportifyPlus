@@ -11,21 +11,47 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Controllers;
 
+/// <summary>Expose les opérations de gestion et de participation aux événements communautaires.</summary>
+/// <remarks>Attributs déclarés : ApiController ; Route("api/community-events"). Types de base ou interfaces : ControllerBase.</remarks>
 [ApiController]
 [Route("api/community-events")]
 public class CommunityEventsController : ControllerBase
 {
+    /// <summary>Constante AdminRole de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string AdminRole = "Admin";
+    /// <summary>Constante EventNotFoundMessage de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string EventNotFoundMessage = "Événement introuvable.";
+    /// <summary>Constante FictionalContribution de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string FictionalContribution = "fictional_contribution";
+    /// <summary>Champ ClassicManagementLock de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan ClassicManagementLock = TimeSpan.FromMinutes(3);
+    /// <summary>Champ QuickManagementLock de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan QuickManagementLock = TimeSpan.FromMinutes(1);
 
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
+    /// <summary>Champ _eventService de type CommunityEventService.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly CommunityEventService _eventService;
+    /// <summary>Champ _participationService de type CommunityEventParticipationService.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly CommunityEventParticipationService _participationService;
+    /// <summary>Champ _deletionQuota de type DeletionQuotaService.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly DeletionQuotaService _deletionQuota;
 
+    /// <summary>Initialise une instance de CommunityEventsController avec les dépendances indiquées par la signature.</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <param name="eventService">Paramètre eventService de type CommunityEventService.</param>
+    /// <param name="participationService">Paramètre participationService de type CommunityEventParticipationService.</param>
+    /// <param name="deletionQuota">Paramètre deletionQuota de type DeletionQuotaService.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public CommunityEventsController(
         AppDbContext db,
         CommunityEventService eventService,
@@ -38,6 +64,11 @@ public class CommunityEventsController : ControllerBase
         _deletionQuota = deletionQuota;
     }
 
+    /// <summary>Consultation : GetAll (CommunityEventsController).</summary>
+    /// <param name="filter">Paramètre filter de type string.</param>
+    /// <param name="status">Paramètre status de type string.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet ; Authorize(Roles = "Player,Admin"). Appels observés dans la syntaxe : GetCurrentUserId, IsInRole, Join, Where, AsNoTracking, ToLowerInvariant, Trim, ToListAsync, Select, ThenBy, OrderBy, ToString, Count, Ok.</remarks>
     [HttpGet]
     [Authorize(Roles = "Player,Admin")]
     public async Task<IActionResult> GetAll(
@@ -120,6 +151,10 @@ public class CommunityEventsController : ControllerBase
         return Ok(payload);
     }
 
+    /// <summary>Consultation : GetById (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("{id:int}") ; Authorize(Roles = "Player,Admin"). Appels observés dans la syntaxe : GetCurrentUserId, IsInRole, FirstOrDefaultAsync, Join, Where, AsNoTracking, NotFound, CountAsync, ToListAsync, Select, Take, ThenByDescending, OrderByDescending, Ok.</remarks>
     [HttpGet("{id:int}")]
     [Authorize(Roles = "Player,Admin")]
     public async Task<IActionResult> GetById(int id)
@@ -202,6 +237,10 @@ public class CommunityEventsController : ControllerBase
         });
     }
 
+    /// <summary>Création : Create (CommunityEventsController).</summary>
+    /// <param name="request">Données de la requête (CreateCommunityEventRequest).</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpPost ; Authorize(Roles = "Player,Admin") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : ValidationProblem, GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, CreateAsync, IsInRole, CreatedAtAction, nameof, BadRequest.</remarks>
     [HttpPost]
     [Authorize(Roles = "Player,Admin")]
     [ValidateAntiForgeryToken]
@@ -246,6 +285,11 @@ public class CommunityEventsController : ControllerBase
         }
     }
 
+    /// <summary>Modification : Update (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="request">Données de la requête (UpdateCommunityEventRequest).</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpPut("{id:int}") ; Authorize(Roles = "Player,Admin") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : ValidationProblem, GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, BeginTransactionAsync, FindLockedEventAsync, NotFound, IsInRole, ValidateEventUpdate, Conflict, AnyAsync, ApplyEventUpdate, SaveChangesAsync, CommitAsync.</remarks>
     [HttpPut("{id:int}")]
     [Authorize(Roles = "Player,Admin")]
     [ValidateAntiForgeryToken]
@@ -330,6 +374,13 @@ public class CommunityEventsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Validation : ValidateEventUpdate (CommunityEventsController).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="request">Données de la requête (UpdateCommunityEventRequest).</param>
+    /// <param name="userId">Identifiant du compte utilisateur.</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <returns>Résultat de type IActionResult?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Forbid, ValidateRequest, BadRequest, IsEventLocked, Conflict, GetManagementLockMessage.</remarks>
     private IActionResult? ValidateEventUpdate(
         CommunityEvent eventItem,
         UpdateCommunityEventRequest request,
@@ -397,6 +448,11 @@ public class CommunityEventsController : ControllerBase
         return null;
     }
 
+    /// <summary>Opération : ApplyEventUpdate (CommunityEventsController).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="request">Données de la requête (UpdateCommunityEventRequest).</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Trim, TryParse, IsNullOrWhiteSpace.</remarks>
     private static void ApplyEventUpdate(
         CommunityEvent eventItem,
         UpdateCommunityEventRequest request,
@@ -442,6 +498,11 @@ public class CommunityEventsController : ControllerBase
     }
 
     // Visibilité indépendante du verrouillage de modification et de l'archivage.
+    /// <summary>Opération : SetVisibility (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="request">Données de la requête (EventVisibilityRequest?).</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpPut("{id:int}/visibility") ; Authorize(Roles = "Player,Admin") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : BadRequest, GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, BeginTransactionAsync, FindLockedEventAsync, NotFound, CanControlVisibilityOrDelete, IsInRole, Forbid, SaveChangesAsync, CommitAsync, Ok.</remarks>
     [HttpPut("{id:int}/visibility")]
     [Authorize(Roles = "Player,Admin")]
     [ValidateAntiForgeryToken]
@@ -483,18 +544,31 @@ public class CommunityEventsController : ControllerBase
         });
     }
 
+    /// <summary>Suppression : Delete (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpDelete("{id:int}") ; Authorize(Roles = "Player,Admin") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : DeleteCoreAsync.</remarks>
     [HttpDelete("{id:int}")]
     [Authorize(Roles = "Player,Admin")]
     [ValidateAntiForgeryToken]
     public Task<IActionResult> Delete(int id)
         => DeleteCoreAsync(id, archived: false);
 
+    /// <summary>Suppression : DeleteArchived (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpDelete("{id:int}/archive") ; Authorize(Roles = "Player,Admin") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : DeleteCoreAsync.</remarks>
     [HttpDelete("{id:int}/archive")]
     [Authorize(Roles = "Player,Admin")]
     [ValidateAntiForgeryToken]
     public Task<IActionResult> DeleteArchived(int id)
         => DeleteCoreAsync(id, archived: true);
 
+    /// <summary>Suppression : DeleteCoreAsync (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="archived">Paramètre archived de type bool.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, IsInRole, AcquireAsync, BeginTransactionAsync, FindLockedEventAsync, NotFound, CanControlVisibilityOrDelete, Forbid, Conflict, IsEventLocked, GetManagementLockMessage, AnyAsync.</remarks>
     private async Task<IActionResult> DeleteCoreAsync(int id, bool archived)
     {
         var userId = GetCurrentUserId();
@@ -585,15 +659,29 @@ public class CommunityEventsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Contrôle : CanControlVisibilityOrDelete (CommunityEventsController).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="userId">Identifiant du compte utilisateur.</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Equals.</remarks>
     private static bool CanControlVisibilityOrDelete(
         CommunityEvent eventItem, string userId, bool isAdmin)
         => isAdmin || string.Equals(eventItem.CreatorId, userId, StringComparison.Ordinal);
 
+    /// <summary>Composant C# EventVisibilityRequest.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public sealed class EventVisibilityRequest
     {
+        /// <summary>Propriété IsVisible de type bool?.</summary>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
         public bool? IsVisible { get; set; }
     }
 
+    /// <summary>Consultation : GetParticipants (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("{id:int}/participants") ; Authorize(Roles = "Player,Admin"). Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, IsInRole, FirstOrDefaultAsync, Select, Where, AsNoTracking, Count, NotFound, Ok.</remarks>
     [HttpGet("{id:int}/participants")]
     [Authorize(Roles = "Player,Admin")]
     public async Task<IActionResult> GetParticipants(int id)
@@ -632,6 +720,10 @@ public class CommunityEventsController : ControllerBase
         return Ok(result);
     }
 
+    /// <summary>Consultation : GetMyParticipation (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpGet("{id:int}/participants/mine") ; Authorize(Roles = "Player"). Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, FirstOrDefaultAsync, Where, Select, AsNoTracking, Any, NotFound, Ok.</remarks>
     [HttpGet("{id:int}/participants/mine")]
     [Authorize(Roles = "Player")]
     public async Task<IActionResult> GetMyParticipation(int id)
@@ -675,6 +767,10 @@ public class CommunityEventsController : ControllerBase
         });
     }
 
+    /// <summary>Opération : Register (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpPost("{id:int}/participants") ; Authorize(Roles = "Player") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, RegisterAsync, CreatedAtAction, nameof, NotFound, Conflict. Statuts référencés : CommunityEventParticipationStatus.Success, CommunityEventParticipationStatus.EventNotFound, CommunityEventParticipationStatus.ParticipationUnavailable, CommunityEventParticipationStatus.EventStarted, CommunityEventParticipationStatus.AlreadyRegistered.</remarks>
     [HttpPost("{id:int}/participants")]
     [Authorize(Roles = "Player")]
     [ValidateAntiForgeryToken]
@@ -729,6 +825,10 @@ public class CommunityEventsController : ControllerBase
         };
     }
 
+    /// <summary>Opération : Unregister (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : HttpDelete("{id:int}/participants") ; Authorize(Roles = "Player") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, UnregisterAsync, NoContent, NotFound, Conflict. Statuts référencés : CommunityEventParticipationStatus.Success, CommunityEventParticipationStatus.EventNotFound, CommunityEventParticipationStatus.RegistrationNotFound, CommunityEventParticipationStatus.ParticipationUnavailable, CommunityEventParticipationStatus.EventStarted.</remarks>
     [HttpDelete("{id:int}/participants")]
     [Authorize(Roles = "Player")]
     [ValidateAntiForgeryToken]
@@ -777,6 +877,10 @@ public class CommunityEventsController : ControllerBase
     }
 
     // Le verrou est acquis dans la transaction ouverte par l'appelant.
+    /// <summary>Recherche : FindLockedEventAsync (CommunityEventsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <returns>Résultat de type Task&lt;CommunityEvent?&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FirstOrDefaultAsync, FromSqlInterpolated.</remarks>
     private Task<CommunityEvent?> FindLockedEventAsync(int id)
     {
         return _db.CommunityEvents
@@ -785,6 +889,10 @@ public class CommunityEventsController : ControllerBase
             .FirstOrDefaultAsync();
     }
 
+    /// <summary>Contrôle : IsEventLocked (CommunityEventsController).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Add.</remarks>
     private static bool IsEventLocked(CommunityEvent eventItem)
     {
         var managementLock = eventItem.IsQuick
@@ -796,6 +904,11 @@ public class CommunityEventsController : ControllerBase
                eventItem.StartDate <= DateTime.UtcNow.Add(managementLock);
     }
 
+    /// <summary>Consultation : GetManagementLockMessage (CommunityEventsController).</summary>
+    /// <param name="eventItem">Paramètre eventItem de type CommunityEvent.</param>
+    /// <param name="operation">Paramètre operation de type string.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static string GetManagementLockMessage(
         CommunityEvent eventItem,
         string operation)
@@ -805,6 +918,9 @@ public class CommunityEventsController : ControllerBase
                "avant le début, après le démarrage ou après la clôture.";
     }
 
+    /// <summary>Consultation : GetCurrentUserId (CommunityEventsController).</summary>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FindFirstValue.</remarks>
     private string? GetCurrentUserId()
     {
         return User.FindFirstValue(ClaimTypes.NameIdentifier);

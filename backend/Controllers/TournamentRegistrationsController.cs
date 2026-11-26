@@ -5,25 +5,41 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Esportify.Api.Controllers;
 
+/// <summary>Traduit les opérations du service d’inscription en réponses HTTP.</summary>
+/// <remarks>Attributs déclarés : ApiController ; Route("api/tournaments/{tournamentId:int}/registrations"). Types de base ou interfaces : ControllerBase.</remarks>
 [ApiController]
 [Route("api/tournaments/{tournamentId:int}/registrations")]
 public class TournamentRegistrationsController : ControllerBase
 {
+    /// <summary>Constante TournamentNotFoundMessage de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string TournamentNotFoundMessage =
         "Tournoi introuvable.";
 
+    /// <summary>Constante TournamentLockedMessage de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string TournamentLockedMessage =
         "Les inscriptions et désinscriptions sont " +
         "verrouillées 5 minutes avant le début du tournoi.";
 
+    /// <summary>Champ _service de type TournamentRegistrationService.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TournamentRegistrationService _service;
 
+    /// <summary>Initialise une instance de TournamentRegistrationsController avec les dépendances indiquées par la signature.</summary>
+    /// <param name="service">Paramètre service de type TournamentRegistrationService.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public TournamentRegistrationsController(
         TournamentRegistrationService service)
     {
         _service = service;
     }
 
+    /// <summary>Récupère l’identité du joueur et traduit les statuts du service en réponses HTTP, dont 201 en cas de succès.</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : Authorize(Roles = "Player") ; HttpPost ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentPlayerId, IsNullOrWhiteSpace, Unauthorized, RegisterAsync, StatusCode, TournamentNotFound, Conflict, TournamentLocked. Statuts référencés : RegistrationStatus.Success, RegistrationStatus.TournamentNotFound, RegistrationStatus.SimulatedTournament, RegistrationStatus.TournamentStarted, RegistrationStatus.AlreadyRegistered, RegistrationStatus.TournamentFull.</remarks>
     [Authorize(Roles = "Player")]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -84,6 +100,11 @@ public class TournamentRegistrationsController : ControllerBase
         };
     }
 
+    /// <summary>Récupère l’identité du joueur et traduit les statuts de désinscription en réponses HTTP, dont 204 en cas de succès.</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : Authorize(Roles = "Player") ; HttpDelete ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentPlayerId, IsNullOrWhiteSpace, Unauthorized, UnregisterAsync, NoContent, TournamentNotFound, Conflict, TournamentLocked, NotFound. Statuts référencés : RegistrationStatus.Success, RegistrationStatus.TournamentNotFound, RegistrationStatus.SimulatedTournament, RegistrationStatus.TournamentStarted, RegistrationStatus.RegistrationNotFound.</remarks>
     [Authorize(Roles = "Player")]
     [HttpDelete]
     [ValidateAntiForgeryToken]
@@ -135,6 +156,11 @@ public class TournamentRegistrationsController : ControllerBase
         };
     }
 
+    /// <summary>Consultation : GetCount (TournamentRegistrationsController).</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = "Player,Admin") ; HttpGet("count"). Appels observés dans la syntaxe : TournamentExistsAsync, TournamentNotFound, GetRegistrationCountAsync, Ok.</remarks>
     [Authorize(Roles = "Player,Admin")]
     [HttpGet("count")]
     public async Task<IActionResult> GetCount(
@@ -160,6 +186,11 @@ public class TournamentRegistrationsController : ControllerBase
         });
     }
 
+    /// <summary>Consultation : GetMine (TournamentRegistrationsController).</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = "Player") ; HttpGet("mine"). Appels observés dans la syntaxe : GetCurrentPlayerId, IsNullOrWhiteSpace, Unauthorized, TournamentExistsAsync, TournamentNotFound, GetPlayerTournamentRegistrationAsync, Ok, Empty.</remarks>
     [Authorize(Roles = "Player")]
     [HttpGet("mine")]
     public async Task<IActionResult> GetMine(
@@ -205,6 +236,9 @@ public class TournamentRegistrationsController : ControllerBase
         });
     }
 
+    /// <summary>Opération : TournamentNotFound (TournamentRegistrationsController).</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : NotFound.</remarks>
     private IActionResult TournamentNotFound()
     {
         return NotFound(new
@@ -213,6 +247,9 @@ public class TournamentRegistrationsController : ControllerBase
         });
     }
 
+    /// <summary>Opération : TournamentLocked (TournamentRegistrationsController).</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Conflict.</remarks>
     private IActionResult TournamentLocked()
     {
         return Conflict(new
@@ -221,6 +258,9 @@ public class TournamentRegistrationsController : ControllerBase
         });
     }
 
+    /// <summary>Consultation : GetCurrentPlayerId (TournamentRegistrationsController).</summary>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FindFirstValue.</remarks>
     private string? GetCurrentPlayerId()
     {
         return User.FindFirstValue(ClaimTypes.NameIdentifier);

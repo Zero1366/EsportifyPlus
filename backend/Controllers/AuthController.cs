@@ -8,16 +8,28 @@ using Microsoft.AspNetCore.RateLimiting;
 
 namespace Esportify.Api.Controllers;
 
+/// <summary>Expose la connexion, la déconnexion et la consultation du profil authentifié.</summary>
+/// <remarks>Attributs déclarés : ApiController ; Route("api/auth"). Types de base ou interfaces : ControllerBase.</remarks>
 [ApiController]
 [Route("api/auth")]
 public class AuthController : ControllerBase
 {
+    /// <summary>Message uniforme de refus de connexion, sans indiquer si le compte existe.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string InvalidCredentialsMessage =
         "Identifiants incorrects.";
 
+    /// <summary>Champ _users de type UserManager&lt;AppUser&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly UserManager<AppUser> _users;
+    /// <summary>Champ _signInManager de type SignInManager&lt;AppUser&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly SignInManager<AppUser> _signInManager;
 
+    /// <summary>Initialise une instance de AuthController avec les dépendances indiquées par la signature.</summary>
+    /// <param name="users">Paramètre users de type UserManager&lt;AppUser&gt;.</param>
+    /// <param name="signInManager">Paramètre signInManager de type SignInManager&lt;AppUser&gt;.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuthController(
         UserManager<AppUser> users,
         SignInManager<AppUser> signInManager)
@@ -26,6 +38,11 @@ public class AuthController : ControllerBase
         _signInManager = signInManager;
     }
 
+    /// <summary>Vérifie les identifiants et le verrouillage du compte, puis demande à Identity une connexion non persistante avec verrouillage sur échec.</summary>
+    /// <param name="request">Données de la requête (LoginRequest).</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : HttpPost("Login") ; EnableRateLimiting("Login") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : ThrowIfCancellationRequested, IsNullOrWhiteSpace, RejectInvalidCredentials, Trim, FindByEmailAsync, IsLockedOutAsync, SetLockoutEnabledAsync, PasswordSignInAsync, Ok.</remarks>
     [HttpPost("Login")]
     [EnableRateLimiting("Login")]
     [ValidateAntiForgeryToken]
@@ -99,6 +116,9 @@ public class AuthController : ControllerBase
         });
     }
 
+    /// <summary>Demande à ASP.NET Core Identity de fermer la session et retourne une réponse de succès.</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : Authorize ; HttpPost("logout") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : SignOutAsync, Ok.</remarks>
     [Authorize]
     [HttpPost("logout")]
     [ValidateAntiForgeryToken]
@@ -112,6 +132,10 @@ public class AuthController : ControllerBase
         });
     }
 
+    /// <summary>Retourne les informations et rôles du compte authentifié si ce compte est disponible.</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Attributs déclarés : Authorize ; HttpGet("me"). Appels observés dans la syntaxe : ThrowIfCancellationRequested, FindFirstValue, IsNullOrWhiteSpace, Unauthorized, FindByIdAsync, IsLockedOutAsync, GetRolesAsync, Ok.</remarks>
     [Authorize]
     [HttpGet("me")]
     public async Task<IActionResult> Me(
@@ -158,6 +182,9 @@ public class AuthController : ControllerBase
         });
     }
 
+    /// <summary>Retourne une réponse de succès sur une route réservée au rôle Admin.</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = "Admin") ; HttpGet("admin-test"). Appels observés dans la syntaxe : Ok.</remarks>
     [Authorize(Roles = "Admin")]
     [HttpGet("admin-test")]
     public IActionResult AdminTest()
@@ -168,6 +195,9 @@ public class AuthController : ControllerBase
         });
     }
 
+    /// <summary>Retourne une réponse HTTP 401 avec un message uniforme pour les identifiants invalides.</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Unauthorized.</remarks>
     private IActionResult RejectInvalidCredentials()
     {
         return Unauthorized(new

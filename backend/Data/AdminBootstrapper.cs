@@ -4,8 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Esportify.Api.Data;
 
+/// <summary>Initialise le rôle administrateur pour un compte existant selon les contrôles de démarrage.</summary>
 public static class AdminBootstrapper
 {
+    /// <summary>Opération : InitializeAsync (AdminBootstrapper).</summary>
+    /// <param name="services">Paramètre services de type IServiceProvider.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ThrowIfNull, GetRequiredService, CreateLogger, IsNullOrWhiteSpace, ThrowIfCancellationRequested, BeginTransactionAsync, ExecuteSqlRawAsync, NormalizeName, AnyAsync, Join, LogInformation, FindByEmailAsync, IsEmailConfirmedAsync, IsInRoleAsync.</remarks>
     public static async Task InitializeAsync(
         IServiceProvider services,
         CancellationToken cancellationToken = default)
@@ -117,6 +122,10 @@ public static class AdminBootstrapper
             "Le rôle Player a été retiré.");
     }
 
+    /// <summary>Opération : EnsureIdentitySuccess (AdminBootstrapper).</summary>
+    /// <param name="result">Paramètre result de type IdentityResult.</param>
+    /// <param name="message">Paramètre message de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Join, Select.</remarks>
     private static void EnsureIdentitySuccess(
         IdentityResult result,
         string message)

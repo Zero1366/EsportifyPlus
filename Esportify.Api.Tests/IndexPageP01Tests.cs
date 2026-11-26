@@ -8,8 +8,13 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : IndexPageP01Tests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class IndexPageP01Tests
 {
+    /// <summary>Création : CreateContext (IndexPageP01Tests).</summary>
+    /// <returns>Résultat de type AppDbContext.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : UseInMemoryDatabase, NewGuid.</remarks>
     private static AppDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -21,6 +26,10 @@ public sealed class IndexPageP01Tests
 
     // Comme dans une requête anonyme réelle, IndexModel doit disposer
     // d'un HttpContext pour accéder à User.Identity.
+    /// <summary>Création : CreatePage (IndexPageP01Tests).</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <returns>Résultat de type IndexModel.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static IndexModel CreatePage(AppDbContext db)
     {
         return new IndexModel(db)
@@ -32,6 +41,12 @@ public sealed class IndexPageP01Tests
         };
     }
 
+    /// <summary>Création : CreateTournament (IndexPageP01Tests).</summary>
+    /// <param name="startDate">Paramètre startDate de type DateTime.</param>
+    /// <param name="isCompleted">Paramètre isCompleted de type bool.</param>
+    /// <param name="isSimulated">Paramètre isSimulated de type bool.</param>
+    /// <returns>Résultat de type Tournament.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static Tournament CreateTournament(
         DateTime startDate,
         bool isCompleted = false,
@@ -49,6 +64,8 @@ public sealed class IndexPageP01Tests
         };
     }
 
+    /// <summary>Scénario de test : AucunTournoiEligible NAfficheAucunTournoiEnCours.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, AddRange, CreateTournament, AddHours, SaveChangesAsync, CreatePage, OnGetAsync, Null.</remarks>
     [Fact]
     public async Task AucunTournoiEligible_NAfficheAucunTournoiEnCours()
     {
@@ -67,6 +84,8 @@ public sealed class IndexPageP01Tests
         Assert.Null(page.DernierTournoiEnCours);
     }
 
+    /// <summary>Scénario de test : UnTournoiEligible AfficheCeTournoi.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, CreateTournament, AddHours, Add, SaveChangesAsync, CreatePage, OnGetAsync, NotNull, Equal.</remarks>
     [Fact]
     public async Task UnTournoiEligible_AfficheCeTournoi()
     {
@@ -82,6 +101,8 @@ public sealed class IndexPageP01Tests
         Assert.Equal(tournoi.Id, page.DernierTournoiEnCours.Id);
     }
 
+    /// <summary>Scénario de test : PlusieursTournoisEligibles AfficheLePlusRecent.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, CreateTournament, AddHours, AddMinutes, AddRange, SaveChangesAsync, CreatePage, OnGetAsync, NotNull, Equal.</remarks>
     [Fact]
     public async Task PlusieursTournoisEligibles_AfficheLePlusRecent()
     {

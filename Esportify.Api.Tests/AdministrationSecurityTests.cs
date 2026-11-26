@@ -9,8 +9,12 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AdministrationSecurityTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class AdministrationSecurityTests
 {
+    /// <summary>Scénario de test : NouveauJoueur NePeutPasDevenirAdmin.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateScope, GetRequiredService, RoleExistsAsync, CreateAsync, True, CreateClient, GetAsync, EnsureSuccessStatusCode, Parse, ReadAsStringAsync, GetString, GetProperty, False.</remarks>
     [Fact]
     public async Task NouveauJoueur_NePeutPasDevenirAdmin()
     {

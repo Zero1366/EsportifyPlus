@@ -7,16 +7,26 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditFinalAdministrationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditFinalAdministrationTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditFinalAdministrationTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditFinalAdministrationTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Scénario de test : RechercheAdmin NInterpretePasCaracteresSpeciaux.</summary>
+    /// <param name="search">Paramètre search de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, EscapeDataString, GetAsync, Equal, Parse, ReadAsStringAsync, GetProperty, EnumerateArray, GetString, True, Contains.</remarks>
     [Theory]
     [InlineData("%")]
     [InlineData("_")]
@@ -50,6 +60,8 @@ public sealed class AuditFinalAdministrationTests
         }
     }
 
+    /// <summary>Scénario de test : RechercheAdmin RetrouveComptePrecis.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, EscapeDataString, GetAsync, Equal, Parse, ReadAsStringAsync, GetProperty, Contains, EnumerateArray, GetString.</remarks>
     [Fact]
     public async Task RechercheAdmin_RetrouveComptePrecis()
     {
@@ -73,6 +85,8 @@ public sealed class AuditFinalAdministrationTests
                 _fixture.Player1.Id);
     }
 
+    /// <summary>Scénario de test : DetailJoueur RetourneCompteEtIdentite.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal, Parse, ReadAsStringAsync, GetString, GetProperty.</remarks>
     [Fact]
     public async Task DetailJoueur_RetourneCompteEtIdentite()
     {
@@ -96,6 +110,8 @@ public sealed class AuditFinalAdministrationTests
             json.RootElement.GetProperty("email").GetString());
     }
 
+    /// <summary>Scénario de test : DetailJoueur CompteAdminNestPasUnJoueur.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Fact]
     public async Task DetailJoueur_CompteAdminNestPasUnJoueur()
     {
@@ -108,6 +124,8 @@ public sealed class AuditFinalAdministrationTests
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : ReactivationAdmin EstRefusee.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsync, Equal, CreateAsyncScope, GetRequiredService, True, AnyAsync, AsNoTracking.</remarks>
     [Fact]
     public async Task ReactivationAdmin_EstRefusee()
     {
@@ -127,6 +145,8 @@ public sealed class AuditFinalAdministrationTests
             .AnyAsync(user => user.Id == _fixture.Admin.Id));
     }
 
+    /// <summary>Scénario de test : SuppressionCompteProprietaire PreserveRessources.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, DeleteAsync, Equal, GetAsync, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task SuppressionCompteProprietaire_PreserveRessources()
     {

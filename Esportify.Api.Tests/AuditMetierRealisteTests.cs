@@ -10,16 +10,27 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuditMetierRealisteTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class AuditMetierRealisteTests :
     IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de AuditMetierRealisteTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public AuditMetierRealisteTests(TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Opération : ReadId (AuditMetierRealisteTests).</summary>
+    /// <param name="response">Paramètre response de type HttpResponseMessage.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ReadAsStringAsync, True, Parse, GetInt32, GetProperty.</remarks>
     private static async Task<int> ReadId(HttpResponseMessage response)
     {
         var json = await response.Content.ReadAsStringAsync();
@@ -29,6 +40,9 @@ public sealed class AuditMetierRealisteTests :
         return document.RootElement.GetProperty("id").GetInt32();
     }
 
+    /// <summary>Scénario de test : Visiteur RefuseSurLesApiPrivees.</summary>
+    /// <param name="route">Paramètre route de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : CreateClient, GetAsync, Contains.</remarks>
     [Theory]
     [InlineData("/api/admin/users")]
     [InlineData("/api/admin/users/paged")]
@@ -51,6 +65,9 @@ public sealed class AuditMetierRealisteTests :
         });
     }
 
+    /// <summary>Scénario de test : Player NePeutPasLireAdministration.</summary>
+    /// <param name="route">Paramètre route de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData("/api/admin/users")]
     [InlineData("/api/admin/users/paged")]
@@ -66,6 +83,9 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : Admin PeutConsulterLesListes.</summary>
+    /// <param name="route">Paramètre route de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData("/api/admin/users")]
     [InlineData("/api/admin/users/paged")]
@@ -82,6 +102,9 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : Player PeutConsulterLesListes.</summary>
+    /// <param name="route">Paramètre route de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData("/api/tournaments")]
     [InlineData("/api/community-events")]
@@ -99,6 +122,9 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : RessourceInexistante Retourne404.</summary>
+    /// <param name="route">Paramètre route de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData("/api/tournaments/2147483647")]
     [InlineData("/api/community-events/2147483647")]
@@ -118,6 +144,10 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : PaginationAdmin RejetteValeursInvalides.</summary>
+    /// <param name="page">Paramètre page de type int.</param>
+    /// <param name="pageSize">Paramètre pageSize de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData(0, 20)]
     [InlineData(-1, 20)]
@@ -135,6 +165,10 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : PaginationTournois RejetteValeursInvalides.</summary>
+    /// <param name="page">Paramètre page de type int.</param>
+    /// <param name="pageSize">Paramètre pageSize de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData(0, 20)]
     [InlineData(-1, 20)]
@@ -152,6 +186,8 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : Administration RetrouveSesComptesTemporaires.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal, ReadAsStringAsync, Contains.</remarks>
     [Fact]
     public async Task Administration_RetrouveSesComptesTemporaires()
     {
@@ -167,6 +203,9 @@ public sealed class AuditMetierRealisteTests :
         Assert.Contains(_fixture.Player1.Email, body);
     }
 
+    /// <summary>Scénario de test : Administration RefuseLesIdentifiantsInexistants.</summary>
+    /// <param name="route">Paramètre route de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Theory ; InlineData. Appels observés dans la syntaxe : LoginAsync, GetAsync, Equal.</remarks>
     [Theory]
     [InlineData("/api/admin/users/identifiant-inexistant")]
     [InlineData("/api/admin/players/compte-inexistant")]
@@ -181,6 +220,8 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : SuppressionArchive InterditeAuPlayer.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsJsonAsync, ToString, NewGuid, AddDays, ReadId, CreateAsyncScope, GetRequiredService, SingleAsync, Equal, SaveChangesAsync, DeleteAsync, Contains, AsNoTracking.</remarks>
     [Fact]
     public async Task SuppressionArchive_InterditeAuPlayer()
     {
@@ -275,6 +316,8 @@ public sealed class AuditMetierRealisteTests :
         }
     }
 
+    /// <summary>Scénario de test : CreationTournoi CsrfObligatoire.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, Remove, PostAsJsonAsync, AddDays, Equal.</remarks>
     [Fact]
     public async Task CreationTournoi_CsrfObligatoire()
     {
@@ -297,6 +340,8 @@ public sealed class AuditMetierRealisteTests :
         Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
     }
 
+    /// <summary>Scénario de test : Tournoi CreationLectureEtSuppression.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, CreateTournamentAsync, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, Equal, False, GetAsync, DeleteTournamentAsync, AnyAsync.</remarks>
     [Fact]
     public async Task Tournoi_CreationLectureEtSuppression()
     {
@@ -334,6 +379,8 @@ public sealed class AuditMetierRealisteTests :
         }
     }
 
+    /// <summary>Scénario de test : MatchAmical CycleDeVieEtParticipation.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsJsonAsync, ToString, NewGuid, AddDays, ReadId, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, Equal, True, AnyAsync, GetAsync.</remarks>
     [Fact]
     public async Task MatchAmical_CycleDeVieEtParticipation()
     {
@@ -419,6 +466,8 @@ public sealed class AuditMetierRealisteTests :
         }
     }
 
+    /// <summary>Scénario de test : EvenementCommunautaire CreationParticipationRetrait.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : LoginAsync, PostAsJsonAsync, ToString, NewGuid, AddDays, ReadId, CreateAsyncScope, GetRequiredService, SingleAsync, AsNoTracking, Equal, False, GetAsync, PostAsync.</remarks>
     [Fact]
     public async Task EvenementCommunautaire_CreationParticipationRetrait()
     {

@@ -5,8 +5,12 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : ProjectNotesTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class ProjectNotesTests
 {
+    /// <summary>Scénario de test : Admin Can Create Read And Delete Note.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, ToString, NewGuid, PostAsJsonAsync, Equal, ParseAsync, ReadAsStreamAsync, GetGuid, GetProperty, GetAsync, Contains, EnumerateArray, DeleteAsync.</remarks>
     [Fact]
     public async Task Admin_Can_Create_Read_And_Delete_Note()
     {

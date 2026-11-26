@@ -1,3 +1,7 @@
+/**
+ * @file Gère les interactions avec les événements communautaires et leur actualisation.
+ * ESPORTIFY-DOC-FICHIER
+ */
 "use strict";
 
 // =====================================
@@ -21,18 +25,30 @@ const eventStatusKey = "esportify-event-status";
 // 2. AFFICHAGE DES MESSAGES
 // =====================================
 
+/**
+ * Fonction showStatus. Appels directs relevés : aucun appel direct relevé. Branches if : 1. Retours explicites : 0.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function showStatus(message) {
     if (eventStatus) {
         eventStatus.textContent = message;
     }
 }
 
+/**
+ * Fonction errorMessage. Appels directs relevés : aucun appel direct relevé. Branches if : 0. Retours explicites : 1.
+ * @param {*} error Paramètre déclaré (type non inféré).
+ */
 function errorMessage(error) {
     return error instanceof Error
         ? error.message
         : "Une erreur est survenue.";
 }
 
+/**
+ * Fonction saveEventStatus. Appels directs relevés : sessionStorage.setItem. Branches if : 0. Retours explicites : 0.
+ * @param {*} message Paramètre déclaré (type non inféré).
+ */
 function saveEventStatus(message) {
     try {
         sessionStorage.setItem(eventStatusKey, message);
@@ -41,6 +57,9 @@ function saveEventStatus(message) {
     }
 }
 
+/**
+ * Fonction restoreEventStatus. Appels directs relevés : sessionStorage.getItem, showStatus, sessionStorage.removeItem. Branches if : 1. Retours explicites : 0.
+ */
 function restoreEventStatus() {
     try {
         const message = sessionStorage.getItem(eventStatusKey);
@@ -58,12 +77,20 @@ function restoreEventStatus() {
 // 3. SÉCURITÉ DES REQUÊTES
 // =====================================
 
+/**
+ * Fonction getToken. Appels directs relevés : form?.querySelector. Branches if : 0. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function getToken(form) {
     return form?.querySelector(
         "input[name='__RequestVerificationToken']"
     )?.value;
 }
 
+/**
+ * Fonction validateEndpoint. Appels directs relevés : endpoint.startsWith, url.pathname.startsWith. Branches if : 2. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ */
 function validateEndpoint(endpoint) {
     if (typeof endpoint !== "string" ||
         !endpoint.startsWith(eventApiRoot) ||
@@ -86,6 +113,13 @@ function validateEndpoint(endpoint) {
     return url.pathname + url.search;
 }
 
+/**
+ * Fonction asynchrone sendEventRequest. Appels directs relevés : method?.toUpperCase, ["GET", "POST", "PUT", "DELETE"].includes, JSON.stringify, fetch, validateEndpoint, response.json().catch, response.json. Branches if : 5. Retours explicites : 1.
+ * @param {*} endpoint Paramètre déclaré (type non inféré).
+ * @param {*} method Paramètre déclaré (type non inféré).
+ * @param {*} token Paramètre déclaré (type non inféré).
+ * @param {*} body Paramètre déclaré (type non inféré).
+ */
 async function sendEventRequest(endpoint, method, token, body) {
     const requestMethod = method?.toUpperCase();
 
@@ -145,6 +179,11 @@ async function sendEventRequest(endpoint, method, token, body) {
 // 4. VALIDATION DES DATES
 // =====================================
 
+/**
+ * Fonction normalizeDates. Appels directs relevés : Number.isNaN, date.getTime, dates.StartDate.getTime, Date.now, dates.StartDate.toISOString, dates.EndDate.toISOString. Branches if : 4. Retours explicites : 0.
+ * @param {*} values Paramètre déclaré (type non inféré).
+ * @param {*} isCreate Paramètre déclaré (type non inféré).
+ */
 function normalizeDates(values, isCreate = false) {
     const dates = {};
 
@@ -190,6 +229,10 @@ function normalizeDates(values, isCreate = false) {
 // 5. VALIDATION DES COLLECTES FICTIVES
 // =====================================
 
+/**
+ * Fonction normalizeDonationGoal. Appels directs relevés : Object.hasOwn, values.Category?.toLowerCase, Number, Number.isFinite, Math.abs, Math.round. Branches if : 4. Retours explicites : 2.
+ * @param {*} values Paramètre déclaré (type non inféré).
+ */
 function normalizeDonationGoal(values) {
     if (!Object.hasOwn(values, "DonationGoal")) {
         return;
@@ -231,6 +274,10 @@ function normalizeDonationGoal(values) {
 // 6. CONSTRUCTION DU JSON
 // =====================================
 
+/**
+ * Fonction buildBody. Appels directs relevés : Object.fromEntries, new FormData(form).entries, form.querySelector, form.dataset.method?.toUpperCase, Date.now, start.toISOString, new Date( start.getTime() + quickEventDurationMs ).toISOString, start.getTime, normalizeDates, normalizeDonationGoal. Branches if : 4. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 function buildBody(form) {
     const values = Object.fromEntries(
         new FormData(form).entries()
@@ -295,6 +342,11 @@ function buildBody(form) {
 // 7. CHAMPS DES ÉVÉNEMENTS CARITATIFS
 // =====================================
 
+/**
+ * Fonction updateCharityFields. Appels directs relevés : form.querySelector, causeWrapper?.querySelector, goalWrapper?.querySelector, select.value.toLowerCase. Branches if : 6. Retours explicites : 0.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ * @param {*} select Paramètre déclaré (type non inféré).
+ */
 function updateCharityFields(form, select) {
     const causeWrapper = form.querySelector(
         "[data-charity-cause-wrapper]"
@@ -348,6 +400,9 @@ function updateCharityFields(form, select) {
     }
 }
 
+/**
+ * Fonction initializeCategorySelects. Appels directs relevés : document.querySelectorAll( "select[data-event-kind]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeCategorySelects() {
     document.querySelectorAll(
         "select[data-event-kind]"
@@ -377,6 +432,10 @@ function initializeCategorySelects() {
 // 8. CRÉATION ET MODIFICATION
 // =====================================
 
+/**
+ * Fonction asynchrone submitEventForm. Appels directs relevés : form.querySelector, form.reportValidity, showStatus, buildBody, sendEventRequest, getToken, saveEventStatus, window.location.reload, errorMessage. Branches if : 2. Retours explicites : 2.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 async function submitEventForm(form) {
     const button = form.querySelector(
         "button[type='submit']"
@@ -421,6 +480,9 @@ async function submitEventForm(form) {
 // 7 bis. CRÉATION RAPIDE (FORMULAIRES POST UNIQUEMENT)
 // =====================================
 
+/**
+ * Fonction initializeQuickEventForms. Appels directs relevés : document.querySelectorAll( "form[data-event-form][data-method='POST']" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeQuickEventForms() {
     document.querySelectorAll(
         "form[data-event-form][data-method='POST']"
@@ -501,6 +563,9 @@ function initializeQuickEventForms() {
     });
 }
 
+/**
+ * Fonction initializeEventForms. Appels directs relevés : document.querySelectorAll( "form[data-event-form]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeEventForms() {
     document.querySelectorAll(
         "form[data-event-form]"
@@ -516,6 +581,11 @@ function initializeEventForms() {
 // 9. BOUTONS DE PARTICIPATION
 // =====================================
 
+/**
+ * Fonction updateParticipationButtons. Appels directs relevés : card.querySelector. Branches if : 2. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} joined Paramètre déclaré (type non inféré).
+ */
 function updateParticipationButtons(card, joined) {
     const join = card.querySelector(
         "form[data-method='POST'][data-event-participation]"
@@ -538,6 +608,12 @@ function updateParticipationButtons(card, joined) {
 // 10. ACTUALISATION DES INSCRIPTIONS
 // =====================================
 
+/**
+ * Fonction asynchrone updateParticipationCount. Appels directs relevés : card.querySelector, sendEventRequest, Number, Number.isSafeInteger, String. Branches if : 3. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} statusOutput Paramètre déclaré (type non inféré).
+ */
 async function updateParticipationCount(
     form,
     card,
@@ -585,6 +661,10 @@ async function updateParticipationCount(
 // 11. INSCRIPTION ET DÉSINSCRIPTION
 // =====================================
 
+/**
+ * Fonction asynchrone submitParticipationForm. Appels directs relevés : form.querySelector, form.closest, card.querySelector, sendEventRequest, getToken, updateParticipationButtons, updateParticipationCount, errorMessage. Branches if : 6. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ */
 async function submitParticipationForm(form) {
     const button = form.querySelector(
         "button[type='submit']"
@@ -647,6 +727,9 @@ async function submitParticipationForm(form) {
     }
 }
 
+/**
+ * Fonction initializeParticipationForms. Appels directs relevés : document.querySelectorAll( "form[data-event-participation]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeParticipationForms() {
     document.querySelectorAll(
         "form[data-event-participation]"
@@ -662,6 +745,10 @@ function initializeParticipationForms() {
 // 12. SUPPRESSION DES ÉVÉNEMENTS
 // =====================================
 
+/**
+ * Fonction asynchrone deleteEvent. Appels directs relevés : button.closest, card?.querySelector("h4")?.textContent?.trim, card?.querySelector, window.confirm, showStatus, sendEventRequest, getToken, saveEventStatus, window.location.reload, errorMessage. Branches if : 3. Retours explicites : 3.
+ * @param {*} button Paramètre déclaré (type non inféré).
+ */
 async function deleteEvent(button) {
     if (button.disabled) {
         return;
@@ -708,6 +795,9 @@ async function deleteEvent(button) {
     }
 }
 
+/**
+ * Fonction initializeEventDeleteButtons. Appels directs relevés : document.querySelectorAll( "button[data-event-delete]" ).forEach, document.querySelectorAll. Branches if : 0. Retours explicites : 0.
+ */
 function initializeEventDeleteButtons() {
     document.querySelectorAll(
         "button[data-event-delete]"
@@ -722,6 +812,12 @@ function initializeEventDeleteButtons() {
 // 13. ACTUALISATION DES COMPTEURS
 // =====================================
 
+/**
+ * Fonction updateText. Appels directs relevés : card.querySelector, String. Branches if : 1. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} selector Paramètre déclaré (type non inféré).
+ * @param {*} value Paramètre déclaré (type non inféré).
+ */
 function updateText(card, selector, value) {
     const element = card.querySelector(selector);
 
@@ -730,6 +826,11 @@ function updateText(card, selector, value) {
     }
 }
 
+/**
+ * Fonction updateEventCounters. Appels directs relevés : updateText. Branches if : 0. Retours explicites : 0.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} eventItem Paramètre déclaré (type non inféré).
+ */
 function updateEventCounters(card, eventItem) {
     const counters = [
         ["[data-event-registration-count]", eventItem.participantCount],
@@ -749,6 +850,11 @@ function updateEventCounters(card, eventItem) {
 // 14. PROGRESSION DES COLLECTES FICTIVES
 // =====================================
 
+/**
+ * Fonction updateDonationProgress. Appels directs relevés : card.querySelector, Number, Number.isFinite, Math.max, Math.min. Branches if : 2. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} eventItem Paramètre déclaré (type non inféré).
+ */
 function updateDonationProgress(card, eventItem) {
     const progress = card.querySelector(
         "[data-event-progress]"
@@ -778,6 +884,11 @@ function updateDonationProgress(card, eventItem) {
 // 15. ÉTAT ET VERROUILLAGE
 // =====================================
 
+/**
+ * Fonction updateEventStatus. Appels directs relevés : card.querySelector, new Date(eventItem.startDate).getTime, new Date(eventItem.endDate).getTime, Number.isFinite, String, Date.now, new Date( startTime - managementDelay ).toISOString. Branches if : 8. Retours explicites : 1.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} eventItem Paramètre déclaré (type non inféré).
+ */
 function updateEventStatus(card, eventItem) {
     const status = card.querySelector("[data-event-status]");
     const participationControls = card.querySelector(
@@ -837,6 +948,11 @@ function updateEventStatus(card, eventItem) {
     }
 }
 
+/**
+ * Fonction updateLocalParticipationLock. Appels directs relevés : card.querySelector, card.querySelectorAll, Date.parse. Branches if : 2. Retours explicites : 1.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ * @param {*} now Paramètre déclaré (type non inféré).
+ */
 function updateLocalParticipationLock(card, now) {
     const controls = card.querySelector("[data-event-participation-controls]");
     if (!controls) {
@@ -856,6 +972,9 @@ function updateLocalParticipationLock(card, now) {
 }
 
 // Réévaluer les délais chaque seconde, sans requête API.
+/**
+ * Fonction updateLocalEventLocks. Appels directs relevés : Date.now, document.querySelectorAll, updateLocalParticipationLock, Date.parse, Number.isFinite, card.querySelector. Branches if : 3. Retours explicites : 1.
+ */
 function updateLocalEventLocks() {
     if (document.hidden) {
         return;
@@ -880,6 +999,10 @@ function updateLocalEventLocks() {
 // 18. ACTUALISATION D'UNE CARTE
 // =====================================
 
+/**
+ * Fonction removeUnavailableEventCard. Appels directs relevés : card.remove, cardsContainer.querySelector, document.createElement, cardsContainer.replaceWith. Branches if : 1. Retours explicites : 1.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function removeUnavailableEventCard(card) {
     const cardsContainer = card.parentElement;
 
@@ -899,6 +1022,10 @@ function removeUnavailableEventCard(card) {
     cardsContainer.replaceWith(emptyState);
 }
 
+/**
+ * Fonction asynchrone refreshEventCard. Appels directs relevés : /^\d+$/.test, sendEventRequest, encodeURIComponent, removeUnavailableEventCard, new Date(eventItem.endDate).getTime, Number.isFinite, Date.now, card.closest, window.location.reload, updateEventCounters, updateDonationProgress, updateEventStatus. Branches if : 4. Retours explicites : 2.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 async function refreshEventCard(card) {
     const id = card.dataset.eventId;
 
@@ -960,11 +1087,21 @@ async function refreshEventCard(card) {
 let isRefreshing = false;
 let refreshErrorShown = false;
 
+/**
+ * Fonction canRefreshEventCard. Appels directs relevés : card.closest. Branches if : 0. Retours explicites : 1.
+ * @param {*} card Paramètre déclaré (type non inféré).
+ */
 function canRefreshEventCard(card) {
     return card.isConnected &&
         !card.closest("[hidden]");
 }
 
+/**
+ * Fonction asynchrone refreshEventBatches. Appels directs relevés : cards .slice(index, index + eventRefreshBatchSize) .filter, cards .slice, Promise.allSettled, batch.map, results.push, refreshEventBatches. Branches if : 1. Retours explicites : 2.
+ * @param {*} cards Paramètre déclaré (type non inféré).
+ * @param {*} index Paramètre déclaré (type non inféré).
+ * @param {*} results Paramètre déclaré (type non inféré).
+ */
 async function refreshEventBatches(cards, index = 0, results = []) {
     if (document.hidden || index >= cards.length) {
         return results;
@@ -987,6 +1124,9 @@ async function refreshEventBatches(cards, index = 0, results = []) {
     );
 }
 
+/**
+ * Fonction asynchrone refreshEvents. Appels directs relevés : [...document.querySelectorAll("[data-event-card]")] .filter, document.querySelectorAll, refreshEventBatches, results.some, showStatus. Branches if : 4. Retours explicites : 2.
+ */
 async function refreshEvents() {
     if (isRefreshing || document.hidden) {
         return;
@@ -1032,6 +1172,10 @@ async function refreshEvents() {
 const eventCategoryKey = "esportify-event-category";
 const eventCategories = new Set(["official", "community", "finished"]);
 
+/**
+ * Fonction saveEventCategory. Appels directs relevés : sessionStorage.setItem. Branches if : 0. Retours explicites : 0.
+ * @param {*} category Paramètre déclaré (type non inféré).
+ */
 function saveEventCategory(category) {
     try {
         sessionStorage.setItem(eventCategoryKey, category);
@@ -1040,6 +1184,10 @@ function saveEventCategory(category) {
     }
 }
 
+/**
+ * Fonction readEventCategory. Appels directs relevés : sessionStorage.getItem, eventCategories.has. Branches if : 2. Retours explicites : 2.
+ * @param {*} serverFilter Paramètre déclaré (type non inféré).
+ */
 function readEventCategory(serverFilter) {
     let category = "official";
     try {
@@ -1058,6 +1206,11 @@ function readEventCategory(serverFilter) {
     return category;
 }
 
+/**
+ * Fonction updateEventTabButtons. Appels directs relevés : button.classList.toggle, button.setAttribute, String. Branches if : 0. Retours explicites : 0.
+ * @param {*} buttons Paramètre déclaré (type non inféré).
+ * @param {*} category Paramètre déclaré (type non inféré).
+ */
 function updateEventTabButtons(buttons, category) {
     for (const button of buttons) {
         const selected = button.dataset.eventTab === category;
@@ -1067,6 +1220,11 @@ function updateEventTabButtons(buttons, category) {
     }
 }
 
+/**
+ * Fonction setEventPanelVisible. Appels directs relevés : aucun appel direct relevé. Branches if : 1. Retours explicites : 1.
+ * @param {*} panel Paramètre déclaré (type non inféré).
+ * @param {*} visible Paramètre déclaré (type non inféré).
+ */
 function setEventPanelVisible(panel, visible) {
     if (!panel) {
         return;
@@ -1075,6 +1233,11 @@ function setEventPanelVisible(panel, visible) {
     panel.style.display = visible ? "" : "none";
 }
 
+/**
+ * Fonction displayEventCards. Appels directs relevés : panel.querySelectorAll, panel.querySelector. Branches if : 3. Retours explicites : 1.
+ * @param {*} panel Paramètre déclaré (type non inféré).
+ * @param {*} category Paramètre déclaré (type non inféré).
+ */
 function displayEventCards(panel, category) {
     if (!panel) {
         return;
@@ -1097,6 +1260,12 @@ function displayEventCards(panel, category) {
     }
 }
 
+/**
+ * Fonction displayEventList. Appels directs relevés : setEventPanelVisible, currentPanel.querySelector, displayEventCards. Branches if : 2. Retours explicites : 0.
+ * @param {*} currentPanel Paramètre déclaré (type non inféré).
+ * @param {*} finishedPanel Paramètre déclaré (type non inféré).
+ * @param {*} category Paramètre déclaré (type non inféré).
+ */
 function displayEventList(currentPanel, finishedPanel, category) {
     const isFinished = category === "finished";
     setEventPanelVisible(currentPanel, !isFinished);
@@ -1114,6 +1283,11 @@ function displayEventList(currentPanel, finishedPanel, category) {
     displayEventCards(isFinished ? finishedPanel : currentPanel, category);
 }
 
+/**
+ * Fonction showEventCreationForm. Appels directs relevés : form.style.removeProperty, form.style.setProperty. Branches if : 1. Retours explicites : 1.
+ * @param {*} form Paramètre déclaré (type non inféré).
+ * @param {*} category Paramètre déclaré (type non inféré).
+ */
 function showEventCreationForm(form, category) {
     const visible = form.dataset.eventCreateKind === category;
     form.hidden = !visible;
@@ -1125,6 +1299,11 @@ function showEventCreationForm(form, category) {
     return visible;
 }
 
+/**
+ * Fonction displayEventCreation. Appels directs relevés : createPanel.querySelectorAll, showEventCreationForm, setEventPanelVisible, createPanel.querySelector. Branches if : 3. Retours explicites : 1.
+ * @param {*} createPanel Paramètre déclaré (type non inféré).
+ * @param {*} category Paramètre déclaré (type non inféré).
+ */
 function displayEventCreation(createPanel, category) {
     if (!createPanel) {
         return;
@@ -1150,6 +1329,9 @@ function displayEventCreation(createPanel, category) {
     }
 }
 
+/**
+ * Fonction initializeEventCategories. Appels directs relevés : document.querySelector, navigation.querySelectorAll, navigation.querySelector, buttons.forEach, displayCategory, eventCategories.has, readEventCategory. Branches if : 1. Retours explicites : 1.
+ */
 function initializeEventCategories() {
     const navigation = document.querySelector("[data-event-navigation]");
     if (!navigation) {
@@ -1169,6 +1351,10 @@ function initializeEventCategories() {
     const serverPaged = navigation.dataset.serverPaged === "true";
     const activeTab = navigation.dataset.activeTab;
 
+    /**
+     * Fonction displayCategory. Appels directs relevés : eventCategories.has, saveEventCategory, url.searchParams.set, new URL(window.location.href).searchParams.get, window.location.assign, updateEventTabButtons, displayEventList, displayEventCreation. Branches if : 4. Retours explicites : 3.
+     * @param {*} category Paramètre déclaré (type non inféré).
+     */
     function displayCategory(category) {
         if (!eventCategories.has(category)) {
             return;

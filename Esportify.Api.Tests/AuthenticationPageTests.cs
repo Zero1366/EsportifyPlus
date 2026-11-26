@@ -8,8 +8,12 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : AuthenticationPageTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class AuthenticationPageTests
 {
+    /// <summary>Scénario de test : AdministrationAnonymeEstRedirigeeVersLaPageConnexion.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateClient, GetAsync, Equal, NotNull, Contains.</remarks>
     [Fact]
     public async Task AdministrationAnonymeEstRedirigeeVersLaPageConnexion()
     {
@@ -25,6 +29,8 @@ public class AuthenticationPageTests
         Assert.Contains("ReturnUrl=", response.Headers.Location.Query);
     }
 
+    /// <summary>Scénario de test : PlayerEstRedirigeVersUnePageAccesRefuseExistante.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, GetAsync, Equal, NotNull, Contains, ReadAsStringAsync.</remarks>
     [Fact]
     public async Task PlayerEstRedirigeVersUnePageAccesRefuseExistante()
     {
@@ -43,6 +49,8 @@ public class AuthenticationPageTests
         Assert.Contains("Accès refusé", await deniedPage.Content.ReadAsStringAsync());
     }
 
+    /// <summary>Scénario de test : DeconnexionEstUnPostProtegeEtEffaceLaSession.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateClient, NewGuid, CreateUserAsync, GetStringAsync, GetAntiforgeryToken, PostAsync, LoginForm, Equal, Contains, GetAsync, DoesNotContain, DeleteUserAsync.</remarks>
     [Fact]
     public async Task DeconnexionEstUnPostProtegeEtEffaceLaSession()
     {
@@ -96,6 +104,8 @@ public class AuthenticationPageTests
         }
     }
 
+    /// <summary>Scénario de test : AncienCompteEstActivePuisVerrouilleApresCinqEchecs.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateClient, NewGuid, CreateUserAsync, GetStringAsync, GetAntiforgeryToken, PostAsync, LoginForm, Equal, ReloadUserAsync, True, ReadAsStringAsync, Match, Trim.</remarks>
     [Fact]
     public async Task AncienCompteEstActivePuisVerrouilleApresCinqEchecs()
     {
@@ -155,6 +165,10 @@ public class AuthenticationPageTests
         }
     }
 
+    /// <summary>Création : CreateClient (AuthenticationPageTests).</summary>
+    /// <param name="factory">Paramètre factory de type EsportifyWebApplicationFactory.</param>
+    /// <returns>Résultat de type HttpClient.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateClient.</remarks>
     private static HttpClient CreateClient(EsportifyWebApplicationFactory factory)
     {
         return factory.CreateClient(new WebApplicationFactoryClientOptions
@@ -165,6 +179,14 @@ public class AuthenticationPageTests
         });
     }
 
+    /// <summary>Création : CreateUserAsync (AuthenticationPageTests).</summary>
+    /// <param name="factory">Paramètre factory de type EsportifyWebApplicationFactory.</param>
+    /// <param name="email">Paramètre email de type string.</param>
+    /// <param name="password">Paramètre password de type string.</param>
+    /// <param name="displayName">Paramètre displayName de type string.</param>
+    /// <param name="lockoutEnabled">Paramètre lockoutEnabled de type bool.</param>
+    /// <returns>Résultat de type Task&lt;string&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, CreateAsync, True, Join, Select.</remarks>
     private static async Task<string> CreateUserAsync(
         EsportifyWebApplicationFactory factory,
         string email,
@@ -189,6 +211,10 @@ public class AuthenticationPageTests
         return user.Id;
     }
 
+    /// <summary>Suppression : DeleteUserAsync (AuthenticationPageTests).</summary>
+    /// <param name="factory">Paramètre factory de type EsportifyWebApplicationFactory.</param>
+    /// <param name="userId">Identifiant du compte utilisateur.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindByIdAsync, DeleteAsync, True, Join, Select.</remarks>
     private static async Task DeleteUserAsync(
         EsportifyWebApplicationFactory factory, string userId)
     {
@@ -205,6 +231,10 @@ public class AuthenticationPageTests
             string.Join(", ", deletion.Errors.Select(error => error.Code)));
     }
 
+    /// <summary>Consultation : GetAntiforgeryToken (AuthenticationPageTests).</summary>
+    /// <param name="html">Paramètre html de type string.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Match, True, HtmlDecode.</remarks>
     private static string GetAntiforgeryToken(string html)
     {
         var match = Regex.Match(
@@ -215,6 +245,12 @@ public class AuthenticationPageTests
         return WebUtility.HtmlDecode(match.Groups[1].Value);
     }
 
+    /// <summary>Opération : LoginForm (AuthenticationPageTests).</summary>
+    /// <param name="email">Paramètre email de type string.</param>
+    /// <param name="password">Paramètre password de type string.</param>
+    /// <param name="token">Paramètre token de type string.</param>
+    /// <returns>Résultat de type FormUrlEncodedContent.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static FormUrlEncodedContent LoginForm(
         string email, string password, string token)
     {
@@ -226,6 +262,11 @@ public class AuthenticationPageTests
         });
     }
 
+    /// <summary>Opération : ReloadUserAsync (AuthenticationPageTests).</summary>
+    /// <param name="factory">Paramètre factory de type EsportifyWebApplicationFactory.</param>
+    /// <param name="userId">Identifiant du compte utilisateur.</param>
+    /// <returns>Résultat de type Task&lt;AppUser&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindByIdAsync.</remarks>
     private static async Task<AppUser> ReloadUserAsync(
         EsportifyWebApplicationFactory factory, string userId)
     {

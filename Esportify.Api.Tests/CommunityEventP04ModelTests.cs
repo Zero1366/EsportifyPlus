@@ -13,6 +13,9 @@ namespace Esportify.Api.Tests;
 /// </summary>
 public sealed class CommunityEventP04ModelTests
 {
+    /// <summary>Création : CreateContext (CommunityEventP04ModelTests).</summary>
+    /// <returns>Résultat de type AppDbContext.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : UseInMemoryDatabase, NewGuid.</remarks>
     private static AppDbContext CreateContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -25,6 +28,9 @@ public sealed class CommunityEventP04ModelTests
     // Modèle de conception EF Core : conserve les contraintes SQL.
     // Aucune connexion PostgreSQL n'est ouverte.
     // L'hôte et la base sont volontairement fictifs.
+    /// <summary>Création : CreateRelationalMetadataContext (CommunityEventP04ModelTests).</summary>
+    /// <returns>Résultat de type AppDbContext.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : UseNpgsql.</remarks>
     private static AppDbContext CreateRelationalMetadataContext()
     {
         var options = new DbContextOptionsBuilder<AppDbContext>()
@@ -34,6 +40,8 @@ public sealed class CommunityEventP04ModelTests
         return new AppDbContext(options);
     }
 
+    /// <summary>Scénario de test : ActivitySequenceIsUniquePerEvent.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, FindEntityType, NotNull, Contains, GetIndexes, SequenceEqual, Select, nameof.</remarks>
     [Fact]
     public void ActivitySequenceIsUniquePerEvent()
     {
@@ -51,6 +59,8 @@ public sealed class CommunityEventP04ModelTests
                 }));
     }
 
+    /// <summary>Scénario de test : DeletingEventCascadesToActivities.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, FindEntityType, NotNull, Contains, GetForeignKeys, Single, nameof.</remarks>
     [Fact]
     public void DeletingEventCascadesToActivities()
     {
@@ -65,6 +75,8 @@ public sealed class CommunityEventP04ModelTests
             foreignKey.DeleteBehavior == DeleteBehavior.Cascade);
     }
 
+    /// <summary>Scénario de test : DeletingEventCascadesToRegistrations.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateContext, FindEntityType, NotNull, Contains, GetForeignKeys, Single, nameof.</remarks>
     [Fact]
     public void DeletingEventCascadesToRegistrations()
     {
@@ -79,6 +91,8 @@ public sealed class CommunityEventP04ModelTests
             foreignKey.DeleteBehavior == DeleteBehavior.Cascade);
     }
 
+    /// <summary>Scénario de test : CompletionMustMatchCompletedAt.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateRelationalMetadataContext, FindEntityType, GetService, NotNull, SingleOrDefault, GetCheckConstraints, Contains.</remarks>
     [Fact]
     public void CompletionMustMatchCompletedAt()
     {
@@ -97,6 +111,8 @@ public sealed class CommunityEventP04ModelTests
         Assert.Contains("IS NULL", constraint.Sql);
     }
 
+    /// <summary>Scénario de test : EventEndDateMustFollowStartDate.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateRelationalMetadataContext, FindEntityType, GetService, NotNull, SingleOrDefault, GetCheckConstraints, Contains.</remarks>
     [Fact]
     public void EventEndDateMustFollowStartDate()
     {

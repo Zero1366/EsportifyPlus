@@ -11,38 +11,66 @@ using Npgsql;
 
 namespace Esportify.Api.Controllers;
 
+/// <summary>Expose les opérations de gestion et consultation des tournois.</summary>
+/// <remarks>Attributs déclarés : ApiController ; Route("api/tournaments"). Types de base ou interfaces : ControllerBase.</remarks>
 [ApiController]
 [Route("api/tournaments")]
 public class TournamentsController : ControllerBase
 {
+    /// <summary>Constante AdminRole de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string AdminRole = "Admin";
+    /// <summary>Constante TournamentRoles de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string TournamentRoles = AdminRole + ",Player";
 
+    /// <summary>Constante DefaultPageSize de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 50.</remarks>
     private const int DefaultPageSize = 50;
+    /// <summary>Constante MaximumPageSize de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 100.</remarks>
     private const int MaximumPageSize = 100;
 
     // Création classique : maintien du délai historique de cinq minutes.
+    /// <summary>Champ CreationLockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan CreationLockWindow =
         TimeSpan.FromMinutes(5);
 
     // Modification d'un tournoi classique : délai distinct des inscriptions.
+    /// <summary>Champ NormalUpdateLockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan NormalUpdateLockWindow =
         TimeSpan.FromMinutes(3);
 
     // La démonstration rapide dispose d'une préparation avant simulation.
+    /// <summary>Champ QuickPreparationDuration de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan QuickPreparationDuration =
         TimeSpan.FromMinutes(5);
 
+    /// <summary>Champ QuickUpdateLockWindow de type TimeSpan.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static readonly TimeSpan QuickUpdateLockWindow =
         TimeSpan.FromMinutes(1);
 
+    /// <summary>Champ _db de type AppDbContext.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly AppDbContext _db;
 
+    /// <summary>Initialise une instance de TournamentsController avec les dépendances indiquées par la signature.</summary>
+    /// <param name="db">Contexte de données AppDbContext.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public TournamentsController(AppDbContext db)
     {
         _db = db;
     }
 
+    /// <summary>Création : Create (TournamentsController).</summary>
+    /// <param name="request">Données de la requête (CreateTournamentRequest?).</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpPost ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : InvalidTournamentRequest, ValidateTournamentFields, GetValueOrDefault, Add, BadRequest, GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, IsInRole, Forbid, SaveChangesAsync, CreatedAtAction, nameof.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -129,6 +157,11 @@ public class TournamentsController : ControllerBase
             });
     }
 
+    /// <summary>Création : CreateImmediateDemo (TournamentsController).</summary>
+    /// <param name="simulation">Paramètre simulation de type TournamentSimulationService.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = AdminRole) ; HttpPost("demo-immediate") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, Add, SaveChangesAsync, CompleteTournamentAsync, StatusCode, CreatedAtAction, nameof.</remarks>
     [Authorize(Roles = AdminRole)]
     [HttpPost("demo-immediate")]
     [ValidateAntiForgeryToken]
@@ -200,6 +233,10 @@ public class TournamentsController : ControllerBase
 
     // Pour une démonstration rapide, StartDate reste l'heure de fin.
     // QuickStartDate définit le véritable lancement de la simulation.
+    /// <summary>Création : CreateQuickDemo (TournamentsController).</summary>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = AdminRole) ; HttpPost("demo-quick") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, Add, SaveChangesAsync, CreatedAtAction, nameof.</remarks>
     [Authorize(Roles = AdminRole)]
     [HttpPost("demo-quick")]
     [ValidateAntiForgeryToken]
@@ -255,6 +292,12 @@ public class TournamentsController : ControllerBase
             });
     }
 
+    /// <summary>Consultation : GetAll (TournamentsController).</summary>
+    /// <param name="page">Paramètre page de type int?.</param>
+    /// <param name="pageSize">Paramètre pageSize de type int?.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpGet. Appels observés dans la syntaxe : GetCurrentUserId, IsInRole, ThenBy, OrderBy, Where, AsNoTracking, BadRequest, Take, Skip, ToListAsync, Select, Ok.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpGet]
     public async Task<IActionResult> GetAll(
@@ -335,6 +378,11 @@ public class TournamentsController : ControllerBase
         return Ok(tournaments);
     }
 
+    /// <summary>Consultation : GetById (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpGet("{id:int}"). Appels observés dans la syntaxe : GetCurrentUserId, IsInRole, FirstOrDefaultAsync, Select, Where, AsNoTracking, TournamentNotFound, Ok.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(
@@ -381,6 +429,12 @@ public class TournamentsController : ControllerBase
         return Ok(tournament);
     }
 
+    /// <summary>Modification : Update (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="request">Données de la requête (UpdateTournamentRequest?).</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpPut("{id:int}") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, InvalidTournamentRequest, ValidateTournamentFields, GetValueOrDefault, BeginTransactionAsync, FindLockedTournamentAsync, TournamentNotFound, CanManage, IsInRole, Forbid, GetUpdateConflict, Conflict.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpPut("{id:int}")]
     [ValidateAntiForgeryToken]
@@ -536,6 +590,12 @@ public class TournamentsController : ControllerBase
 
     // Changement de visibilité indépendant des dates de modification.
     // Le tournoi reste en base, y compris lorsqu'il est archivé.
+    /// <summary>Opération : SetVisibility (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="request">Données de la requête (TournamentVisibilityRequest?).</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpPut("{id:int}/visibility") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : BadRequest, GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, BeginTransactionAsync, FindLockedTournamentAsync, TournamentNotFound, CanControlVisibilityOrDelete, IsInRole, Forbid, SaveChangesAsync, CommitAsync, Ok.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpPut("{id:int}/visibility")]
     [ValidateAntiForgeryToken]
@@ -582,6 +642,12 @@ public class TournamentsController : ControllerBase
     }
 
     // Suppression des tournois non archivés : règles de délai conservées.
+    /// <summary>Suppression : Delete (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="deletionQuota">Paramètre deletionQuota de type DeletionQuotaService.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpDelete("{id:int}") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : DeleteCoreAsync.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpDelete("{id:int}")]
     [ValidateAntiForgeryToken]
@@ -595,6 +661,12 @@ public class TournamentsController : ControllerBase
 
     // Suppression explicite des archives : sans délai pour l'Admin,
     // trois suppressions réussies par minute pour le Player propriétaire.
+    /// <summary>Suppression : DeleteArchived (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="deletionQuota">Paramètre deletionQuota de type DeletionQuotaService.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpDelete("{id:int}/archive") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : DeleteCoreAsync.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpDelete("{id:int}/archive")]
     [ValidateAntiForgeryToken]
@@ -606,6 +678,13 @@ public class TournamentsController : ControllerBase
         return DeleteCoreAsync(id, archived: true, deletionQuota, cancellationToken);
     }
 
+    /// <summary>Suppression : DeleteCoreAsync (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="archived">Paramètre archived de type bool.</param>
+    /// <param name="deletionQuota">Paramètre deletionQuota de type DeletionQuotaService.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, IsInRole, AcquireAsync, BeginTransactionAsync, FindLockedTournamentAsync, TournamentNotFound, CanControlVisibilityOrDelete, Forbid, Conflict, GetDeleteConflict, AnyAsync, TryGetRetryAfter.</remarks>
     private async Task<IActionResult> DeleteCoreAsync(
         int id,
         bool archived,
@@ -705,6 +784,12 @@ public class TournamentsController : ControllerBase
         return NoContent();
     }
 
+    /// <summary>Contrôle : CanControlVisibilityOrDelete (TournamentsController).</summary>
+    /// <param name="tournament">Paramètre tournament de type Tournament.</param>
+    /// <param name="userId">Identifiant du compte utilisateur.</param>
+    /// <param name="isAdmin">Paramètre isAdmin de type bool.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Equals.</remarks>
     private static bool CanControlVisibilityOrDelete(
         Tournament tournament, string userId, bool isAdmin)
     {
@@ -712,14 +797,24 @@ public class TournamentsController : ControllerBase
             tournament.AdminId, userId, StringComparison.Ordinal);
     }
 
+    /// <summary>Composant C# TournamentVisibilityRequest.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public sealed class TournamentVisibilityRequest
     {
+        /// <summary>Propriété IsVisible de type bool?.</summary>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get, set.</remarks>
         public bool? IsVisible { get; set; }
     }
 
     // Les tournois simulés utilisent le service automatique.
     // Les compétitions classiques conservent cette route.
 
+    /// <summary>Opération : Complete (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="request">Données de la requête (CompleteTournamentRequest?).</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Authorize(Roles = TournamentRoles) ; HttpPost("{id:int}/complete") ; ValidateAntiForgeryToken. Appels observés dans la syntaxe : GetCurrentUserId, IsNullOrWhiteSpace, Unauthorized, BadRequest, ValidateCompletionData, BeginTransactionAsync, FindLockedTournamentAsync, TournamentNotFound, CanManage, IsInRole, Forbid, GetCompletionError, Conflict, SaveChangesAsync.</remarks>
     [Authorize(Roles = TournamentRoles)]
     [HttpPost("{id:int}/complete")]
     [ValidateAntiForgeryToken]
@@ -832,6 +927,13 @@ public class TournamentsController : ControllerBase
         });
     }
 
+    /// <summary>Validation : ValidateCompletionData (TournamentsController).</summary>
+    /// <param name="request">Données de la requête (CompleteTournamentRequest).</param>
+    /// <param name="teamOneName">Paramètre teamOneName de type string?.</param>
+    /// <param name="teamTwoName">Paramètre teamTwoName de type string?.</param>
+    /// <param name="mvpPlayerName">Paramètre mvpPlayerName de type string?.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ValidateTeamNames, ValidateTeamScores, ValidateMatchStatistics.</remarks>
     private static string? ValidateCompletionData(
         CompleteTournamentRequest request,
         string? teamOneName,
@@ -843,6 +945,11 @@ public class TournamentsController : ControllerBase
             ?? ValidateMatchStatistics(request, mvpPlayerName);
     }
 
+    /// <summary>Validation : ValidateTeamNames (TournamentsController).</summary>
+    /// <param name="teamOneName">Paramètre teamOneName de type string?.</param>
+    /// <param name="teamTwoName">Paramètre teamTwoName de type string?.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace, Equals.</remarks>
     private static string? ValidateTeamNames(
         string? teamOneName,
         string? teamTwoName)
@@ -868,6 +975,10 @@ public class TournamentsController : ControllerBase
         return null;
     }
 
+    /// <summary>Validation : ValidateTeamScores (TournamentsController).</summary>
+    /// <param name="request">Données de la requête (CompleteTournamentRequest).</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static string? ValidateTeamScores(
         CompleteTournamentRequest request)
     {
@@ -884,6 +995,11 @@ public class TournamentsController : ControllerBase
         return null;
     }
 
+    /// <summary>Validation : ValidateMatchStatistics (TournamentsController).</summary>
+    /// <param name="request">Données de la requête (CompleteTournamentRequest).</param>
+    /// <param name="mvpPlayerName">Paramètre mvpPlayerName de type string?.</param>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static string? ValidateMatchStatistics(
         CompleteTournamentRequest request,
         string? mvpPlayerName)
@@ -918,6 +1034,13 @@ public class TournamentsController : ControllerBase
         return null;
     }
 
+    /// <summary>Validation : ValidateTournamentFields (TournamentsController).</summary>
+    /// <param name="name">Paramètre name de type string?.</param>
+    /// <param name="description">Paramètre description de type string?.</param>
+    /// <param name="maxPlayers">Paramètre maxPlayers de type int.</param>
+    /// <param name="startDate">Paramètre startDate de type DateTime?.</param>
+    /// <returns>Résultat de type IActionResult?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsValidTournamentText, InvalidTournamentRequest, IsValidCapacity, InvalidCapacity, InvalidDate.</remarks>
     private IActionResult? ValidateTournamentFields(
         string? name,
         string? description,
@@ -943,6 +1066,11 @@ public class TournamentsController : ControllerBase
         return null;
     }
 
+    /// <summary>Contrôle : IsValidTournamentText (TournamentsController).</summary>
+    /// <param name="name">Paramètre name de type string?.</param>
+    /// <param name="description">Paramètre description de type string?.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace.</remarks>
     private static bool IsValidTournamentText(
         string? name,
         string? description)
@@ -953,11 +1081,19 @@ public class TournamentsController : ControllerBase
                description.Length is >= 10 and <= 1000;
     }
 
+    /// <summary>Contrôle : IsValidCapacity (TournamentsController).</summary>
+    /// <param name="capacity">Paramètre capacity de type int.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static bool IsValidCapacity(int capacity)
     {
         return capacity is >= 2 and <= 128;
     }
 
+    /// <summary>Contrôle : IsForeignKeyViolation (TournamentsController).</summary>
+    /// <param name="exception">Paramètre exception de type DbUpdateException.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private static bool IsForeignKeyViolation(
         DbUpdateException exception)
     {
@@ -966,6 +1102,11 @@ public class TournamentsController : ControllerBase
                    PostgresErrorCodes.ForeignKeyViolation;
     }
 
+    /// <summary>Recherche : FindLockedTournamentAsync (TournamentsController).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;Tournament?&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FirstOrDefaultAsync, FromSqlInterpolated.</remarks>
     private async Task<Tournament?> FindLockedTournamentAsync(
         int id,
         CancellationToken cancellationToken)
@@ -976,6 +1117,9 @@ public class TournamentsController : ControllerBase
             .FirstOrDefaultAsync(cancellationToken);
     }
 
+    /// <summary>Opération : TournamentNotFound (TournamentsController).</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : NotFound.</remarks>
     private IActionResult TournamentNotFound()
     {
         return NotFound(new
@@ -984,6 +1128,9 @@ public class TournamentsController : ControllerBase
         });
     }
 
+    /// <summary>Opération : InvalidTournamentRequest (TournamentsController).</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : BadRequest.</remarks>
     private IActionResult InvalidTournamentRequest()
     {
         return BadRequest(new
@@ -992,6 +1139,9 @@ public class TournamentsController : ControllerBase
         });
     }
 
+    /// <summary>Opération : InvalidCapacity (TournamentsController).</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : BadRequest.</remarks>
     private IActionResult InvalidCapacity()
     {
         return BadRequest(new
@@ -1002,6 +1152,9 @@ public class TournamentsController : ControllerBase
         });
     }
 
+    /// <summary>Opération : InvalidDate (TournamentsController).</summary>
+    /// <returns>Résultat HTTP produit par l’action.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : BadRequest.</remarks>
     private IActionResult InvalidDate()
     {
         return BadRequest(new
@@ -1010,6 +1163,9 @@ public class TournamentsController : ControllerBase
         });
     }
 
+    /// <summary>Consultation : GetCurrentUserId (TournamentsController).</summary>
+    /// <returns>Résultat de type string?.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : FindFirstValue.</remarks>
     private string? GetCurrentUserId()
     {
         return User.FindFirstValue(

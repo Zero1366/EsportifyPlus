@@ -5,11 +5,22 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : TestApi.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 internal static class TestApi
 {
+    /// <summary>Opération : RegistrationUrl (TestApi).</summary>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public static string RegistrationUrl(int tournamentId)
         => $"/api/tournaments/{tournamentId}/registrations";
 
+    /// <summary>Opération : LoginAsync (TestApi).</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <param name="account">Paramètre account de type TestAccount.</param>
+    /// <returns>Résultat de type Task&lt;HttpClient&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateClient, RefreshCsrfAsync, PostAsJsonAsync, Equal, Dispose.</remarks>
     public static async Task<HttpClient> LoginAsync(
         TestDatabaseFixture fixture,
         TestAccount account)
@@ -39,6 +50,9 @@ internal static class TestApi
         }
     }
 
+    /// <summary>Opération : RefreshCsrfAsync (TestApi).</summary>
+    /// <param name="client">Paramètre client de type HttpClient.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetAsync, EnsureSuccessStatusCode, ParseAsync, ReadAsStreamAsync, GetString, GetProperty, False, IsNullOrWhiteSpace, Remove, Add.</remarks>
     public static async Task RefreshCsrfAsync(HttpClient client)
     {
         using var response = await client.GetAsync("/api/security/csrf");
@@ -54,6 +68,11 @@ internal static class TestApi
         client.DefaultRequestHeaders.Add("X-CSRF-TOKEN", token);
     }
 
+    /// <summary>Création : CreateTournamentAsync (TestApi).</summary>
+    /// <param name="admin">Paramètre admin de type HttpClient.</param>
+    /// <param name="maxPlayers">Paramètre maxPlayers de type int.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : PostAsJsonAsync, ToString, NewGuid, AddDays, ReadAsStringAsync, True, Parse, GetInt32, GetProperty.</remarks>
     public static async Task<int> CreateTournamentAsync(
         HttpClient admin,
         int maxPlayers)
@@ -82,6 +101,10 @@ internal static class TestApi
         return json.RootElement.GetProperty("id").GetInt32();
     }
 
+    /// <summary>Suppression : DeleteTournamentAsync (TestApi).</summary>
+    /// <param name="admin">Paramètre admin de type HttpClient.</param>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : DeleteAsync, Equal.</remarks>
     public static async Task DeleteTournamentAsync(
         HttpClient admin,
         int tournamentId)

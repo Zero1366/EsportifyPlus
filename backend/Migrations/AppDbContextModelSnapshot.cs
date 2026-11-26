@@ -10,9 +10,30 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 namespace Esportify.Api.Migrations
 {
+    /// <summary>
+    /// Représente le modèle de référence de la base de données Esportify+
+    /// enregistré par Entity Framework Core pour comparer les évolutions du modèle
+    /// lors de la génération des migrations.
+    /// </summary>
+    /// <remarks>
+    /// Contient les entités Identity et métier, leurs propriétés, les types PostgreSQL,
+    /// les clés, les index, les relations et les contraintes du modèle.
+    /// Ce fichier est généré automatiquement par EF Core.
+    /// </remarks>
     [DbContext(typeof(AppDbContext))]
     partial class AppDbContextModelSnapshot : ModelSnapshot
     {
+        /// <summary>
+        /// Reconstruit le modèle de référence enregistré dans cet instantané.
+        /// </summary>
+        /// <param name="modelBuilder">
+        /// Constructeur EF Core auquel sont appliquées les configurations des entités,
+        /// des propriétés, des clés, des index, des contraintes et des relations.
+        /// </param>
+        /// <remarks>
+        /// Cette méthode décrit le modèle ; elle ne lance pas de migration SQL
+        /// et ne modifie pas directement la base de données.
+        /// </remarks>
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618

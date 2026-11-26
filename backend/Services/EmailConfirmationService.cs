@@ -5,25 +5,53 @@ using Microsoft.AspNetCore.WebUtilities;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Énumération ConfirmationEmailStatus.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public enum ConfirmationEmailStatus
 {
+    /// <summary>Valeur Sent de l’énumération ConfirmationEmailStatus.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     Sent,
+    /// <summary>Valeur NotConfigured de l’énumération ConfirmationEmailStatus.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     NotConfigured,
+    /// <summary>Valeur Failed de l’énumération ConfirmationEmailStatus.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     Failed
 }
 
+/// <summary>Prépare et envoie les confirmations d’adresse électronique.</summary>
 public sealed class EmailConfirmationService
 {
     // Cette durée doit correspondre à la configuration
     // effective du fournisseur de jetons ASP.NET Core Identity.
+    /// <summary>Constante ConfirmationTokenLifetimeHours de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 2.</remarks>
     public const int ConfirmationTokenLifetimeHours = 2;
 
+    /// <summary>Champ _users de type UserManager&lt;AppUser&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly UserManager<AppUser> _users;
+    /// <summary>Champ _emailSender de type IEmailSender.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly IEmailSender _emailSender;
+    /// <summary>Champ _configuration de type IConfiguration.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly IConfiguration _configuration;
+    /// <summary>Champ _environment de type IWebHostEnvironment.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly IWebHostEnvironment _environment;
+    /// <summary>Champ _logger de type ILogger&lt;EmailConfirmationService&gt;.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly ILogger<EmailConfirmationService> _logger;
 
+    /// <summary>Initialise une instance de EmailConfirmationService avec les dépendances indiquées par la signature.</summary>
+    /// <param name="users">Paramètre users de type UserManager&lt;AppUser&gt;.</param>
+    /// <param name="emailSender">Paramètre emailSender de type IEmailSender.</param>
+    /// <param name="configuration">Paramètre configuration de type IConfiguration.</param>
+    /// <param name="environment">Paramètre environment de type IWebHostEnvironment.</param>
+    /// <param name="logger">Paramètre logger de type ILogger&lt;EmailConfirmationService&gt;.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public EmailConfirmationService(
         UserManager<AppUser> users,
         IEmailSender emailSender,
@@ -38,6 +66,11 @@ public sealed class EmailConfirmationService
         _logger = logger;
     }
 
+    /// <summary>Opération : SendAsync (EmailConfirmationService).</summary>
+    /// <param name="user">Paramètre user de type AppUser.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat de type Task&lt;ConfirmationEmailStatus&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : ThrowIfNull, ThrowIfCancellationRequested, IsNullOrWhiteSpace, LogWarning, TryGetPublicConfirmationUrl, GenerateEmailConfirmationTokenAsync, Base64UrlEncode, GetBytes, AddQueryString, SendAsync. Statuts référencés : ConfirmationEmailStatus.Failed, ConfirmationEmailStatus.NotConfigured, ConfirmationEmailStatus.Sent.</remarks>
     public async Task<ConfirmationEmailStatus> SendAsync(
         AppUser user,
         CancellationToken cancellationToken = default)
@@ -129,6 +162,11 @@ public sealed class EmailConfirmationService
         }
     }
 
+    /// <summary>Opération : TryGetPublicConfirmationUrl (EmailConfirmationService).</summary>
+    /// <param name="configuredBaseUrl">Paramètre configuredBaseUrl de type string?.</param>
+    /// <param name="confirmationUrl">Paramètre confirmationUrl de type string.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : TryCreate, IsNullOrEmpty, IsDevelopment, Equals, EndsWith, Concat.</remarks>
     private bool TryGetPublicConfirmationUrl(
         string? configuredBaseUrl,
         out string confirmationUrl)

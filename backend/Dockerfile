@@ -1,4 +1,5 @@
-﻿# Compilation de l'API avec .NET 10
+﻿# ESPORTIFY-DOC-FICHIER : Construction multiétape de l’application .NET 10 et préparation de son image d’exécution ASP.NET Core.
+# Compilation de l'API avec .NET 10
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 WORKDIR /src

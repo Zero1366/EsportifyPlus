@@ -10,10 +10,16 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : CommunityEventP04IntegrationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class CommunityEventP04IntegrationTests
 {
+    /// <summary>Constante ExplicitApproval de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string ExplicitApproval = "YES_TEST_DB_ONLY";
 
+    /// <summary>Scénario de test : EvenementReelEstClotureArchiveUneSeuleFois.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : GetEnvironmentVariable, VerifierBaseTest, CreateAsyncScope, GetRequiredService, Any, GetPendingMigrationsAsync, AnyAsync, AsNoTracking, FirstOrDefaultAsync, Select, IsNullOrWhiteSpace, ToString, NewGuid, AddMinutes.</remarks>
     [Fact]
     public async Task EvenementReelEstClotureArchiveUneSeuleFois()
     {

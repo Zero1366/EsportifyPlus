@@ -7,8 +7,12 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : RegistrationPageTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class RegistrationPageTests
 {
+    /// <summary>Scénario de test : InscriptionAfficheLesErreursUneFoisEtCreeUnPlayer.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : VerifierBaseTest, CreateClient, CreateScope, GetRequiredService, RoleExistsAsync, CreateAsync, True, NewGuid, GetStringAsync, Empty, GetFieldMessage, SubmitAsync, Equal, DoesNotContain.</remarks>
     [Fact]
     public async Task InscriptionAfficheLesErreursUneFoisEtCreeUnPlayer()
     {
@@ -256,6 +260,10 @@ public class RegistrationPageTests
         }
     }
 
+    /// <summary>Suppression : DeleteTestAccountAsync (RegistrationPageTests).</summary>
+    /// <param name="factory">Paramètre factory de type EsportifyWebApplicationFactory.</param>
+    /// <param name="email">Paramètre email de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindByEmailAsync, DeleteAsync, True, Join, Select.</remarks>
     private static async Task DeleteTestAccountAsync(
         EsportifyWebApplicationFactory factory,
         string email)
@@ -276,6 +284,11 @@ public class RegistrationPageTests
             string.Join(", ", deletion.Errors.Select(error => error.Code)));
     }
 
+    /// <summary>Opération : SubmitAsync (RegistrationPageTests).</summary>
+    /// <param name="client">Paramètre client de type HttpClient.</param>
+    /// <param name="fields">Paramètre fields de type (string Key, string Value)[].</param>
+    /// <returns>Résultat de type Task&lt;(          HttpStatusCode StatusCode,          string Body,          string? Location)&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetStringAsync, Match, True, Append, Select, PostAsync, ReadAsStringAsync.</remarks>
     private static async Task<(
         HttpStatusCode StatusCode,
         string Body,
@@ -314,6 +327,11 @@ public class RegistrationPageTests
             response.Headers.Location?.OriginalString);
     }
 
+    /// <summary>Consultation : GetFieldMessage (RegistrationPageTests).</summary>
+    /// <param name="html">Paramètre html de type string.</param>
+    /// <param name="fieldName">Paramètre fieldName de type string.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Match, Escape, True, Trim, HtmlDecode, Replace.</remarks>
     private static string GetFieldMessage(
         string html,
         string fieldName)
@@ -334,6 +352,10 @@ public class RegistrationPageTests
                 string.Empty)).Trim();
     }
 
+    /// <summary>Consultation : GetSummaryText (RegistrationPageTests).</summary>
+    /// <param name="html">Paramètre html de type string.</param>
+    /// <returns>Résultat de type string.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Match, Trim, HtmlDecode, Replace.</remarks>
     private static string GetSummaryText(string html)
     {
         var match = Regex.Match(

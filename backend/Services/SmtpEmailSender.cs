@@ -4,15 +4,29 @@ using MimeKit;
 
 namespace Esportify.Api.Services;
 
+/// <summary>Implémente l’envoi de courriel par SMTP avec MailKit.</summary>
+/// <remarks>Types de base ou interfaces : IEmailSender.</remarks>
 public sealed class SmtpEmailSender : IEmailSender
 {
+    /// <summary>Champ _options de type EmailSmtpOptions.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly EmailSmtpOptions _options;
 
+    /// <summary>Initialise une instance de SmtpEmailSender avec les dépendances indiquées par la signature.</summary>
+    /// <param name="options">Paramètre options de type IOptions&lt;EmailSmtpOptions&gt;.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public SmtpEmailSender(IOptions<EmailSmtpOptions> options)
     {
         _options = options.Value;
     }
 
+    /// <summary>Opération : SendAsync (SmtpEmailSender).</summary>
+    /// <param name="recipient">Paramètre recipient de type string.</param>
+    /// <param name="subject">Paramètre subject de type string.</param>
+    /// <param name="textBody">Paramètre textBody de type string.</param>
+    /// <param name="cancellationToken">Jeton d’annulation transmis à l’opération.</param>
+    /// <returns>Résultat booléen du contrôle.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace, ThrowIfCancellationRequested, Add, Parse, ConnectAsync, AuthenticateAsync, SendAsync, DisconnectAsync.</remarks>
     public async Task<bool> SendAsync(
         string recipient,
         string subject,

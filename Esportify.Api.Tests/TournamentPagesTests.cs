@@ -5,10 +5,16 @@ using System.Text.RegularExpressions;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : TournamentPagesTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public class TournamentPagesTests
 {
+    /// <summary>Constante TournamentPageSize de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 50.</remarks>
     private const int TournamentPageSize = 50;
 
+    /// <summary>Scénario de test : PlayerPageShowsAndReflectsTournamentRegistration.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, CreateTournamentAsync, RegistrationUrl, Escape, FindTournamentPageAsync, Contains, Matches, PostAsync, Equal, DeleteAsync, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task PlayerPageShowsAndReflectsTournamentRegistration()
     {
@@ -77,6 +83,8 @@ public class TournamentPagesTests
         }
     }
 
+    /// <summary>Scénario de test : AdminPageExposesOfficialTournamentAndLiteDbNoteActions.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, CreateTournamentAsync, PostAsJsonAsync, Equal, ParseAsync, ReadAsStreamAsync, GetGuid, GetProperty, FindTournamentPageAsync, AssertFormAction, Contains, GetAsync, ReadAsStringAsync.</remarks>
     [Fact]
     public async Task AdminPageExposesOfficialTournamentAndLiteDbNoteActions()
     {
@@ -179,6 +187,11 @@ public class TournamentPagesTests
         }
     }
 
+    /// <summary>Recherche : FindTournamentPageAsync (TournamentPagesTests).</summary>
+    /// <param name="client">Paramètre client de type HttpClient.</param>
+    /// <param name="tournamentId">Identifiant du tournoi.</param>
+    /// <returns>Résultat de type Task&lt;string&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : GetAsync, Equal, ReadAsStringAsync, Contains, GetOfficialTotalPages.</remarks>
     private static async Task<string> FindTournamentPageAsync(
         HttpClient client,
         int tournamentId)
@@ -220,6 +233,10 @@ public class TournamentPagesTests
             $"dans les {totalPages} pages officielles.");
     }
 
+    /// <summary>Consultation : GetOfficialTotalPages (TournamentPagesTests).</summary>
+    /// <param name="html">Paramètre html de type string.</param>
+    /// <returns>Résultat de type int.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Match, FromSeconds, True, TryParse.</remarks>
     private static int GetOfficialTotalPages(string html)
     {
         var navigation = Regex.Match(
@@ -252,6 +269,11 @@ public class TournamentPagesTests
         return totalPages;
     }
 
+    /// <summary>Opération : AssertFormAction (TournamentPagesTests).</summary>
+    /// <param name="html">Paramètre html de type string.</param>
+    /// <param name="method">Paramètre method de type string.</param>
+    /// <param name="endpoint">Paramètre endpoint de type string.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Escape, Matches.</remarks>
     private static void AssertFormAction(
         string html,
         string method,

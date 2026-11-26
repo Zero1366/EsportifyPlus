@@ -7,17 +7,31 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : SimulationServicesIntegrationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : IClassFixture&lt;TestDatabaseFixture&gt;.</remarks>
 public sealed class SimulationServicesIntegrationTests
     : IClassFixture<TestDatabaseFixture>
 {
+    /// <summary>Champ _fixture de type TestDatabaseFixture.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private readonly TestDatabaseFixture _fixture;
 
+    /// <summary>Initialise une instance de SimulationServicesIntegrationTests avec les dépendances indiquées par la signature.</summary>
+    /// <param name="fixture">Paramètre fixture de type TestDatabaseFixture.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     public SimulationServicesIntegrationTests(
         TestDatabaseFixture fixture)
     {
         _fixture = fixture;
     }
 
+    /// <summary>Création : CreateTournamentAsync (SimulationServicesIntegrationTests).</summary>
+    /// <param name="start">Paramètre start de type DateTime.</param>
+    /// <param name="official">Paramètre official de type bool.</param>
+    /// <param name="simulated">Paramètre simulated de type bool.</param>
+    /// <param name="capacity">Paramètre capacity de type int.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, Add, SaveChangesAsync.</remarks>
     private async Task<int> CreateTournamentAsync(
         DateTime start,
         bool official = true,
@@ -47,6 +61,14 @@ public sealed class SimulationServicesIntegrationTests
         return tournament.Id;
     }
 
+    /// <summary>Création : CreateEventAsync (SimulationServicesIntegrationTests).</summary>
+    /// <param name="start">Paramètre start de type DateTime.</param>
+    /// <param name="end">Paramètre end de type DateTime.</param>
+    /// <param name="simulated">Paramètre simulated de type bool.</param>
+    /// <param name="category">Paramètre category de type CommunityEventCategory.</param>
+    /// <param name="goal">Paramètre goal de type decimal.</param>
+    /// <returns>Résultat de type Task&lt;int&gt;.</returns>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, Add, SaveChangesAsync.</remarks>
     private async Task<int> CreateEventAsync(
         DateTime start,
         DateTime end,
@@ -83,6 +105,9 @@ public sealed class SimulationServicesIntegrationTests
         return item.Id;
     }
 
+    /// <summary>Suppression : DeleteTournamentAsync (SimulationServicesIntegrationTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindAsync, Remove, SaveChangesAsync.</remarks>
     private async Task DeleteTournamentAsync(int id)
     {
         await using var scope = _fixture.Factory.Services
@@ -100,6 +125,9 @@ public sealed class SimulationServicesIntegrationTests
         }
     }
 
+    /// <summary>Suppression : DeleteEventAsync (SimulationServicesIntegrationTests).</summary>
+    /// <param name="id">Paramètre id de type int.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, FindAsync, Remove, SaveChangesAsync.</remarks>
     private async Task DeleteEventAsync(int id)
     {
         await using var scope = _fixture.Factory.Services
@@ -117,6 +145,8 @@ public sealed class SimulationServicesIntegrationTests
         }
     }
 
+    /// <summary>Opération : AssertNoOtherDueEventsAsync (SimulationServicesIntegrationTests).</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, AnyAsync, False.</remarks>
     private async Task AssertNoOtherDueEventsAsync()
     {
         await using var scope = _fixture.Factory.Services
@@ -141,6 +171,8 @@ public sealed class SimulationServicesIntegrationTests
             "Traitement global refuse par precaution.");
     }
 
+    /// <summary>Scénario de test : Tournament IdInexistant RefuseLesOperations.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateAsyncScope, GetRequiredService, Equal, AddSimulatedPlayersAsync, False, CompleteTournamentAsync.</remarks>
     [Fact]
     public async Task Tournament_IdInexistant_RefuseLesOperations()
     {
@@ -158,6 +190,8 @@ public sealed class SimulationServicesIntegrationTests
             await service.CompleteTournamentAsync(int.MaxValue));
     }
 
+    /// <summary>Scénario de test : Tournament NonSimule NeChangePas.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateTournamentAsync, AddHours, CreateAsyncScope, GetRequiredService, Equal, AddSimulatedPlayersAsync, False, CompleteTournamentAsync, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task Tournament_NonSimule_NeChangePas()
     {
@@ -182,6 +216,8 @@ public sealed class SimulationServicesIntegrationTests
         }
     }
 
+    /// <summary>Scénario de test : Tournament Futur AjouteSansDepasserCapacite.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateTournamentAsync, AddHours, CreateAsyncScope, GetRequiredService, AddSimulatedPlayersAsync, InRange, False, CompleteTournamentAsync, SingleAsync, AsNoTracking, DeleteTournamentAsync.</remarks>
     [Fact]
     public async Task Tournament_Futur_AjouteSansDepasserCapacite()
     {
@@ -222,6 +258,8 @@ public sealed class SimulationServicesIntegrationTests
         }
     }
 
+    /// <summary>Scénario de test : Tournament Echu SeClotureAvecResultatUnique.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : CreateTournamentAsync, AddMinutes, CreateAsyncScope, GetRequiredService, True, CompleteTournamentAsync, False, Equal, AddSimulatedPlayersAsync, SingleAsync, AsNoTracking, NotNull, NotEqual, IsNullOrWhiteSpace.</remarks>
     [Fact]
     public async Task Tournament_Echu_SeClotureAvecResultatUnique()
     {
@@ -270,6 +308,8 @@ public sealed class SimulationServicesIntegrationTests
         }
     }
 
+    /// <summary>Scénario de test : Event Futur NEstPasTraite.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AssertNoOtherDueEventsAsync, CreateEventAsync, AddDays, CreateAsyncScope, GetRequiredService, Equal, ProcessDueEventsAsync, DeleteEventAsync.</remarks>
     [Fact]
     public async Task Event_Futur_NEstPasTraite()
     {
@@ -299,6 +339,8 @@ public sealed class SimulationServicesIntegrationTests
         }
     }
 
+    /// <summary>Scénario de test : Event Actif GenereDesActivites.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AssertNoOtherDueEventsAsync, CreateEventAsync, AddMinutes, AddHours, CreateAsyncScope, GetRequiredService, Equal, ProcessDueEventsAsync, SingleAsync, AsNoTracking, ToListAsync, Where, True, False.</remarks>
     [Fact]
     public async Task Event_Actif_GenereDesActivites()
     {
@@ -357,6 +399,8 @@ public sealed class SimulationServicesIntegrationTests
     }
 
 
+    /// <summary>Scénario de test : Event Caritatif Simule RespecteLePlafond.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : AssertNoOtherDueEventsAsync, CreateEventAsync, AddHours, CreateAsyncScope, GetRequiredService, Equal, ProcessDueEventsAsync, SingleAsync, AsNoTracking, True, NotNull, InRange, CountAsync, DeleteEventAsync.</remarks>
     [Fact]
     public async Task Event_Caritatif_Simule_RespecteLePlafond()
     {

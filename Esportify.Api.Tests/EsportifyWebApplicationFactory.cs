@@ -14,24 +14,39 @@ using Npgsql;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : EsportifyWebApplicationFactory.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Types de base ou interfaces : WebApplicationFactory&lt;AppDbContext&gt;.</remarks>
 public class EsportifyWebApplicationFactory
     : WebApplicationFactory<AppDbContext>
 {
+    /// <summary>Constante TestDatabaseName de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string TestDatabaseName = "esportify_test";
+    /// <summary>Constante TestDatabaseUserName de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     private const string TestDatabaseUserName = "esportify_app";
+    /// <summary>Constante TestDatabasePort de type int.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Valeur littérale déclarée : 5432.</remarks>
     private const int TestDatabasePort = 5432;
 
+    /// <summary>Propriété TestLiteDbDirectory de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : get.</remarks>
     public string TestLiteDbDirectory { get; } =
         Path.Combine(
             Path.GetTempPath(),
             "Esportify.Api.Tests",
             Guid.NewGuid().ToString("N"));
 
+    /// <summary>Propriété TestLiteDbPath de type string.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Accesseurs déclarés : expression.</remarks>
     public string TestLiteDbPath =>
         Path.Combine(
             TestLiteDbDirectory,
             "project_notes.db");
 
+    /// <summary>Opération : ConfigureWebHost (EsportifyWebApplicationFactory).</summary>
+    /// <param name="builder">Paramètre builder de type IWebHostBuilder.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : UseEnvironment, ConfigureAppConfiguration, AddUserSecrets, Build, GetEnvironmentVariable, ValidateTestConnection, AddInMemoryCollection, ConfigureTestServices, IsNullOrWhiteSpace, RemoveAll, AddSingleton, GetRequiredService, AddDbContext, UseNpgsql.</remarks>
     protected override void ConfigureWebHost(
         IWebHostBuilder builder)
     {
@@ -108,6 +123,8 @@ public class EsportifyWebApplicationFactory
         });
     }
 
+    /// <summary>Opération : VerifierBaseTest (EsportifyWebApplicationFactory).</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : CreateScope, GetRequiredService, IsNpgsql, ValidateTestConnection, GetDbConnection, Equals, GetFullPath.</remarks>
     public void VerifierBaseTest()
     {
         using var scope = Services.CreateScope();
@@ -140,6 +157,8 @@ public class EsportifyWebApplicationFactory
         }
     }
 
+    /// <summary>Opération : NettoyerLiteDbTest (EsportifyWebApplicationFactory).</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : Exists, Delete.</remarks>
     public void NettoyerLiteDbTest()
     {
         if (Directory.Exists(TestLiteDbDirectory))
@@ -150,6 +169,9 @@ public class EsportifyWebApplicationFactory
         }
     }
 
+    /// <summary>Validation : ValidateTestConnection (EsportifyWebApplicationFactory).</summary>
+    /// <param name="connectionString">Paramètre connectionString de type string?.</param>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Appels observés dans la syntaxe : IsNullOrWhiteSpace, Equals, ContainsKey, Trim, Contains.</remarks>
     internal static void ValidateTestConnection(
         string? connectionString)
     {

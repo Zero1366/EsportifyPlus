@@ -7,8 +7,12 @@ using Xunit;
 
 namespace Esportify.Api.Tests;
 
+/// <summary>Classe de tests ou de support des tests : TournamentRegistrationTests.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public sealed class TournamentRegistrationTests
 {
+    /// <summary>Scénario de test : InscriptionEnDouble EstRefuseeSansDoublonEnBase.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider. Attributs déclarés : Fact. Appels observés dans la syntaxe : InitializeAsync, LoginAsync, CreateTournamentAsync, RegistrationUrl, PostAsync, Equal, CreateAsyncScope, GetRequiredService, ToListAsync, Select, Where, AsNoTracking, Single, ExecuteDeleteAsync.</remarks>
     [Fact]
     public async Task InscriptionEnDouble_EstRefuseeSansDoublonEnBase()
     {

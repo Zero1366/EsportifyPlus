@@ -187,6 +187,7 @@ if (bootstrapAdmin)
 
 await app.RunAsync();
 
+// ESPORTIFY-DOC-LOCAL : Configure la connexion PostgreSQL du contexte AppDbContext à partir de la chaîne de connexion de l’application.
 static void ConfigureDatabase(WebApplicationBuilder builder)
 {
     if (builder.Environment.IsEnvironment(AppEnvironmentNames.Testing))
@@ -208,6 +209,7 @@ static void ConfigureDatabase(WebApplicationBuilder builder)
 }
 
 // Configuration de la persistance des clés Data Protection.
+// ESPORTIFY-DOC-LOCAL : Configure le stockage des clés Data Protection, avec un chemin configurable pour la persistance.
 static void ConfigureDataProtection(WebApplicationBuilder builder)
 {
     if (builder.Environment.IsEnvironment(AppEnvironmentNames.Testing))
@@ -240,6 +242,7 @@ static void ConfigureDataProtection(WebApplicationBuilder builder)
         .PersistKeysToFileSystem(keysDirectory);
 }
 
+// ESPORTIFY-DOC-LOCAL : Configure ASP.NET Core Identity, les exigences de mot de passe, les comptes confirmés, le verrouillage et la durée des jetons.
 static void ConfigureIdentity(WebApplicationBuilder builder)
 {
     builder.Services.AddIdentityCore<AppUser>(options =>
@@ -278,6 +281,7 @@ static void ConfigureIdentity(WebApplicationBuilder builder)
         });
 }
 
+// ESPORTIFY-DOC-LOCAL : Configure les cookies d’authentification, leur sécurité et le comportement des redirections.
 static void ConfigureAuthentication(
     WebApplicationBuilder builder)
 {
@@ -304,6 +308,7 @@ static void ConfigureAuthentication(
         });
 }
 
+// ESPORTIFY-DOC-LOCAL : Configure le cookie et l’en-tête de protection contre les requêtes intersites falsifiées.
 static void ConfigureAntiforgery(
     WebApplicationBuilder builder)
 {
@@ -319,6 +324,7 @@ static void ConfigureAntiforgery(
     });
 }
 
+// ESPORTIFY-DOC-LOCAL : Enregistre les politiques de limitation des requêtes d’écriture de l’application.
 static void ConfigureRateLimiting(
     WebApplicationBuilder builder)
 {
@@ -332,6 +338,7 @@ static void ConfigureRateLimiting(
         options.RejectionStatusCode =
             StatusCodes.Status429TooManyRequests;
 
+        // ESPORTIFY-DOC-LOCAL : Ajoute une politique de limitation selon le nom, le nombre de requêtes permis et la fenêtre temporelle.
         void AddWritePolicy(
             string name,
             int permitLimit,
@@ -353,6 +360,7 @@ static void ConfigureRateLimiting(
     });
 }
 
+// ESPORTIFY-DOC-LOCAL : Construit la partition de limitation des requêtes selon la politique et le contexte HTTP.
 static RateLimitPartition<string> CreateWriteRatePartition(
     HttpContext context,
     string policyName,
@@ -382,6 +390,7 @@ static RateLimitPartition<string> CreateWriteRatePartition(
         });
 }
 
+// ESPORTIFY-DOC-LOCAL : Ajoute les en-têtes HTTP de protection et les directives de cache applicables, puis poursuit le pipeline.
 static async Task ApplySecurityHeaders(
     HttpContext context,
     RequestDelegate next)
@@ -431,8 +440,12 @@ static async Task ApplySecurityHeaders(
 }
 
 // Point d'entrée pour les tests d'intégration.
+/// <summary>Composant C# Program.</summary>
+/// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
 public partial class Program
 {
+    /// <summary>Initialise une instance de Program avec les dépendances indiquées par la signature.</summary>
+    /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
     protected Program()
     {
     }
@@ -440,8 +453,11 @@ public partial class Program
 
 namespace Esportify.Api
 {
+    /// <summary>Constantes des noms d’environnements utilisés par l’application.</summary>
     internal static class AppEnvironmentNames
     {
+        /// <summary>Constante Testing de type string.</summary>
+        /// <remarks>Référence structurelle issue de l’analyse syntaxique ; description fonctionnelle à valider.</remarks>
         public const string Testing = "Testing";
     }
 }
