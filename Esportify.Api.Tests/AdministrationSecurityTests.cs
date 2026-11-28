@@ -1,10 +1,12 @@
-﻿using System.Net;
+using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Esportify.Api.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
 using Xunit;
 
 namespace Esportify.Api.Tests;
@@ -21,19 +23,56 @@ public class AdministrationSecurityTests
         await using var factory = new EsportifyWebApplicationFactory();
         factory.VerifierBaseTest();
 
-        // Préparer uniquement les rôles nécessaires dans la base de test.
-        using (var scope = factory.Services.CreateScope())
+        // Préparer les rôles sans conflit entre les fixtures de test.
+        foreach (var role in new[] { "Player", "Admin" })
         {
+            using var scope = factory.Services.CreateScope();
+
             var roles = scope.ServiceProvider
                 .GetRequiredService<RoleManager<IdentityRole>>();
 
-            foreach (var role in new[] { "Player", "Admin" })
+            if (await roles.RoleExistsAsync(role))
             {
-                if (!await roles.RoleExistsAsync(role))
+                continue;
+            }
+
+            IdentityResult result;
+
+            try
+            {
+                result = await roles.CreateAsync(new IdentityRole(role));
+            }
+            catch (DbUpdateException ex) when (
+                ex.InnerException is PostgresException postgres &&
+                postgres.SqlState == "23505" &&
+                postgres.ConstraintName == "RoleNameIndex")
+            {
+                using var verificationScope = factory.Services.CreateScope();
+
+                var verificationRoles = verificationScope.ServiceProvider
+                    .GetRequiredService<RoleManager<IdentityRole>>();
+
+                if (!await verificationRoles.RoleExistsAsync(role))
                 {
-                    var result = await roles.CreateAsync(new IdentityRole(role));
-                    Assert.True(result.Succeeded);
+                    throw;
                 }
+
+                continue;
+            }
+
+            if (!result.Succeeded)
+            {
+                using var verificationScope = factory.Services.CreateScope();
+
+                var verificationRoles = verificationScope.ServiceProvider
+                    .GetRequiredService<RoleManager<IdentityRole>>();
+
+                var duplicateRole = result.Errors.Any(
+                    error => error.Code == "DuplicateRoleName");
+
+                Assert.True(
+                    duplicateRole &&
+                    await verificationRoles.RoleExistsAsync(role));
             }
         }
 

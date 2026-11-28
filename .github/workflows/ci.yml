@@ -167,6 +167,7 @@ jobs:
           dotnet test Esportify.Api.Tests/Esportify.Api.Tests.csproj \
             --configuration Release \
             --no-build \
+            --settings Esportify.Api.Tests/ci.runsettings \
             --logger "trx;LogFileName=Validation_CI.trx" \
             --collect:"XPlat Code Coverage" \
             --results-directory "$RUNNER_TEMP/test-results"
