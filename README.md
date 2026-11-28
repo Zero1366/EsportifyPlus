@@ -1,4 +1,4 @@
-﻿
+
 # Esportify+
 
 ## Présentation du projet
@@ -270,7 +270,7 @@ Architecture ASP.NET Core, CRUD, PostgreSQL, sécurité, tests, Docker et Git/Gi
 
 Inventaires, éléments de préparation, captures et références utiles pour le DWWM.
 
-Certaines trames documentaires et preuves sont encore en cours de préparation.
+La documentation technique et les preuves de validation sont organisées dans les dossiers dédiés.
 
 ## Publication GitHub
 
@@ -299,6 +299,102 @@ La version actuelle a fait l'objet d'une validation technique locale comprenant 
 - Vérification de la conservation des archives
 - Vérification de la persistance des notes LiteDB après redémarrage
 
-Le projet dispose d'un déploiement Docker local validé.
+Le projet dispose d'un déploiement Docker local validé et d'un environnement de production sur AWS EC2.
 
-Il n'est pas actuellement présenté comme un service hébergé publiquement sur Internet.
+Esportify+ est déployé sur AWS EC2 et accessible publiquement en HTTPS : https://esportify.duckdns.org.
+
+
+---
+
+## Déploiement en production
+
+**Site public :** [Esportify+](https://esportify.duckdns.org)
+
+L'environnement de production repose sur AWS EC2, Ubuntu,
+Docker, Nginx, PostgreSQL, LiteDB et Brevo.
+
+La base PostgreSQL n'est pas directement exposée sur Internet.
+Les configurations sensibles sont conservées hors du dépôt GitHub.
+
+## Bilan de validation technique
+
+Résultats des campagnes des 27 et 28 novembre 2026.
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation Release .NET 10 | Réussie |
+| Tests automatisés | 275/275 |
+| Tests en échec | 0 |
+| Taux de réussite | 100 % |
+| Couverture des lignes | 28,77 % |
+| Couverture des branches | 48,73 % |
+| Conformité C# | Validée |
+| Migrations EF Core en production | 15 |
+| Vulnérabilités NuGet détectées | 0 |
+| Vulnérabilités NPM détectées | 0 |
+| Secrets détectés par Gitleaks | 0 |
+| SSL Labs | A+ |
+| Mozilla Observatory | A+ (120/100) |
+| OWASP ZAP - alertes élevées | 0 |
+| OWASP ZAP - alertes moyennes | 0 |
+| OWASP ZAP - alertes faibles | 0 |
+| OWASP ZAP - alertes informatives | 6 |
+| Internet.nl | 55 % |
+| Intégrité Git | Validée |
+| Déploiement AWS | Opérationnel |
+
+### Analyse statique
+
+L'analyse Roslyn renforcée n'a relevé aucune erreur de compilation.
+
+- Backend : 42 avertissements.
+- Projet de tests incluant le backend : 134 avertissements.
+
+Ces avertissements constituent des axes d'amélioration.
+
+### Performances et limites
+
+Les temps de réponse mesurés depuis le serveur étaient compris
+entre 37 et 149 ms pour les pages publiques contrôlées.
+
+L'absence d'IPv6 et de DNSSEC contribue au résultat Internet.nl.
+
+Les résultats historiques de couverture et de nombre de tests
+ne sont pas directement comparables à la dernière campagne.
+
+Les audits de sécurité ne constituent pas une garantie absolue
+d'absence de vulnérabilité.
+
+## Intégration continue - GitHub Actions
+
+[![CI](https://github.com/Zero1366/EsportifyPlus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zero1366/EsportifyPlus/actions/workflows/ci.yml)
+
+Le workflow d'intégration continue est disponible dans :
+
+`.github/workflows/ci.yml`
+
+Il prévoit la compilation Release, les contrôles C#,
+les audits de dépendances, les migrations PostgreSQL de test,
+les tests automatisés et la construction Docker.
+
+Les résultats réels sont consultables dans
+[GitHub Actions](https://github.com/Zero1366/EsportifyPlus/actions).
+
+Aucun déploiement automatique sur AWS n'est effectué.
+
+## Livraison DWWM
+
+La branche `main` contient les sources applicatives,
+les tests automatisés et les ressources documentaires
+destinées à la livraison du projet.
+
+
+### Isolation PostgreSQL de la CI
+
+Les migrations utilisent le rôle `esportify_owner`.
+
+Les tests utilisent le rôle applicatif `esportify_app`,
+sans privilèges de superutilisateur.
+
+La base temporaire `esportify_test` est indépendante
+de la production AWS.

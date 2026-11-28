@@ -39,7 +39,7 @@ jobs:
       DOTNET_CLI_TELEMETRY_OPTOUT: true
 
       ESPORTIFY_TEST_CONNECTION: >-
-        Host=127.0.0.1;Port=5432;Database=esportify_test;Username=esportify_owner;Password=ci_test_only
+        Host=127.0.0.1;Port=5432;Database=esportify_test;Username=esportify_app;Password=ci_app_only
 
       ESPORTIFY_DESIGNTIME_TARGET: esportify_test
       ESPORTIFY_DESIGNTIME_HOST: 127.0.0.1
@@ -105,6 +105,60 @@ jobs:
           "$RUNNER_TEMP/ef-tools/dotnet-ef" database update \
             --project backend/Esportify.Api.csproj \
             --startup-project backend/Esportify.Api.csproj
+
+      - name: Configure PostgreSQL application role
+        run: |
+          docker exec -i "${{ job.services.postgres.id }}" \
+            psql -X -v ON_ERROR_STOP=1 \
+            -U esportify_owner \
+            -d esportify_test <<'SQL'
+          CREATE ROLE esportify_app
+              WITH LOGIN
+              PASSWORD 'ci_app_only'
+              NOSUPERUSER
+              NOCREATEDB
+              NOCREATEROLE
+              NOREPLICATION
+              NOBYPASSRLS;
+
+          GRANT CONNECT ON DATABASE esportify_test
+              TO esportify_app;
+
+          GRANT USAGE ON SCHEMA public
+              TO esportify_app;
+
+          GRANT SELECT, INSERT, UPDATE, DELETE
+              ON ALL TABLES IN SCHEMA public
+              TO esportify_app;
+
+          GRANT USAGE, SELECT
+              ON ALL SEQUENCES IN SCHEMA public
+              TO esportify_app;
+
+          ALTER DEFAULT PRIVILEGES
+              FOR ROLE esportify_owner
+              IN SCHEMA public
+              GRANT SELECT, INSERT, UPDATE, DELETE
+              ON TABLES TO esportify_app;
+
+          ALTER DEFAULT PRIVILEGES
+              FOR ROLE esportify_owner
+              IN SCHEMA public
+              GRANT USAGE, SELECT
+              ON SEQUENCES TO esportify_app;
+          SQL
+
+      - name: Verify PostgreSQL application role
+        env:
+          PGPASSWORD: ci_app_only
+        run: |
+          docker exec -e PGPASSWORD -i \
+            "${{ job.services.postgres.id }}" \
+            psql -X -v ON_ERROR_STOP=1 \
+            -h 127.0.0.1 \
+            -U esportify_app \
+            -d esportify_test \
+            -c "SELECT current_user, current_database();"
 
       - name: Automated tests
         env:
