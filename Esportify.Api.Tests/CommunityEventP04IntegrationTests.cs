@@ -32,7 +32,8 @@ public sealed class CommunityEventP04IntegrationTests
                 "ESPORTIFY_P04_WRITE_TEST=YES_TEST_DB_ONLY.");
         }
 
-        await using var factory = new EsportifyWebApplicationFactory();
+        await using var fixture = new TestDatabaseFixture();
+        var factory = fixture.Factory;
         factory.VerifierBaseTest();
 
         await using var scope = factory.Services.CreateAsyncScope();
@@ -62,17 +63,11 @@ public sealed class CommunityEventP04IntegrationTests
                 "dans esportify_test. Test annule sans ecriture.");
         }
 
-        // Reutiliser uniquement un compte deja present : aucun compte cree.
-        var creatorId = await db.Users.AsNoTracking()
-            .Select(u => u.Id)
-            .FirstOrDefaultAsync();
+        // Initialiser des comptes temporaires apres les controles de securite.
+        // La fixture nettoie les comptes apres la suppression de l'evenement.
+        await fixture.InitializeAsync();
 
-        if (string.IsNullOrWhiteSpace(creatorId))
-        {
-            throw new InvalidOperationException(
-                "Aucun compte existant dans esportify_test. " +
-                "Test annule sans creation de compte.");
-        }
+        var creatorId = fixture.Player1.Id;
 
         var eventName = "P04-INTEGRATION-" + Guid.NewGuid().ToString("N");
         var testEventId = 0;
