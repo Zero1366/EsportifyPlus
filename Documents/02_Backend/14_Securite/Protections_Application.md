@@ -104,3 +104,91 @@ Les sources de tests `NegativeSecurityAndValidationTests.cs`, `AdministrationSec
 ## 8. Limites et sources
 
 Sources relues : `backend/Program.cs`, `Controllers/SecurityController.cs`, contrôleurs de compétitions, `Services/DeletionQuotaService.cs`, `Services/TournamentRegistrationService.cs`, `Services/SmtpEmailSender.cs`, `Data/AppDbContext.cs` et `backend/Dockerfile`. Le périmètre est celui du code exporté, pas une certification de l'installation réelle. Les limites restantes sont notamment la CSP minimale, le rate limiting local, l'absence de preuve d'une protection MFA, la configuration effective des secrets et des exclusions Git/Docker, et la validation finale des protections en exécution. Les mesures relevées réduisent les risques sans garantir l'absence de vulnérabilité.
+
+---
+
+<!-- ESPORTIFY-CLOTURE-SECURITE-DEBUT -->
+
+## Bilan des validations de sécurité et de production
+
+Les résultats suivants correspondent aux contrôles
+réalisés avant la clôture documentaire du projet.
+
+Les audits externes de production datent du 27 novembre 2026.
+
+| Contrôle | Résultat constaté |
+|---|---|
+| Qualys SSL Labs | A+ |
+| Mozilla Observatory | A+ (120/100) |
+| Internet.nl | 55 % |
+| OWASP ZAP — alertes élevées | 0 |
+| OWASP ZAP — alertes moyennes | 0 |
+| OWASP ZAP — alertes faibles | 0 |
+| OWASP ZAP — alertes informatives | 6 |
+| PostgreSQL | 15 migrations validées |
+| Sauvegarde et restauration PostgreSQL | Validées lors des contrôles réalisés |
+| Docker | Services opérationnels |
+| Performances des pages publiques | 37 à 149 ms depuis le serveur |
+
+### Contrôles complémentaires
+
+| Contrôle | Résultat historique |
+|---|---|
+| Gitleaks | Aucun secret détecté dans le périmètre analysé |
+| Audit NuGet local | Aucune vulnérabilité signalée |
+| Audit NPM local | Aucune vulnérabilité signalée |
+| GitHub Actions — 28 novembre 2026 | Réussite |
+
+### Périmètre des audits
+
+- SSL Labs : configuration TLS et certificat HTTPS.
+- Mozilla Observatory : protections et en-têtes HTTP.
+- Internet.nl : conformité aux standards Internet.
+- OWASP ZAP : analyse dynamique dans le périmètre testé.
+- Gitleaks : recherche de secrets.
+- NuGet et NPM : vulnérabilités connues des dépendances.
+
+Les performances indiquées correspondent aux mesures
+réalisées depuis le serveur.
+
+Elles ne constituent pas une mesure universelle
+de l'expérience de tous les utilisateurs.
+
+### Limites identifiées
+
+Le résultat Internet.nl de 55 % s'explique notamment
+par l'absence d'IPv6 et de DNSSEC dans la configuration
+d'hébergement et de domaine retenue.
+
+Les résultats des audits doivent être interprétés
+selon leur périmètre, leur date et leurs méthodes de contrôle.
+
+Un audit ne garantit pas une absence totale
+de vulnérabilités.
+
+Les campagnes de validation n'ont pas été relancées
+uniquement pour la clôture documentaire.
+
+Les corrections CI du 28 novembre concernent
+l'environnement de validation et les tests,
+sans modification du déploiement AWS.
+
+### Outils de référence
+
+- [SSL Labs](https://www.ssllabs.com/ssltest/)
+- [Mozilla HTTP Observatory](https://developer.mozilla.org/en-US/observatory)
+- [Internet.nl](https://internet.nl/)
+- [OWASP ZAP](https://www.zaproxy.org/)
+- [Gitleaks](https://github.com/gitleaks/gitleaks)
+- [Validation GitHub Actions](https://github.com/Zero1366/EsportifyPlus/actions/runs/46194868806)
+
+### Décision de clôture
+
+Les résultats existants sont conservés comme preuves
+datées de validation.
+
+Les vérifications ultérieures devront être motivées
+par une évolution technique, un incident,
+une vulnérabilité identifiée ou un besoin de maintenance.
+
+<!-- ESPORTIFY-CLOTURE-SECURITE-FIN -->
