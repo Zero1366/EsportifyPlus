@@ -32,7 +32,7 @@ Maquettes, interfaces et accessibilité.
 
 [![Maquettes](https://img.shields.io/static/v1?label=&message=Maquettes&color=7952B3&style=flat-square)](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) [![Frontend](https://img.shields.io/static/v1?label=&message=Frontend&color=7952B3&style=flat-square)](Documents/01_Frontend/) [![Accessibilité](https://img.shields.io/static/v1?label=&message=Accessibilit%C3%A9&color=7952B3&style=flat-square)](Documents/01_Frontend/) [![Bootstrap](https://img.shields.io/static/v1?label=&message=Bootstrap&color=7952B3&style=flat-square)](Documents/01_Frontend/) [![SCSS](https://img.shields.io/static/v1?label=&message=SCSS&color=7952B3&style=flat-square)](#compilation-des-fichiers-scss) [![JavaScript](https://img.shields.io/static/v1?label=&message=JavaScript&color=7952B3&style=flat-square)](Documents/01_Frontend/)
 
-[Consulter la rubrique complète](Documents/01_Frontend/)
+[Consulter la rubrique complète](#rubrique-01)
 
 ### 02 - Développement applicatif
 
@@ -40,7 +40,7 @@ Architecture, services et règles métier.
 
 [![Architecture](https://img.shields.io/static/v1?label=&message=Architecture&color=512BD4&style=flat-square)](Documents/02_Backend/01_Architecture/Architecture_Technique.md) [![C#](https://img.shields.io/static/v1?label=&message=C%23&color=512BD4&style=flat-square)](Documents/02_Backend/01_Architecture/Architecture_Technique.md) [![ASP.NET Core](https://img.shields.io/static/v1?label=&message=ASP.NET%20Core&color=512BD4&style=flat-square)](Documents/02_Backend/01_Architecture/Architecture_Technique.md) [![Razor Pages](https://img.shields.io/static/v1?label=&message=Razor%20Pages&color=512BD4&style=flat-square)](Documents/01_Frontend/) [![CRUD](https://img.shields.io/static/v1?label=&message=CRUD&color=512BD4&style=flat-square)](Documents/02_Backend/) [![Fonctionnalités](https://img.shields.io/static/v1?label=&message=Fonctionnalit%C3%A9s&color=512BD4&style=flat-square)](#fonctionnalit%C3%A9s) [![Code source](https://img.shields.io/static/v1?label=&message=Code%20source&color=512BD4&style=flat-square)](backend/)
 
-[Consulter la rubrique complète](Documents/02_Backend/)
+[Consulter la rubrique complète](#rubrique-02)
 
 ### 03 - Gestion des données
 
@@ -48,11 +48,15 @@ Modélisation, migrations et persistance.
 
 [![PostgreSQL](https://img.shields.io/static/v1?label=&message=PostgreSQL&color=336791&style=flat-square)](Documents/02_Backend/) [![Entity Framework Core](https://img.shields.io/static/v1?label=&message=Entity%20Framework%20Core&color=336791&style=flat-square)](Documents/02_Backend/) [![Migrations](https://img.shields.io/static/v1?label=&message=Migrations&color=336791&style=flat-square)](Documents/02_Backend/) [![LiteDB](https://img.shields.io/static/v1?label=&message=LiteDB&color=336791&style=flat-square)](#architecture-technique) [![SQL](https://img.shields.io/static/v1?label=&message=SQL&color=336791&style=flat-square)](Documents/02_Backend/)
 
+[Consulter la rubrique complète](#rubrique-03)
+
 ### 04 - Sécurité et protections
 
 Authentification, permissions et audits.
 
 [![Authentification](https://img.shields.io/static/v1?label=&message=Authentification&color=16845B&style=flat-square)](Documents/02_Backend/) [![Identity](https://img.shields.io/static/v1?label=&message=Identity&color=16845B&style=flat-square)](Documents/02_Backend/) [![Autorisations](https://img.shields.io/static/v1?label=&message=Autorisations&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Matrice_Permissions.md) [![Protections applicatives](https://img.shields.io/static/v1?label=&message=Protections%20applicatives&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![SSL Labs](https://img.shields.io/static/v1?label=&message=SSL%20Labs&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![Mozilla Observatory](https://img.shields.io/static/v1?label=&message=Mozilla%20Observatory&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![Internet.nl](https://img.shields.io/static/v1?label=&message=Internet.nl&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![OWASP ZAP](https://img.shields.io/static/v1?label=&message=OWASP%20ZAP&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md)
+
+[Consulter la rubrique complète](#rubrique-04)
 
 ### 05 - Versionnement et analyse
 
@@ -60,7 +64,7 @@ Fonctionnement, commandes et schémas des outils.
 
 [![Git](https://img.shields.io/static/v1?label=&message=Git&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#a-git--fonctionnement-et-gestion-des-versions) [![GitHub](https://img.shields.io/static/v1?label=&message=GitHub&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#b-github--h%C3%A9bergement-du-d%C3%A9p%C3%B4t) [![GitHub CLI](https://img.shields.io/static/v1?label=&message=GitHub%20CLI&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#e-github-cli--consultation-et-automatisation) [![Repomix](https://img.shields.io/static/v1?label=&message=Repomix&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#d-repomix--analyse-structur%C3%A9e-du-d%C3%A9p%C3%B4t) [![Gitleaks](https://img.shields.io/static/v1?label=&message=Gitleaks&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#c-gitleaks--d%C3%A9tection-des-secrets) [![PowerShell](https://img.shields.io/static/v1?label=&message=PowerShell&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#g-powershell--automatisation-des-op%C3%A9rations) [![Mermaid](https://img.shields.io/static/v1?label=&message=Mermaid&color=B45309&style=flat-square)](#index-des-sch%C3%A9mas-techniques)
 
-[Consulter la rubrique complète](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+[Consulter la rubrique complète](#rubrique-05)
 
 ### 06 - Qualité et validation
 
@@ -68,11 +72,15 @@ Tests, résultats et intégration continue.
 
 [![xUnit](https://img.shields.io/static/v1?label=&message=xUnit&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Tests_automatises.md) [![Tests manuels](https://img.shields.io/static/v1?label=&message=Tests%20manuels&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Tests_Manuels.md) [![275 tests réussis](https://img.shields.io/static/v1?label=&message=275%20tests%20r%C3%A9ussis&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Resultats_Tests.md) [![GitHub Actions](https://img.shields.io/static/v1?label=&message=GitHub%20Actions&color=0D9488&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#f-github-actions--int%C3%A9gration-continue) [![Coverlet](https://img.shields.io/static/v1?label=&message=Coverlet&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Resultats_Tests.md) [![Roslyn](https://img.shields.io/static/v1?label=&message=Roslyn&color=0D9488&style=flat-square)](#analyse-statique) [![Rapports CI](https://img.shields.io/static/v1?label=&message=Rapports%20CI&color=0D9488&style=flat-square)](https://github.com/Zero1366/EsportifyPlus/actions)
 
+[Consulter la rubrique complète](#rubrique-06)
+
 ### 07 - Infrastructure et déploiement
 
 Conteneurs et environnement de production.
 
 [![Docker](https://img.shields.io/static/v1?label=&message=Docker&color=475569&style=flat-square)](#ex%C3%A9cution-avec-docker) [![Docker Compose](https://img.shields.io/static/v1?label=&message=Docker%20Compose&color=475569&style=flat-square)](#ex%C3%A9cution-avec-docker) [![AWS EC2](https://img.shields.io/static/v1?label=&message=AWS%20EC2&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![Ubuntu](https://img.shields.io/static/v1?label=&message=Ubuntu&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![Nginx](https://img.shields.io/static/v1?label=&message=Nginx&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![DuckDNS](https://img.shields.io/static/v1?label=&message=DuckDNS&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![Brevo](https://img.shields.io/static/v1?label=&message=Brevo&color=475569&style=flat-square)](#architecture-technique)
+
+[Consulter la rubrique complète](#rubrique-07)
 
 ### 08 - Ressources de certification
 
@@ -80,7 +88,7 @@ Documents et preuves de réalisation.
 
 [![Preuves](https://img.shields.io/static/v1?label=&message=Preuves&color=9333EA&style=flat-square)](#catalogue-documentaire-complet) [![Captures](https://img.shields.io/static/v1?label=&message=Captures&color=9333EA&style=flat-square)](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) [![Schémas techniques](https://img.shields.io/static/v1?label=&message=Sch%C3%A9mas%20techniques&color=9333EA&style=flat-square)](#index-des-sch%C3%A9mas-techniques) [![Catalogue complet](https://img.shields.io/static/v1?label=&message=Catalogue%20complet&color=9333EA&style=flat-square)](#catalogue-documentaire-complet) [![Références officielles](https://img.shields.io/static/v1?label=&message=R%C3%A9f%C3%A9rences%20officielles&color=9333EA&style=flat-square)](#r%C3%A9f%C3%A9rences-techniques-officielles)
 
-[Consulter la rubrique complète](#catalogue-documentaire-complet)
+[Consulter la rubrique complète](#rubrique-08)
 
 ---
 
@@ -92,6 +100,24 @@ Documents et preuves de réalisation.
 - [Sites officiels des technologies](#r%C3%A9f%C3%A9rences-techniques-officielles)
 
 <!-- ESPORTIFY-BADGES-FIN -->
+
+<!-- ESPORTIFY-JURY-DEBUT -->
+
+## Ressources essentielles pour le jury
+
+| Objectif | Accès direct |
+|---|---|
+| Tester l'application | [Application en production](https://esportify.duckdns.org/) |
+| Examiner les documents | [Index par rubrique](#index-documentaire-par-rubrique) |
+| Consulter les schémas | [Index des schémas techniques](#index-des-schémas-techniques) |
+| Vérifier les résultats | [Justificatifs des validations](#justificatifs-des-validations-techniques) |
+| Examiner les compétences | [Correspondance DWWM](#correspondance-avec-le-référentiel-dwwm) |
+| Reproduire le projet | [Environnement technique](#reproduire-lenvironnement-technique) |
+| Examiner le code | [Sources ASP.NET Core](backend/) |
+| Examiner les tests | [Projet xUnit](Esportify.Api.Tests/) |
+
+<!-- ESPORTIFY-JURY-FIN -->
+
 
 <!-- ESPORTIFY-NAVIGATION-DEBUT -->
 
@@ -810,3 +836,250 @@ et d'intégration continue figurent dans la
 [documentation Git et GitHub Actions](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md).
 
 <!-- ESPORTIFY-REFERENCES-OFFICIELLES-FIN -->
+
+---
+
+<!-- ESPORTIFY-INDEX-UNIQUE-DEBUT -->
+
+## Index documentaire par rubrique
+
+Chaque document est compté une seule fois dans cet index.
+
+| Indicateur | Nombre |
+|---|---:|
+| Documents classés | 33 |
+| Documents transversaux | 6 |
+| Total des documents uniques | 39 |
+
+### Rubrique 01
+
+**Conception et frontend**
+
+- [01 Analyse des besoins EsportifyPlus Uniforme Calibri Noir](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx)
+- [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx)
+- [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx)
+- [05 JavaScript EsportifyPlus Alignement Corrige](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx)
+- [05 Schema JavaScript EsportifyPlus Flux Clairs](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf)
+- [06 Responsive EsportifyPlus Modele](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx)
+- [07 Accessibilite](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx)
+- [09 Test validation modele vierge](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx)
+- [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf)
+- [EsportifyPlus Guide accessibilite plan technique ameliore](Documents/01_Frontend/11_Aide_Accessibilite/EsportifyPlus_Guide_accessibilite_plan_technique_ameliore.pdf)
+- [Architecture frontend](Documents/01_Frontend/12_Architecture/Architecture_frontend.md)
+- [Historique EsportifyPlus document corrige](Documents/01_Frontend/Historique_EsportifyPlus_document_corrige.docx)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Rubrique 02
+
+**Architecture et developpement**
+
+- [Architecture Technique](Documents/02_Backend/01_Architecture/Architecture_Technique.md)
+- [Inventaire Crud](Documents/02_Backend/11_CRUD/Inventaire_Crud.md)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Rubrique 03
+
+**Gestion des donnees**
+
+- [Dictionnaire Donnees](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md)
+- [PostgreSQL Migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Rubrique 04
+
+**Securite et protections**
+
+- [Authentification Autorisations](Documents/02_Backend/06_Authentification_Autorisations/Authentification_Autorisations.md)
+- [Securite Backend EsportifyPlus](Documents/02_Backend/07_Securite/Securite_Backend_EsportifyPlus.md)
+- [Authentification Autorisations](Documents/02_Backend/14_Securite/Authentification_Autorisations.md)
+- [Matrice Permissions](Documents/02_Backend/14_Securite/Matrice_Permissions.md)
+- [Protections Application](Documents/02_Backend/14_Securite/Protections_Application.md)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Rubrique 05
+
+**Versionnement et analyse**
+
+- [Gestion Versions](Documents/02_Backend/13_Git_GitHub/Gestion_Versions.md)
+- [Git GitHub Integration Continue](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+- [Methode Publication](Documents/02_Backend/13_Git_GitHub/Methode_Publication.md)
+- [Preuves GitHub](Documents/02_Backend/13_Git_GitHub/Preuves_GitHub.md)
+- [Publication GitHub](Documents/02_Backend/13_Git_GitHub/Publication_GitHub.md)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Rubrique 06
+
+**Tests et qualite**
+
+- [Tests Validation Backend](Documents/02_Backend/08_Tests_Validation/Tests_Validation_Backend.md)
+- [Resultats Tests](Documents/02_Backend/Tests/Resultats_Tests.md)
+- [Tests automatises](Documents/02_Backend/Tests/Tests_automatises.md)
+- [Tests Manuels](Documents/02_Backend/Tests/Tests_Manuels.md)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Rubrique 07
+
+**Infrastructure et deploiement**
+
+- [09 Docker Deploiement Complet](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md)
+- [Commandes Techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md)
+- [Deploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Rubrique 08
+
+**Ressources de certification**
+
+Aucun document exclusivement affecté à cette rubrique.
+
+[Consulter le catalogue général](#catalogue-documentaire-complet)
+
+[Retour à Explorer le projet](#explorer-le-projet)
+
+### Documents transversaux
+
+- [Regles Metier](Documents/02_Backend/02_Analyse_Regles_Metier/Regles_Metier.md)
+- [CSharp ASPNET Core API](Documents/02_Backend/05_CSharp_ASPNET_API/CSharp_ASPNET_Core_API.md)
+- [Inventaire Routes HTTP](Documents/02_Backend/05_CSharp_ASPNET_API/Inventaire_Routes_HTTP.md)
+- [10 Maintenance Commandes EsportifyPlus](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md)
+- [Sauvegarde Restauration](Documents/02_Backend/Sauvegarde%20et%20restauration/Sauvegarde_Restauration.md)
+- [README Documentation](Documents/README_Documentation.md)
+
+<!-- ESPORTIFY-INDEX-UNIQUE-FIN -->
+
+---
+
+<!-- ESPORTIFY-JUSTIFICATIFS-DEBUT -->
+
+## Justificatifs des validations techniques
+
+Résultats historiques des 27 et 28 novembre 2026.
+
+| Contrôle | Résultat | Documentation associée |
+|---|---|---|
+| SSL Labs | A+ | [Protections Application](Documents/02_Backend/14_Securite/Protections_Application.md) |
+| Mozilla Observatory | A+ (120/100) | [Protections Application](Documents/02_Backend/14_Securite/Protections_Application.md) |
+| OWASP ZAP | 0 alerte élevée, moyenne ou faible ; 6 informatives | [Protections Application](Documents/02_Backend/14_Securite/Protections_Application.md) |
+| Internet.nl | 55 % | [Protections Application](Documents/02_Backend/14_Securite/Protections_Application.md) |
+| Tests automatisés | 275/275 | [Git GitHub Integration Continue](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md) · [Resultats Tests](Documents/02_Backend/Tests/Resultats_Tests.md) |
+| Couverture locale | 28,77 % lignes ; 48,73 % branches | [Resultats Tests](Documents/02_Backend/Tests/Resultats_Tests.md) · [Tests Validation Backend](Documents/02_Backend/08_Tests_Validation/Tests_Validation_Backend.md) |
+| Migrations PostgreSQL | 15 | [Dictionnaire Donnees](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md) · [PostgreSQL Migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) · [Protections Application](Documents/02_Backend/14_Securite/Protections_Application.md) |
+| Gitleaks | Aucun secret détecté lors des contrôles documentés | [Git GitHub Integration Continue](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md) · [Tests Validation Backend](Documents/02_Backend/08_Tests_Validation/Tests_Validation_Backend.md) · [Protections Application](Documents/02_Backend/14_Securite/Protections_Application.md) |
+
+### Validation GitHub Actions
+
+- [Historique des exécutions CI](https://github.com/Zero1366/EsportifyPlus/actions)
+- [Workflow de validation](.github/workflows/ci.yml)
+- [Commit technique de référence](https://github.com/Zero1366/EsportifyPlus/commit/f291c08d19163edb8a6800e1a06b1d6b19fab4b6)
+
+### Rapports techniques bruts
+
+Aucun rapport brut correspondant n'a été identifié parmi les fichiers versionnés.
+
+Les résultats sont présentés dans les documents de synthèse et les exécutions GitHub Actions disponibles.
+
+Les documents de synthèse ne remplacent pas les rapports bruts.
+
+Les mesures de couverture locale ne sont pas assimilées à des mesures de couverture CI.
+
+Les artefacts CI sont soumis à leur durée de conservation.
+
+Les audits ne garantissent pas une absence absolue de vulnérabilités.
+
+<!-- ESPORTIFY-JUSTIFICATIFS-FIN -->
+
+---
+
+<!-- ESPORTIFY-REFERENTIEL-DWWM-DEBUT -->
+
+## Correspondance avec le référentiel DWWM
+
+[Référentiel officiel RNCP 37674](https://www.francecompetences.fr/recherche/rncp/37674/)
+
+Cette matrice facilite l'accès aux documents utiles à l'évaluation.
+
+Les correspondances proposées sont des pistes de consultation.
+Elles ne constituent pas une validation officielle des compétences.
+
+| Compétence | Intitulé | Documents associés |
+|---|---|---|
+| CP1 — Front-end | Installer et configurer son environnement de travail en fonction du projet web ou web mobile | [09 Docker Deploiement Complet](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md) · [Commandes Techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md) · [Deploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md) |
+| CP2 — Front-end | Maquetter des interfaces utilisateur web ou web mobile | [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) |
+| CP3 — Front-end | Réaliser des interfaces utilisateur statiques web ou web mobile | [01 Analyse des besoins EsportifyPlus Uniforme Calibri Noir](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx) · [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx) · [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx) |
+| CP4 — Front-end | Développer la partie dynamique des interfaces utilisateur web ou web mobile | [01 Analyse des besoins EsportifyPlus Uniforme Calibri Noir](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx) · [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx) · [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx) |
+| CP5 — Back-end | Mettre en place une base de données relationnelle | [Dictionnaire Donnees](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md) · [PostgreSQL Migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) · [Architecture Technique](Documents/02_Backend/01_Architecture/Architecture_Technique.md) |
+| CP6 — Back-end | Développer des composants d'accès aux données SQL et NoSQL | [Dictionnaire Donnees](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md) · [PostgreSQL Migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) · [Inventaire Crud](Documents/02_Backend/11_CRUD/Inventaire_Crud.md) |
+| CP7 — Back-end | Développer des composants métier côté serveur | [09 Test validation modele vierge](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx) · [Architecture frontend](Documents/01_Frontend/12_Architecture/Architecture_frontend.md) · [Architecture Technique](Documents/02_Backend/01_Architecture/Architecture_Technique.md) |
+| CP8 — Back-end | Documenter le déploiement d'une application dynamique web ou web mobile | [09 Docker Deploiement Complet](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md) · [Commandes Techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md) · [Deploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md) |
+
+La décision de validation appartient au jury.
+
+<!-- ESPORTIFY-REFERENTIEL-DWWM-FIN -->
+
+---
+
+<!-- ESPORTIFY-REPRODUCTIBILITE-DEBUT -->
+
+## Reproduire l'environnement technique
+
+### Prérequis et procédures
+
+- [Installation locale](#installation-et-exécution-locale)
+- [Configuration PostgreSQL](#configuration-postgresql)
+- [Exécution avec Docker](#exécution-avec-docker)
+- [Tests automatisés](#tests-automatisés)
+- [Workflow CI reproductible](.github/workflows/ci.yml)
+
+### Commandes de préparation
+
+Depuis la racine du dépôt :
+
+```powershell
+dotnet restore .\Esportify.Api.slnx
+dotnet build .\Esportify.Api.slnx -c Release
+```
+
+### Configuration PostgreSQL
+
+La préparation de PostgreSQL nécessite une base dédiée,
+un rôle adapté et une chaîne de connexion configurée.
+
+Les migrations sont exécutées avec les droits nécessaires
+à la modification du schéma. Le compte applicatif doit
+disposer uniquement des privilèges utiles à son fonctionnement.
+
+La base de test doit rester distincte de la production.
+
+La configuration exacte des migrations est décrite dans
+le workflow CI et les procédures techniques existantes.
+
+### Scripts SQL disponibles
+
+- [esportify_test_all_migrations.sql](backend/database/database-sql/esportify_test_all_migrations.sql)
+
+### Configuration d'exemple
+
+- [backend/.env.example](backend/.env.example)
+
+Vérifier les paramètres nécessaires avant utilisation.
+
+Exemple générique de chaîne de connexion PostgreSQL, à adapter :
+
+```text
+Host=localhost;Port=5432;Database=BASE_LOCALE;Username=UTILISATEUR_LOCAL;Password=MOT_DE_PASSE_LOCAL
+```
+
+Cet exemple contient uniquement des valeurs fictives.
+
+Les noms des variables et paramètres doivent correspondre à la configuration réelle de l'application.
+
+Ne jamais publier de secrets, de clés SSH ou de mots de passe réels.
+
+<!-- ESPORTIFY-REPRODUCTIBILITE-FIN -->
