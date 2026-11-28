@@ -214,6 +214,51 @@ Les diagrammes sont consultables directement dans GitHub.
 
 <!-- ESPORTIFY-NAVIGATION-FIN -->
 
+<!-- ESPORTIFY-BADGES-DEBUT -->
+
+## Technologies et outils cliquables
+
+Cliquez sur un badge pour consulter la documentation officielle.
+
+**Backend et accès aux données**
+
+[![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square)](https://learn.microsoft.com/dotnet/csharp/) [![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square)](https://dotnet.microsoft.com/) [![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=flat-square)](https://learn.microsoft.com/aspnet/core/) [![Razor Pages](https://img.shields.io/badge/Razor%20Pages-512BD4?style=flat-square)](https://learn.microsoft.com/aspnet/core/razor-pages/) [![ASP.NET Core Identity](https://img.shields.io/badge/ASP.NET%20Core%20Identity-512BD4?style=flat-square)](https://learn.microsoft.com/aspnet/core/security/authentication/identity) [![Entity Framework Core](https://img.shields.io/badge/Entity%20Framework%20Core-512BD4?style=flat-square)](https://learn.microsoft.com/ef/core/) [![Npgsql](https://img.shields.io/badge/Npgsql-336791?style=flat-square)](https://www.npgsql.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square)](https://www.postgresql.org/) [![LiteDB](https://img.shields.io/badge/LiteDB-367C54?style=flat-square)](https://www.litedb.org/) [![pgAdmin](https://img.shields.io/badge/pgAdmin-336791?style=flat-square)](https://www.pgadmin.org/)
+
+**Frontend**
+
+[![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square)](https://developer.mozilla.org/fr/docs/Web/HTML) [![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square)](https://developer.mozilla.org/fr/docs/Web/CSS) [![JavaScript](https://img.shields.io/badge/JavaScript-A58A00?style=flat-square)](https://developer.mozilla.org/fr/docs/Web/JavaScript) [![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square)](https://getbootstrap.com/) [![Sass](https://img.shields.io/badge/Sass-CC6699?style=flat-square)](https://sass-lang.com/) [![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square)](https://nodejs.org/) [![NPM](https://img.shields.io/badge/NPM-CB3837?style=flat-square)](https://docs.npmjs.com/)
+
+**Conception et développement**
+
+[![Visual Studio](https://img.shields.io/badge/Visual%20Studio-5C2D91?style=flat-square)](https://visualstudio.microsoft.com/) [![Figma](https://img.shields.io/badge/Figma-475569?style=flat-square)](https://www.figma.com/) [![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square)](https://learn.microsoft.com/powershell/) [![Markdown](https://img.shields.io/badge/Markdown-475569?style=flat-square)](https://commonmark.org/) [![Mermaid](https://img.shields.io/badge/Mermaid-475569?style=flat-square)](https://mermaid.js.org/) [![EditorConfig](https://img.shields.io/badge/EditorConfig-475569?style=flat-square)](https://editorconfig.org/)
+
+**Versionnement et analyse du code**
+
+[![Git](https://img.shields.io/badge/Git-F05032?style=flat-square)](https://git-scm.com/) [![GitHub](https://img.shields.io/badge/GitHub-24292F?style=flat-square)](https://github.com/) [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square)](https://docs.github.com/actions) [![GitHub CLI](https://img.shields.io/badge/GitHub%20CLI-24292F?style=flat-square)](https://cli.github.com/) [![Repomix](https://img.shields.io/badge/Repomix-475569?style=flat-square)](https://repomix.com/) [![Gitleaks](https://img.shields.io/badge/Gitleaks-475569?style=flat-square)](https://github.com/gitleaks/gitleaks) [![Roslyn](https://img.shields.io/badge/Roslyn-512BD4?style=flat-square)](https://github.com/dotnet/roslyn)
+
+**Tests et qualité**
+
+[![xUnit](https://img.shields.io/badge/xUnit-475569?style=flat-square)](https://xunit.net/) [![Coverlet](https://img.shields.io/badge/Coverlet-475569?style=flat-square)](https://github.com/coverlet-coverage/coverlet) [![NuGet](https://img.shields.io/badge/NuGet-004880?style=flat-square)](https://www.nuget.org/) [![dotnet format](https://img.shields.io/badge/dotnet%20format-512BD4?style=flat-square)](https://learn.microsoft.com/dotnet/core/tools/dotnet-format)
+
+**Infrastructure**
+
+[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square)](https://docs.docker.com/) [![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square)](https://docs.docker.com/compose/) [![AWS EC2](https://img.shields.io/badge/AWS%20EC2-B66D00?style=flat-square)](https://aws.amazon.com/ec2/) [![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square)](https://ubuntu.com/) [![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square)](https://nginx.org/) [![OpenSSH](https://img.shields.io/badge/OpenSSH-475569?style=flat-square)](https://www.openssh.com/) [![DuckDNS](https://img.shields.io/badge/DuckDNS-367C54?style=flat-square)](https://www.duckdns.org/) [![Brevo](https://img.shields.io/badge/Brevo-00875A?style=flat-square)](https://www.brevo.com/)
+
+**Audits de sécurité**
+
+[![SSL Labs](https://img.shields.io/badge/SSL%20Labs-16845B?style=flat-square)](https://www.ssllabs.com/ssltest/) [![Mozilla Observatory](https://img.shields.io/badge/Mozilla%20Observatory-16845B?style=flat-square)](https://developer.mozilla.org/en-US/observatory) [![Internet.nl](https://img.shields.io/badge/Internet.nl-475569?style=flat-square)](https://internet.nl/) [![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-475569?style=flat-square)](https://www.zaproxy.org/)
+
+### Consulter le projet
+
+- [Acces rapide au projet](#acc%C3%A8s-rapide-au-projet)
+- [Consulter les documents techniques](#navigation-documentaire)
+- [Consulter les schemas techniques](#index-des-sch%C3%A9mas-techniques)
+- [Consulter le catalogue complet](#catalogue-documentaire-complet)
+- [Consulter les descriptions des outils](#r%C3%A9f%C3%A9rences-techniques-officielles)
+
+<!-- ESPORTIFY-BADGES-FIN -->
+
+
 
 ## Présentation du projet
 
