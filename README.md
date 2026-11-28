@@ -398,3 +398,106 @@ sans privilèges de superutilisateur.
 
 La base temporaire `esportify_test` est indépendante
 de la production AWS.
+
+---
+
+<!-- ESPORTIFY-REFERENCES-OFFICIELLES-DEBUT -->
+
+## Références techniques officielles
+
+Les ressources suivantes correspondent aux technologies
+et outils employés dans le cycle de développement,
+de validation et de déploiement d'Esportify+.
+
+### Backend et accès aux données
+
+| Technologie | Documentation officielle | Fonction |
+|---|---|---|
+| C# | [Microsoft Learn](https://learn.microsoft.com/dotnet/csharp/) | Langage de développement |
+| .NET | [dotnet.microsoft.com](https://dotnet.microsoft.com/) | Plateforme applicative |
+| ASP.NET Core | [Microsoft Learn](https://learn.microsoft.com/aspnet/core/) | Framework web |
+| Razor Pages | [Microsoft Learn](https://learn.microsoft.com/aspnet/core/razor-pages/) | Interfaces côté serveur |
+| ASP.NET Core Identity | [Microsoft Learn](https://learn.microsoft.com/aspnet/core/security/authentication/identity) | Authentification et gestion des comptes |
+| Entity Framework Core | [Microsoft Learn](https://learn.microsoft.com/ef/core/) | ORM et migrations |
+| Npgsql | [npgsql.org](https://www.npgsql.org/) | Connexion .NET à PostgreSQL |
+| PostgreSQL | [postgresql.org](https://www.postgresql.org/) | Base relationnelle |
+| LiteDB | [litedb.org](https://www.litedb.org/) | Stockage documentaire |
+| pgAdmin | [pgadmin.org](https://www.pgadmin.org/) | Administration PostgreSQL |
+
+### Frontend
+
+| Technologie | Documentation officielle | Fonction |
+|---|---|---|
+| HTML | [MDN](https://developer.mozilla.org/fr/docs/Web/HTML) | Structure des interfaces |
+| CSS | [MDN](https://developer.mozilla.org/fr/docs/Web/CSS) | Présentation graphique |
+| JavaScript | [MDN](https://developer.mozilla.org/fr/docs/Web/JavaScript) | Interactions côté client |
+| Bootstrap | [getbootstrap.com](https://getbootstrap.com/) | Composants responsive |
+| Sass | [sass-lang.com](https://sass-lang.com/) | Organisation des styles SCSS |
+| Node.js | [nodejs.org](https://nodejs.org/) | Outils de développement frontend |
+| NPM | [docs.npmjs.com](https://docs.npmjs.com/) | Gestion des dépendances |
+
+### Conception et développement
+
+| Outil | Ressource officielle | Fonction |
+|---|---|---|
+| Visual Studio | [visualstudio.microsoft.com](https://visualstudio.microsoft.com/) | Développement et débogage |
+| Figma | [figma.com](https://www.figma.com/) | Conception des interfaces |
+| PowerShell | [Microsoft Learn](https://learn.microsoft.com/powershell/) | Automatisation technique |
+| Markdown | [CommonMark](https://commonmark.org/) | Documentation structurée |
+| Mermaid | [mermaid.js.org](https://mermaid.js.org/) | Diagrammes techniques |
+| EditorConfig | [editorconfig.org](https://editorconfig.org/) | Conventions de code |
+
+### Versionnement et analyse du code
+
+| Outil | Ressource officielle | Fonction |
+|---|---|---|
+| Git | [git-scm.com](https://git-scm.com/) | Gestion des versions |
+| GitHub | [github.com](https://github.com/) | Hébergement du dépôt |
+| GitHub Actions | [docs.github.com/actions](https://docs.github.com/actions) | Intégration continue |
+| GitHub CLI | [cli.github.com](https://cli.github.com/) | Automatisation GitHub |
+| Repomix | [repomix.com](https://repomix.com/) | Regroupement du contexte source |
+| Gitleaks | [Dépôt officiel](https://github.com/gitleaks/gitleaks) | Détection de secrets |
+| Roslyn | [Dépôt officiel](https://github.com/dotnet/roslyn) | Compilation et analyse C# |
+
+### Tests et qualité
+
+| Outil | Ressource officielle | Fonction |
+|---|---|---|
+| xUnit | [xunit.net](https://xunit.net/) | Tests automatisés |
+| Coverlet | [Dépôt officiel](https://github.com/coverlet-coverage/coverlet) | Mesure de couverture |
+| NuGet | [nuget.org](https://www.nuget.org/) | Gestion des packages .NET |
+| dotnet format | [Microsoft Learn](https://learn.microsoft.com/dotnet/core/tools/dotnet-format) | Vérification du formatage |
+
+### Infrastructure
+
+| Technologie | Ressource officielle | Fonction |
+|---|---|---|
+| Docker | [docs.docker.com](https://docs.docker.com/) | Conteneurisation |
+| Docker Compose | [Documentation officielle](https://docs.docker.com/compose/) | Organisation des services |
+| AWS EC2 | [aws.amazon.com/ec2](https://aws.amazon.com/ec2/) | Hébergement |
+| Ubuntu | [ubuntu.com](https://ubuntu.com/) | Environnement Linux |
+| Nginx | [nginx.org](https://nginx.org/) | Reverse proxy |
+| OpenSSH | [openssh.com](https://www.openssh.com/) | Administration distante |
+| DuckDNS | [duckdns.org](https://www.duckdns.org/) | Nom de domaine |
+| Brevo | [brevo.com](https://www.brevo.com/) | Courriels transactionnels |
+
+### Audits de sécurité
+
+| Outil | Ressource officielle | Périmètre |
+|---|---|---|
+| SSL Labs | [SSL Server Test](https://www.ssllabs.com/ssltest/) | TLS et HTTPS |
+| Mozilla Observatory | [HTTP Observatory](https://developer.mozilla.org/en-US/observatory) | En-têtes HTTP |
+| Internet.nl | [internet.nl](https://internet.nl/) | Standards Internet |
+| OWASP ZAP | [zaproxy.org](https://www.zaproxy.org/) | Analyse dynamique |
+
+Les références sont fournies pour faciliter la compréhension,
+la maintenance et la reproduction de l'environnement technique.
+
+Les outils d'analyse et de développement ne constituent pas
+nécessairement des dépendances de production.
+
+Les procédures détaillées de versionnement, d'analyse du dépôt
+et d'intégration continue figurent dans la
+[documentation Git et GitHub Actions](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md).
+
+<!-- ESPORTIFY-REFERENCES-OFFICIELLES-FIN -->
