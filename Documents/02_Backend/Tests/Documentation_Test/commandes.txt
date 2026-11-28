@@ -1,0 +1,8 @@
+07_Compilation_Release | dotnet build Esportify.Api.slnx -c Release --nologo | exit=0
+08_Tests_Release | dotnet test Esportify.Api.Tests/Esportify.Api.Tests.csproj -c Release --nologo --logger console;verbosity=minimal | exit=1
+09_Dependances_Vulnerables | dotnet list Esportify.Api.slnx package --vulnerable --include-transitive | exit=0
+10_Migrations_EF | dotnet ef migrations list --no-connect --project backend/Esportify.Api.csproj --startup-project backend/Esportify.Api.csproj | exit=1
+07_Compilation_Release | dotnet build Esportify.Api.slnx -c Release --nologo | exit=0
+08_Tests_Release | dotnet test Esportify.Api.Tests/Esportify.Api.Tests.csproj -c Release --nologo --logger console;verbosity=minimal | exit=0
+09_Dependances_Vulnerables | dotnet list Esportify.Api.slnx package --vulnerable --include-transitive | exit=0
+10_Migrations_EF | dotnet ef migrations list --no-connect --project backend/Esportify.Api.csproj --startup-project backend/Esportify.Api.csproj | exit=0

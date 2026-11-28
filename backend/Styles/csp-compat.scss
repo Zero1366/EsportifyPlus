@@ -1,0 +1,10 @@
+[data-es-style="max-960"] { max-width: 960px; }
+[data-es-style="max-720"] { max-width: 720px; }
+[data-es-style="max-640"] { max-width: 640px; }
+[data-es-style="min-220"] { min-width: 220px; }
+[data-es-style="pre-wrap"] { white-space: pre-wrap; }
+[data-es-style="progress-height"] { height: 0.75rem; }
+[data-es-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+}

@@ -1,0 +1,8 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Esportify.Api -> D:\A retravailler\esportify-plus-main\esportify-plus-main\backend\bin\Release\net10.0\Esportify.Api.dll
+  Esportify.Api.Tests -> D:\A retravailler\esportify-plus-main\esportify-plus-main\Esportify.Api.Tests\bin\Release\net10.0\Esportify.Api.Tests.dll
+Test run for D:\A retravailler\esportify-plus-main\esportify-plus-main\Esportify.Api.Tests\bin\Release\net10.0\Esportify.Api.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   275, Skipped:     0, Total:   275, Duration: 4 s - Esportify.Api.Tests.dll (net10.0)

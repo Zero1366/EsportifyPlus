@@ -66,7 +66,7 @@ public class ProjectNotesService
                 environment.ContentRootPath,
                 "App_Data",
                 "nosql",
-                "project_notes.db");
+                "project-notes.db");
         }
 
         if (!Path.IsPathFullyQualified(configuredPath))

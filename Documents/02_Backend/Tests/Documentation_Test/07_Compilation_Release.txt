@@ -1,0 +1,10 @@
+﻿  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Esportify.Api -> D:\A retravailler\esportify-plus-main\esportify-plus-main\backend\bin\Release\net10.0\Esportify.Api.dll
+  Esportify.Api.Tests -> D:\A retravailler\esportify-plus-main\esportify-plus-main\Esportify.Api.Tests\bin\Release\net10.0\Esportify.Api.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.25

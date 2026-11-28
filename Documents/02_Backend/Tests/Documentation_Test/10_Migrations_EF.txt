@@ -1,0 +1,18 @@
+﻿Build started...
+Build succeeded.
+20261015111322_InitialIdentity
+20261018212117_AddTournaments
+20261019114857_RenameOrganizerToAdmin
+20261020180736_AddTournamentRegistrations
+20261023140147_LimitDisplayNameLength
+20261027153639_AddFriendlyMatches
+20261027224100_AddTournamentResults
+20261028193042_AddTournamentPerformanceStats
+20261029123551_AddTournamentSimulation
+20261029234918_AddFriendlyMatchRegistrations
+20261030123257_AddCommunityEvents
+20261101150216_AddEventParticipationAndActivity
+20261101150753_AddTournamentOfficialCommunityType
+20261117204621_AddTournamentQuickMode
+20261118235736_AddTournamentAndEventVisibility
+Pending status not shown. Unable to determine which migrations have been applied. This can happen when your project uses a version of Entity Framework Core lower than 5.0.0 or when an error occurs while accessing the database.

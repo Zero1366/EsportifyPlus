@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication;
 using Esportify.Api;
 using Esportify.Api.Data;
 using Esportify.Api.Models;
@@ -53,6 +54,17 @@ if (!builder.Environment.IsEnvironment(AppEnvironmentNames.Testing) &&
 
 builder.Services.AddControllersWithViews();
 
+// Securisation du cookie temporaire MVC.
+builder.Services.Configure<
+    Microsoft.AspNetCore.Mvc.CookieTempDataProviderOptions>(
+    options =>
+    {
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+    });
+
+
 // Associer les politiques de limitation aux pages Razor concernées.
 builder.Services.AddRazorPages(options =>
 {
@@ -76,12 +88,47 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddHsts(options =>
 {
-    options.MaxAge = TimeSpan.FromDays(30);
+    options.MaxAge = TimeSpan.FromDays(365);
     options.IncludeSubDomains = false;
     options.Preload = false;
 });
 
+
+// Fournisseur dedie a la confirmation d'adresse e-mail.
+builder.Services.Configure<IdentityOptions>(options =>
+{
+    options.Tokens.EmailConfirmationTokenProvider =
+        "EsportifyEmailConfirmation";
+
+    options.Tokens.PasswordResetTokenProvider =
+        TokenOptions.DefaultProvider;
+});
+
+builder.Services.Configure<
+    EsportifyEmailConfirmationTokenOptions>(options =>
+{
+    options.Name = "EsportifyEmailConfirmation";
+    options.TokenLifespan = TimeSpan.FromHours(1);
+});
+
 var app = builder.Build();
+
+// Prise en charge du proxy inverse HTTPS.
+if (System.Net.IPAddress.TryParse(
+    app.Configuration["ReverseProxy:KnownProxy"],
+    out var proxyAddress))
+{
+    app.UseForwardedHeaders(
+        new Microsoft.AspNetCore.Builder.ForwardedHeadersOptions
+        {
+            ForwardedHeaders =
+                Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedFor |
+                Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto,
+            KnownProxies = { proxyAddress },
+            ForwardLimit = 1
+        });
+}
+
 
 if (bootstrapAdmin && !app.Environment.IsDevelopment())
 {
@@ -165,6 +212,73 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapRazorPages();
+
+// Renouvellement explicite apres interaction utilisateur.
+app.MapPost("/session/activity", async (
+    HttpContext context,
+    Microsoft.AspNetCore.Antiforgery.IAntiforgery antiforgery) =>
+{
+    context.Response.Headers.CacheControl = "no-store";
+
+    var auth = await context.AuthenticateAsync(
+        IdentityConstants.ApplicationScheme);
+
+    if (!auth.Succeeded || auth.Principal is null
+        || auth.Properties is null)
+    {
+        return Results.Unauthorized();
+    }
+
+    try
+    {
+        await antiforgery.ValidateRequestAsync(context);
+    }
+    catch (Microsoft.AspNetCore.Antiforgery.AntiforgeryValidationException)
+    {
+        return Results.BadRequest();
+    }
+
+    var minutes = auth.Principal.IsInRole("Admin") ? 15 : 60;
+
+    auth.Properties.IssuedUtc = DateTimeOffset.UtcNow;
+    auth.Properties.ExpiresUtc =
+        DateTimeOffset.UtcNow.AddMinutes(minutes);
+
+    await context.SignInAsync(
+        IdentityConstants.ApplicationScheme,
+        auth.Principal,
+        auth.Properties);
+
+    return Results.Ok(new { seconds = minutes * 60 });
+});
+
+// Verification de session sans renouvellement d'inactivite.
+app.MapGet("/session/status", async (HttpContext context) =>
+{
+    context.Response.Headers.CacheControl = "no-store";
+
+    var auth = await context.AuthenticateAsync(
+        IdentityConstants.ApplicationScheme);
+
+    if (!auth.Succeeded || auth.Properties is null
+        || !auth.Properties.Items.TryGetValue(
+            "esportify-idle-deadline", out var value)
+        || !long.TryParse(value, out var deadline))
+    {
+        return Results.Unauthorized();
+    }
+
+    var remaining = deadline -
+        DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+
+    if (remaining <= 0)
+    {
+        return Results.Unauthorized();
+    }
+
+    return Results.Ok(new { seconds = remaining });
+});
+
 
 if (!app.Environment.IsEnvironment(AppEnvironmentNames.Testing) &&
     !app.Environment.IsEnvironment("Migration"))
@@ -265,12 +379,13 @@ static void ConfigureIdentity(WebApplicationBuilder builder)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<AppDbContext>()
     .AddSignInManager()
-    .AddDefaultTokenProviders();
+    .AddDefaultTokenProviders()
+    .AddTokenProvider<EsportifyEmailConfirmationTokenProvider<AppUser>>("EsportifyEmailConfirmation");
 
     builder.Services.Configure<DataProtectionTokenProviderOptions>(
         options =>
         {
-            options.TokenLifespan = TimeSpan.FromHours(2);
+            options.TokenLifespan = TimeSpan.FromMinutes(30);
         });
 
     builder.Services.Configure<SecurityStampValidatorOptions>(
@@ -303,8 +418,50 @@ static void ConfigureAuthentication(
 
             options.Cookie.SameSite = SameSiteMode.Lax;
 
+            // Expiration des sessions selon les privileges.
             options.ExpireTimeSpan = TimeSpan.FromHours(1);
-            options.SlidingExpiration = true;
+            options.SlidingExpiration = false;
+
+            options.Events.OnSigningIn = context =>
+            {
+                var minutes = context.Principal?.IsInRole("Admin") == true
+                    ? 15 : 60;
+
+                var now = DateTimeOffset.UtcNow;
+                var deadline = now.AddMinutes(minutes);
+
+                context.Properties.IssuedUtc = now;
+                context.Properties.ExpiresUtc = deadline;
+
+                context.Properties.Items["esportify-idle-deadline"] =
+                    deadline.ToUnixTimeSeconds().ToString(
+                        System.Globalization.CultureInfo.InvariantCulture);
+
+                return Task.CompletedTask;
+            };
+
+            // Conserver le controle SecurityStamp d'Identity.
+            var previousValidator = options.Events.OnValidatePrincipal;
+
+            options.Events.OnValidatePrincipal = async context =>
+            {
+                if (!context.Properties.Items.TryGetValue(
+                        "esportify-idle-deadline", out var value)
+                    || !long.TryParse(value, out var deadline)
+                    || DateTimeOffset.UtcNow.ToUnixTimeSeconds() >= deadline)
+                {
+                    context.RejectPrincipal();
+
+                    await Microsoft.AspNetCore.Authentication
+                        .AuthenticationHttpContextExtensions.SignOutAsync(
+                            context.HttpContext,
+                            IdentityConstants.ApplicationScheme);
+
+                    return;
+                }
+
+                await previousValidator(context);
+            };
         });
 }
 
@@ -409,9 +566,24 @@ static async Task ApplySecurityHeaders(
 
         headers["X-Frame-Options"] = "DENY";
 
-        // Politique minimale compatible avec les scripts et styles existants.
+        // Politique CSP restrictive.
         headers["Content-Security-Policy"] =
-            "frame-ancestors 'none'; object-src 'none'; base-uri 'self'";
+            "default-src 'self'; " +
+            "script-src 'self'; " +
+            "script-src-attr 'none'; " +
+            "style-src 'self'; " +
+            "style-src-attr 'none'; " +
+            "img-src 'self' data:; " +
+            "font-src 'self'; " +
+            "connect-src 'self'; " +
+            "media-src 'self'; " +
+            "manifest-src 'self'; " +
+            "frame-src 'none'; " +
+            "worker-src 'self'; " +
+            "frame-ancestors 'none'; " +
+            "object-src 'none'; " +
+            "base-uri 'self'; " +
+            "form-action 'self'";
 
         if (context.User.Identity?.IsAuthenticated == true)
         {

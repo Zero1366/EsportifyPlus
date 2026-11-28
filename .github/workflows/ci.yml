@@ -1,0 +1,142 @@
+name: Esportify+ - Continuous Integration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: esportify-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: esportify_test
+          POSTGRES_USER: esportify_owner
+          POSTGRES_PASSWORD: ci_test_only
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U esportify_owner -d esportify_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+      ESPORTIFY_TEST_CONNECTION: >-
+        Host=127.0.0.1;Port=5432;Database=esportify_test;Username=esportify_owner;Password=ci_test_only
+
+      ESPORTIFY_DESIGNTIME_TARGET: esportify_test
+      ESPORTIFY_DESIGNTIME_HOST: 127.0.0.1
+      ESPORTIFY_DESIGNTIME_PORT: 5432
+
+      ESPORTIFY_DESIGNTIME_CONNECTION: >-
+        Host=127.0.0.1;Port=5432;Database=esportify_test;Username=esportify_owner;Password=ci_test_only
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Restore NuGet
+        run: |
+          dotnet restore backend/Esportify.Api.csproj
+          dotnet restore Esportify.Api.Tests/Esportify.Api.Tests.csproj
+
+      - name: Restore NPM
+        working-directory: backend
+        run: npm ci
+
+      - name: NPM security audit
+        working-directory: backend
+        run: npm audit --audit-level=high
+
+      - name: Release build
+        run: |
+          dotnet build Esportify.Api.Tests/Esportify.Api.Tests.csproj \
+            --configuration Release \
+            --no-restore \
+            -p:RunAnalyzers=true \
+            -p:EnableNETAnalyzers=true \
+            -p:AnalysisLevel=latest-recommended
+
+      - name: CSharp formatting
+        run: |
+          dotnet format backend/Esportify.Api.csproj \
+            --verify-no-changes --no-restore --severity warn
+
+          dotnet format Esportify.Api.Tests/Esportify.Api.Tests.csproj \
+            --verify-no-changes --no-restore --severity warn
+
+      - name: Install EF Core
+        run: |
+          dotnet tool install dotnet-ef \
+            --tool-path "$RUNNER_TEMP/ef-tools" \
+            --version 10.0.0
+
+      - name: Apply test migrations
+        run: |
+          "$RUNNER_TEMP/ef-tools/dotnet-ef" database update \
+            --project backend/Esportify.Api.csproj \
+            --startup-project backend/Esportify.Api.csproj
+
+      - name: Automated tests
+        env:
+          ESPORTIFY_P04_WRITE_TEST: YES_TEST_DB_ONLY
+        run: |
+          dotnet test Esportify.Api.Tests/Esportify.Api.Tests.csproj \
+            --configuration Release \
+            --no-build \
+            --logger "trx;LogFileName=Validation_CI.trx" \
+            --collect:"XPlat Code Coverage" \
+            --results-directory "$RUNNER_TEMP/test-results"
+
+      - name: NuGet vulnerability audit
+        run: |
+          dotnet list backend/Esportify.Api.csproj \
+            package --vulnerable --include-transitive
+
+          dotnet list Esportify.Api.Tests/Esportify.Api.Tests.csproj \
+            package --vulnerable --include-transitive
+
+      - name: Docker build
+        run: |
+          docker build \
+            -f backend/Dockerfile \
+            -t esportify-plus:ci \
+            backend
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: esportify-validation-reports
+          path: ${{ runner.temp }}/test-results
+          if-no-files-found: warn
+          retention-days: 30

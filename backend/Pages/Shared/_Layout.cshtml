@@ -98,6 +98,8 @@
     <link rel="stylesheet"
           href="~/css/accessibility.css"
           asp-append-version="true" />
+    <link rel="icon" type="image/png" href="~/Logo/logo.png" asp-append-version="true">
+    <link rel="stylesheet" href="~/css/csp-compat.css" asp-append-version="true">
 </head>
 
 <body class="d-flex flex-column min-vh-100">
@@ -164,10 +166,10 @@
                     <!-- Compétitions -->
                     <details class="@competitionsNavClass"
                              inert="@(!signedIn)"
-                             style="@(signedIn ? null : "opacity: 0.55; cursor: not-allowed;")">
+                             data-es-disabled="@(signedIn ? "false" : "true")">
 
                         <summary aria-label="@(signedIn ? "Compétitions : choisir une rubrique" : "Compétitions : connexion nécessaire")"
-                                 aria-disabled="@(!signedIn)"
+                                 aria-disabled="@(signedIn ? "false" : "true")"
                                  title="@(signedIn ? null : "Connectez-vous pour accéder aux compétitions")">
 
                             <svg viewBox="0 0 24 24"
@@ -624,6 +626,18 @@
             defer></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <form id="session-activity-token" hidden>
+            @Html.AntiForgeryToken()
+        </form>
+
+        <script src="~/js/session-inactivity.js"
+                asp-append-version="true"
+                defer></script>
+    }
 
 </body>
 </html>
