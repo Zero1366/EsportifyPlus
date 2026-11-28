@@ -1,6 +1,98 @@
 
 # Esportify+
 
+<!-- ESPORTIFY-BADGES-DEBUT -->
+
+<div align="center">
+
+**Application web de gestion de compétitions esport**
+
+[![Application en ligne](https://img.shields.io/static/v1?label=&message=Application%20en%20ligne&color=16845B&style=flat-square)](https://esportify.duckdns.org/)
+[![275 sur 275 tests](https://img.shields.io/static/v1?label=&message=275%20sur%20275%20tests&color=16845B&style=flat-square)](Documents/02_Backend/Tests/Resultats_Tests.md)
+[![SSL Labs A+](https://img.shields.io/static/v1?label=&message=SSL%20Labs%20A%2B&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md)
+[![Intégration continue](https://github.com/Zero1366/EsportifyPlus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zero1366/EsportifyPlus/actions)
+
+</div>
+
+---
+
+## Explorer le projet
+
+La documentation est organisée comme un classeur technique.
+
+Sélectionnez une technologie ou une rubrique pour accéder
+directement aux ressources correspondantes.
+
+Les résultats présentés correspondent aux validations
+documentées des 27 et 28 novembre 2026.
+
+### 01 - Conception et interfaces
+
+Maquettes, interfaces et accessibilité.
+
+[![Maquettes](https://img.shields.io/static/v1?label=&message=Maquettes&color=7952B3&style=flat-square)](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) [![Frontend](https://img.shields.io/static/v1?label=&message=Frontend&color=7952B3&style=flat-square)](Documents/01_Frontend/) [![Accessibilité](https://img.shields.io/static/v1?label=&message=Accessibilit%C3%A9&color=7952B3&style=flat-square)](Documents/01_Frontend/) [![Bootstrap](https://img.shields.io/static/v1?label=&message=Bootstrap&color=7952B3&style=flat-square)](Documents/01_Frontend/) [![SCSS](https://img.shields.io/static/v1?label=&message=SCSS&color=7952B3&style=flat-square)](#compilation-des-fichiers-scss) [![JavaScript](https://img.shields.io/static/v1?label=&message=JavaScript&color=7952B3&style=flat-square)](Documents/01_Frontend/)
+
+[Consulter la rubrique complète](Documents/01_Frontend/)
+
+### 02 - Développement applicatif
+
+Architecture, services et règles métier.
+
+[![Architecture](https://img.shields.io/static/v1?label=&message=Architecture&color=512BD4&style=flat-square)](Documents/02_Backend/01_Architecture/Architecture_Technique.md) [![C#](https://img.shields.io/static/v1?label=&message=C%23&color=512BD4&style=flat-square)](Documents/02_Backend/01_Architecture/Architecture_Technique.md) [![ASP.NET Core](https://img.shields.io/static/v1?label=&message=ASP.NET%20Core&color=512BD4&style=flat-square)](Documents/02_Backend/01_Architecture/Architecture_Technique.md) [![Razor Pages](https://img.shields.io/static/v1?label=&message=Razor%20Pages&color=512BD4&style=flat-square)](Documents/01_Frontend/) [![CRUD](https://img.shields.io/static/v1?label=&message=CRUD&color=512BD4&style=flat-square)](Documents/02_Backend/) [![Fonctionnalités](https://img.shields.io/static/v1?label=&message=Fonctionnalit%C3%A9s&color=512BD4&style=flat-square)](#fonctionnalit%C3%A9s) [![Code source](https://img.shields.io/static/v1?label=&message=Code%20source&color=512BD4&style=flat-square)](backend/)
+
+[Consulter la rubrique complète](Documents/02_Backend/)
+
+### 03 - Gestion des données
+
+Modélisation, migrations et persistance.
+
+[![PostgreSQL](https://img.shields.io/static/v1?label=&message=PostgreSQL&color=336791&style=flat-square)](Documents/02_Backend/) [![Entity Framework Core](https://img.shields.io/static/v1?label=&message=Entity%20Framework%20Core&color=336791&style=flat-square)](Documents/02_Backend/) [![Migrations](https://img.shields.io/static/v1?label=&message=Migrations&color=336791&style=flat-square)](Documents/02_Backend/) [![LiteDB](https://img.shields.io/static/v1?label=&message=LiteDB&color=336791&style=flat-square)](#architecture-technique) [![SQL](https://img.shields.io/static/v1?label=&message=SQL&color=336791&style=flat-square)](Documents/02_Backend/)
+
+### 04 - Sécurité et protections
+
+Authentification, permissions et audits.
+
+[![Authentification](https://img.shields.io/static/v1?label=&message=Authentification&color=16845B&style=flat-square)](Documents/02_Backend/) [![Identity](https://img.shields.io/static/v1?label=&message=Identity&color=16845B&style=flat-square)](Documents/02_Backend/) [![Autorisations](https://img.shields.io/static/v1?label=&message=Autorisations&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Matrice_Permissions.md) [![Protections applicatives](https://img.shields.io/static/v1?label=&message=Protections%20applicatives&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![SSL Labs](https://img.shields.io/static/v1?label=&message=SSL%20Labs&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![Mozilla Observatory](https://img.shields.io/static/v1?label=&message=Mozilla%20Observatory&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![Internet.nl](https://img.shields.io/static/v1?label=&message=Internet.nl&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md) [![OWASP ZAP](https://img.shields.io/static/v1?label=&message=OWASP%20ZAP&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md)
+
+### 05 - Versionnement et analyse
+
+Fonctionnement, commandes et schémas des outils.
+
+[![Git](https://img.shields.io/static/v1?label=&message=Git&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#a-git--fonctionnement-et-gestion-des-versions) [![GitHub](https://img.shields.io/static/v1?label=&message=GitHub&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#b-github--h%C3%A9bergement-du-d%C3%A9p%C3%B4t) [![GitHub CLI](https://img.shields.io/static/v1?label=&message=GitHub%20CLI&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#e-github-cli--consultation-et-automatisation) [![Repomix](https://img.shields.io/static/v1?label=&message=Repomix&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#d-repomix--analyse-structur%C3%A9e-du-d%C3%A9p%C3%B4t) [![Gitleaks](https://img.shields.io/static/v1?label=&message=Gitleaks&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#c-gitleaks--d%C3%A9tection-des-secrets) [![PowerShell](https://img.shields.io/static/v1?label=&message=PowerShell&color=B45309&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#g-powershell--automatisation-des-op%C3%A9rations) [![Mermaid](https://img.shields.io/static/v1?label=&message=Mermaid&color=B45309&style=flat-square)](#index-des-sch%C3%A9mas-techniques)
+
+[Consulter la rubrique complète](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+
+### 06 - Qualité et validation
+
+Tests, résultats et intégration continue.
+
+[![xUnit](https://img.shields.io/static/v1?label=&message=xUnit&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Tests_automatises.md) [![Tests manuels](https://img.shields.io/static/v1?label=&message=Tests%20manuels&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Tests_Manuels.md) [![275 tests réussis](https://img.shields.io/static/v1?label=&message=275%20tests%20r%C3%A9ussis&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Resultats_Tests.md) [![GitHub Actions](https://img.shields.io/static/v1?label=&message=GitHub%20Actions&color=0D9488&style=flat-square)](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#f-github-actions--int%C3%A9gration-continue) [![Coverlet](https://img.shields.io/static/v1?label=&message=Coverlet&color=0D9488&style=flat-square)](Documents/02_Backend/Tests/Resultats_Tests.md) [![Roslyn](https://img.shields.io/static/v1?label=&message=Roslyn&color=0D9488&style=flat-square)](#analyse-statique) [![Rapports CI](https://img.shields.io/static/v1?label=&message=Rapports%20CI&color=0D9488&style=flat-square)](https://github.com/Zero1366/EsportifyPlus/actions)
+
+### 07 - Infrastructure et déploiement
+
+Conteneurs et environnement de production.
+
+[![Docker](https://img.shields.io/static/v1?label=&message=Docker&color=475569&style=flat-square)](#ex%C3%A9cution-avec-docker) [![Docker Compose](https://img.shields.io/static/v1?label=&message=Docker%20Compose&color=475569&style=flat-square)](#ex%C3%A9cution-avec-docker) [![AWS EC2](https://img.shields.io/static/v1?label=&message=AWS%20EC2&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![Ubuntu](https://img.shields.io/static/v1?label=&message=Ubuntu&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![Nginx](https://img.shields.io/static/v1?label=&message=Nginx&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![DuckDNS](https://img.shields.io/static/v1?label=&message=DuckDNS&color=475569&style=flat-square)](#d%C3%A9ploiement-en-production) [![Brevo](https://img.shields.io/static/v1?label=&message=Brevo&color=475569&style=flat-square)](#architecture-technique)
+
+### 08 - Ressources de certification
+
+Documents et preuves de réalisation.
+
+[![Preuves](https://img.shields.io/static/v1?label=&message=Preuves&color=9333EA&style=flat-square)](#catalogue-documentaire-complet) [![Captures](https://img.shields.io/static/v1?label=&message=Captures&color=9333EA&style=flat-square)](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) [![Schémas techniques](https://img.shields.io/static/v1?label=&message=Sch%C3%A9mas%20techniques&color=9333EA&style=flat-square)](#index-des-sch%C3%A9mas-techniques) [![Catalogue complet](https://img.shields.io/static/v1?label=&message=Catalogue%20complet&color=9333EA&style=flat-square)](#catalogue-documentaire-complet) [![Références officielles](https://img.shields.io/static/v1?label=&message=R%C3%A9f%C3%A9rences%20officielles&color=9333EA&style=flat-square)](#r%C3%A9f%C3%A9rences-techniques-officielles)
+
+[Consulter la rubrique complète](#catalogue-documentaire-complet)
+
+---
+
+**Navigation complémentaire**
+
+- [Documentation par catégorie](#navigation-documentaire)
+- [Index des diagrammes](#index-des-sch%C3%A9mas-techniques)
+- [Catalogue documentaire complet](#catalogue-documentaire-complet)
+- [Sites officiels des technologies](#r%C3%A9f%C3%A9rences-techniques-officielles)
+
+<!-- ESPORTIFY-BADGES-FIN -->
+
 <!-- ESPORTIFY-NAVIGATION-DEBUT -->
 
 ## Accès rapide au projet
@@ -214,49 +306,7 @@ Les diagrammes sont consultables directement dans GitHub.
 
 <!-- ESPORTIFY-NAVIGATION-FIN -->
 
-<!-- ESPORTIFY-BADGES-DEBUT -->
 
-## Technologies et outils cliquables
-
-Cliquez sur un badge pour consulter la documentation officielle.
-
-**Backend et accès aux données**
-
-[![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square)](https://learn.microsoft.com/dotnet/csharp/) [![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square)](https://dotnet.microsoft.com/) [![ASP.NET Core](https://img.shields.io/badge/ASP.NET%20Core-512BD4?style=flat-square)](https://learn.microsoft.com/aspnet/core/) [![Razor Pages](https://img.shields.io/badge/Razor%20Pages-512BD4?style=flat-square)](https://learn.microsoft.com/aspnet/core/razor-pages/) [![ASP.NET Core Identity](https://img.shields.io/badge/ASP.NET%20Core%20Identity-512BD4?style=flat-square)](https://learn.microsoft.com/aspnet/core/security/authentication/identity) [![Entity Framework Core](https://img.shields.io/badge/Entity%20Framework%20Core-512BD4?style=flat-square)](https://learn.microsoft.com/ef/core/) [![Npgsql](https://img.shields.io/badge/Npgsql-336791?style=flat-square)](https://www.npgsql.org/) [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square)](https://www.postgresql.org/) [![LiteDB](https://img.shields.io/badge/LiteDB-367C54?style=flat-square)](https://www.litedb.org/) [![pgAdmin](https://img.shields.io/badge/pgAdmin-336791?style=flat-square)](https://www.pgadmin.org/)
-
-**Frontend**
-
-[![HTML](https://img.shields.io/badge/HTML-E34F26?style=flat-square)](https://developer.mozilla.org/fr/docs/Web/HTML) [![CSS](https://img.shields.io/badge/CSS-1572B6?style=flat-square)](https://developer.mozilla.org/fr/docs/Web/CSS) [![JavaScript](https://img.shields.io/badge/JavaScript-A58A00?style=flat-square)](https://developer.mozilla.org/fr/docs/Web/JavaScript) [![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?style=flat-square)](https://getbootstrap.com/) [![Sass](https://img.shields.io/badge/Sass-CC6699?style=flat-square)](https://sass-lang.com/) [![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square)](https://nodejs.org/) [![NPM](https://img.shields.io/badge/NPM-CB3837?style=flat-square)](https://docs.npmjs.com/)
-
-**Conception et développement**
-
-[![Visual Studio](https://img.shields.io/badge/Visual%20Studio-5C2D91?style=flat-square)](https://visualstudio.microsoft.com/) [![Figma](https://img.shields.io/badge/Figma-475569?style=flat-square)](https://www.figma.com/) [![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square)](https://learn.microsoft.com/powershell/) [![Markdown](https://img.shields.io/badge/Markdown-475569?style=flat-square)](https://commonmark.org/) [![Mermaid](https://img.shields.io/badge/Mermaid-475569?style=flat-square)](https://mermaid.js.org/) [![EditorConfig](https://img.shields.io/badge/EditorConfig-475569?style=flat-square)](https://editorconfig.org/)
-
-**Versionnement et analyse du code**
-
-[![Git](https://img.shields.io/badge/Git-F05032?style=flat-square)](https://git-scm.com/) [![GitHub](https://img.shields.io/badge/GitHub-24292F?style=flat-square)](https://github.com/) [![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square)](https://docs.github.com/actions) [![GitHub CLI](https://img.shields.io/badge/GitHub%20CLI-24292F?style=flat-square)](https://cli.github.com/) [![Repomix](https://img.shields.io/badge/Repomix-475569?style=flat-square)](https://repomix.com/) [![Gitleaks](https://img.shields.io/badge/Gitleaks-475569?style=flat-square)](https://github.com/gitleaks/gitleaks) [![Roslyn](https://img.shields.io/badge/Roslyn-512BD4?style=flat-square)](https://github.com/dotnet/roslyn)
-
-**Tests et qualité**
-
-[![xUnit](https://img.shields.io/badge/xUnit-475569?style=flat-square)](https://xunit.net/) [![Coverlet](https://img.shields.io/badge/Coverlet-475569?style=flat-square)](https://github.com/coverlet-coverage/coverlet) [![NuGet](https://img.shields.io/badge/NuGet-004880?style=flat-square)](https://www.nuget.org/) [![dotnet format](https://img.shields.io/badge/dotnet%20format-512BD4?style=flat-square)](https://learn.microsoft.com/dotnet/core/tools/dotnet-format)
-
-**Infrastructure**
-
-[![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square)](https://docs.docker.com/) [![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=flat-square)](https://docs.docker.com/compose/) [![AWS EC2](https://img.shields.io/badge/AWS%20EC2-B66D00?style=flat-square)](https://aws.amazon.com/ec2/) [![Ubuntu](https://img.shields.io/badge/Ubuntu-E95420?style=flat-square)](https://ubuntu.com/) [![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square)](https://nginx.org/) [![OpenSSH](https://img.shields.io/badge/OpenSSH-475569?style=flat-square)](https://www.openssh.com/) [![DuckDNS](https://img.shields.io/badge/DuckDNS-367C54?style=flat-square)](https://www.duckdns.org/) [![Brevo](https://img.shields.io/badge/Brevo-00875A?style=flat-square)](https://www.brevo.com/)
-
-**Audits de sécurité**
-
-[![SSL Labs](https://img.shields.io/badge/SSL%20Labs-16845B?style=flat-square)](https://www.ssllabs.com/ssltest/) [![Mozilla Observatory](https://img.shields.io/badge/Mozilla%20Observatory-16845B?style=flat-square)](https://developer.mozilla.org/en-US/observatory) [![Internet.nl](https://img.shields.io/badge/Internet.nl-475569?style=flat-square)](https://internet.nl/) [![OWASP ZAP](https://img.shields.io/badge/OWASP%20ZAP-475569?style=flat-square)](https://www.zaproxy.org/)
-
-### Consulter le projet
-
-- [Acces rapide au projet](#acc%C3%A8s-rapide-au-projet)
-- [Consulter les documents techniques](#navigation-documentaire)
-- [Consulter les schemas techniques](#index-des-sch%C3%A9mas-techniques)
-- [Consulter le catalogue complet](#catalogue-documentaire-complet)
-- [Consulter les descriptions des outils](#r%C3%A9f%C3%A9rences-techniques-officielles)
-
-<!-- ESPORTIFY-BADGES-FIN -->
 
 
 
