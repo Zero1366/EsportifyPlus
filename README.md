@@ -1,6 +1,220 @@
 
 # Esportify+
 
+<!-- ESPORTIFY-NAVIGATION-DEBUT -->
+
+## Accès rapide au projet
+
+Ce portail permet de consulter directement les ressources
+fonctionnelles et techniques d'Esportify+.
+
+| Ressource | Accès |
+|---|---|
+| Application en production | [Ouvrir Esportify+](https://esportify.duckdns.org/) |
+| Code source | [Application ASP.NET Core](backend/) |
+| Tests automatisés | [Projet xUnit](Esportify.Api.Tests/) |
+| Intégration continue | [GitHub Actions](https://github.com/Zero1366/EsportifyPlus/actions) |
+| Workflow CI | [Configuration YAML](.github/workflows/ci.yml) |
+| Documentation | [Explorer les documents](Documents/) |
+
+## Résultats techniques de référence
+
+| Contrôle | Résultat | Date |
+|---|---|---|
+| SSL Labs | A+ | 27/11/2026 |
+| Mozilla Observatory | A+ (120/100) | 27/11/2026 |
+| OWASP ZAP | 0 alerte élevée, moyenne ou faible | 27/11/2026 |
+| Internet.nl | 55 % | 27/11/2026 |
+| PostgreSQL | 15 migrations | 27/11/2026 |
+| GitHub Actions | 275/275 tests réussis | 28/11/2026 |
+| Construction Docker en CI | Réussie | 28/11/2026 |
+
+Ces résultats correspondent aux validations historiques
+et à leurs périmètres respectifs.
+
+## Navigation documentaire
+
+Sélectionnez une catégorie pour afficher les documents associés.
+
+<details>
+<summary><strong>Conception et frontend</strong> — 12 document(s)</summary>
+
+Maquettes, interfaces et accessibilité
+
+- [01 Analyse des besoins EsportifyPlus Uniforme Calibri Noir](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx)
+- [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx)
+- [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx)
+- [05 JavaScript EsportifyPlus Alignement Corrige](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx)
+- [05 Schema JavaScript EsportifyPlus Flux Clairs](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf)
+- [06 Responsive EsportifyPlus Modele](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx)
+- [07 Accessibilite](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx)
+- [09 Test validation modele vierge](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx)
+- [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf)
+- [EsportifyPlus Guide accessibilite plan technique ameliore](Documents/01_Frontend/11_Aide_Accessibilite/EsportifyPlus_Guide_accessibilite_plan_technique_ameliore.pdf)
+- [Architecture front-end — Esportify+](Documents/01_Frontend/12_Architecture/Architecture_frontend.md)
+- [Historique EsportifyPlus document corrige](Documents/01_Frontend/Historique_EsportifyPlus_document_corrige.docx)
+
+</details>
+
+<details>
+<summary><strong>Architecture technique</strong> — 2 document(s)</summary>
+
+Organisation du code et des composants
+
+- [Architecture front-end — Esportify+](Documents/01_Frontend/12_Architecture/Architecture_frontend.md)
+- [Esportify+ — Architecture back-end](Documents/02_Backend/01_Architecture/Architecture_Technique.md)
+
+</details>
+
+<details>
+<summary><strong>Bases de données</strong> — 2 document(s)</summary>
+
+Modélisation, PostgreSQL et migrations
+
+- [Esportify+ — Dictionnaire des données](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md)
+- [Esportify+ — PostgreSQL et migrations EF Core](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md)
+
+</details>
+
+<details>
+<summary><strong>Sécurité</strong> — 5 document(s)</summary>
+
+Authentification, autorisations et audits
+
+- [Esportify+ — Authentification et autorisations](Documents/02_Backend/06_Authentification_Autorisations/Authentification_Autorisations.md)
+- [Esportify+ — Sécurité du back-end](Documents/02_Backend/07_Securite/Securite_Backend_EsportifyPlus.md)
+- [Esportify+ — Authentification et autorisations](Documents/02_Backend/14_Securite/Authentification_Autorisations.md)
+- [Esportify+ — Matrice des permissions](Documents/02_Backend/14_Securite/Matrice_Permissions.md)
+- [Esportify+ — Protections applicatives](Documents/02_Backend/14_Securite/Protections_Application.md)
+
+</details>
+
+<details>
+<summary><strong>Tests et validation</strong> — 5 document(s)</summary>
+
+Scénarios, résultats et contrôles automatisés
+
+- [09 Test validation modele vierge](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx)
+- [Esportify+ — Tests et validation du back-end](Documents/02_Backend/08_Tests_Validation/Tests_Validation_Backend.md)
+- [Résultats des tests — Esportify+](Documents/02_Backend/Tests/Resultats_Tests.md)
+- [Tests automatisés — Esportify+](Documents/02_Backend/Tests/Tests_automatises.md)
+- [Tests manuels — Esportify+](Documents/02_Backend/Tests/Tests_Manuels.md)
+
+</details>
+
+<details>
+<summary><strong>Git et intégration continue</strong> — 5 document(s)</summary>
+
+Git, GitHub Actions, Repomix et Gitleaks
+
+- [Gestion des versions](Documents/02_Backend/13_Git_GitHub/Gestion_Versions.md)
+- [Gestion des versions et intégration continue](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+- [Methode de publication](Documents/02_Backend/13_Git_GitHub/Methode_Publication.md)
+- [Preuves Git et GitHub](Documents/02_Backend/13_Git_GitHub/Preuves_GitHub.md)
+- [Publication GitHub](Documents/02_Backend/13_Git_GitHub/Publication_GitHub.md)
+
+</details>
+
+<details>
+<summary><strong>Infrastructure et déploiement</strong> — 3 document(s)</summary>
+
+Docker, AWS et environnement de production
+
+- [09 — Docker et déploiement — Esportify+](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md)
+- [Esportify+ — Commandes techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md)
+- [Esportify+ — Déploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md)
+
+</details>
+
+<details>
+<summary><strong>Preuves et certification</strong> — 2 document(s)</summary>
+
+Documents et preuves de réalisation
+
+- [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf)
+- [Preuves Git et GitHub](Documents/02_Backend/13_Git_GitHub/Preuves_GitHub.md)
+
+</details>
+
+## Index des schémas techniques
+
+Les diagrammes sont consultables directement dans GitHub.
+
+11 diagrammes Mermaid recensés.
+
+<details>
+<summary><strong>Gestion des versions et int&#233;gration continue</strong> — 11 schéma(s)</summary>
+
+[Ouvrir le document complet](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+
+- [1. 3. Gestion des versions](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#3-gestion-des-versions)
+- [2. 4. Sécurité du dépôt](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#4-s%C3%A9curit%C3%A9-du-d%C3%A9p%C3%B4t)
+- [3. 6. Pipeline de validation](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#6-pipeline-de-validation)
+- [4. 7. Isolation PostgreSQL](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#7-isolation-postgresql)
+- [5. Cycle de vie du test P04](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#cycle-de-vie-du-test-p04)
+- [6. 11. Déploiement](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md#11-d%C3%A9ploiement)
+- [7. Diagramme de fonctionnement](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+- [8. Diagramme de fonctionnement](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+- [9. Diagramme de fonctionnement](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+- [10. Diagramme de diagnostic et de validation](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+- [11. H. Synthèse du cycle de développement](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+
+</details>
+
+## Catalogue documentaire complet
+
+<details>
+<summary>Afficher tous les documents (39)</summary>
+
+| Document | Emplacement |
+|---|---|
+| [01 Analyse des besoins EsportifyPlus Uniforme Calibri Noir](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx) | Documents/01_Frontend/01_Analyse_Besoins |
+| [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx) | Documents/01_Frontend/03_Charte_Graphique |
+| [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx) | Documents/01_Frontend/04_HTML_Razor_CSS_SCSS |
+| [05 JavaScript EsportifyPlus Alignement Corrige](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx) | Documents/01_Frontend/05_JavaScript |
+| [05 Schema JavaScript EsportifyPlus Flux Clairs](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf) | Documents/01_Frontend/05_JavaScript |
+| [06 Responsive EsportifyPlus Modele](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx) | Documents/01_Frontend/06_Responsive |
+| [07 Accessibilite](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx) | Documents/01_Frontend/07_Accessibilite |
+| [09 Test validation modele vierge](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx) | Documents/01_Frontend/09_Tests_Validation |
+| [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) | Documents/01_Frontend/10_Captures_Preuves |
+| [EsportifyPlus Guide accessibilite plan technique ameliore](Documents/01_Frontend/11_Aide_Accessibilite/EsportifyPlus_Guide_accessibilite_plan_technique_ameliore.pdf) | Documents/01_Frontend/11_Aide_Accessibilite |
+| [Architecture front-end — Esportify+](Documents/01_Frontend/12_Architecture/Architecture_frontend.md) | Documents/01_Frontend/12_Architecture |
+| [Historique EsportifyPlus document corrige](Documents/01_Frontend/Historique_EsportifyPlus_document_corrige.docx) | Documents/01_Frontend |
+| [Esportify+ — Architecture back-end](Documents/02_Backend/01_Architecture/Architecture_Technique.md) | Documents/02_Backend/01_Architecture |
+| [Esportify+ — Comprendre les mécanismes des règles métier](Documents/02_Backend/02_Analyse_Regles_Metier/Regles_Metier.md) | Documents/02_Backend/02_Analyse_Regles_Metier |
+| [Esportify+ — Dictionnaire des données](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md) | Documents/02_Backend/04_PostgreSQL_EFCore |
+| [Esportify+ — PostgreSQL et migrations EF Core](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) | Documents/02_Backend/04_PostgreSQL_EFCore |
+| [C# et ASP.NET Core — Fonctionnement du back-end Esportify+](Documents/02_Backend/05_CSharp_ASPNET_API/CSharp_ASPNET_Core_API.md) | Documents/02_Backend/05_CSharp_ASPNET_API |
+| [# Esportify+ — Inventaire des routes HTTP](Documents/02_Backend/05_CSharp_ASPNET_API/Inventaire_Routes_HTTP.md) | Documents/02_Backend/05_CSharp_ASPNET_API |
+| [Esportify+ — Authentification et autorisations](Documents/02_Backend/06_Authentification_Autorisations/Authentification_Autorisations.md) | Documents/02_Backend/06_Authentification_Autorisations |
+| [Esportify+ — Sécurité du back-end](Documents/02_Backend/07_Securite/Securite_Backend_EsportifyPlus.md) | Documents/02_Backend/07_Securite |
+| [Esportify+ — Tests et validation du back-end](Documents/02_Backend/08_Tests_Validation/Tests_Validation_Backend.md) | Documents/02_Backend/08_Tests_Validation |
+| [09 — Docker et déploiement — Esportify+](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md) | Documents/02_Backend/09_Deploiement_Docker |
+| [10 — Maintenance et commandes — Esportify+](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md) | Documents/02_Backend/10_Maintenance_Commandes |
+| [Esportify+ — Inventaire des opérations CRUD](Documents/02_Backend/11_CRUD/Inventaire_Crud.md) | Documents/02_Backend/11_CRUD |
+| [Esportify+ — Commandes techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md) | Documents/02_Backend/12_Docker |
+| [Esportify+ — Déploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md) | Documents/02_Backend/12_Docker |
+| [Gestion des versions](Documents/02_Backend/13_Git_GitHub/Gestion_Versions.md) | Documents/02_Backend/13_Git_GitHub |
+| [Gestion des versions et intégration continue](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md) | Documents/02_Backend/13_Git_GitHub |
+| [Methode de publication](Documents/02_Backend/13_Git_GitHub/Methode_Publication.md) | Documents/02_Backend/13_Git_GitHub |
+| [Preuves Git et GitHub](Documents/02_Backend/13_Git_GitHub/Preuves_GitHub.md) | Documents/02_Backend/13_Git_GitHub |
+| [Publication GitHub](Documents/02_Backend/13_Git_GitHub/Publication_GitHub.md) | Documents/02_Backend/13_Git_GitHub |
+| [Esportify+ — Authentification et autorisations](Documents/02_Backend/14_Securite/Authentification_Autorisations.md) | Documents/02_Backend/14_Securite |
+| [Esportify+ — Matrice des permissions](Documents/02_Backend/14_Securite/Matrice_Permissions.md) | Documents/02_Backend/14_Securite |
+| [Esportify+ — Protections applicatives](Documents/02_Backend/14_Securite/Protections_Application.md) | Documents/02_Backend/14_Securite |
+| [Esportify+ — Sauvegarde et restauration](Documents/02_Backend/Sauvegarde%20et%20restauration/Sauvegarde_Restauration.md) | Documents/02_Backend/Sauvegarde et restauration |
+| [Résultats des tests — Esportify+](Documents/02_Backend/Tests/Resultats_Tests.md) | Documents/02_Backend/Tests |
+| [Tests automatisés — Esportify+](Documents/02_Backend/Tests/Tests_automatises.md) | Documents/02_Backend/Tests |
+| [Tests manuels — Esportify+](Documents/02_Backend/Tests/Tests_Manuels.md) | Documents/02_Backend/Tests |
+| [Sommaire documentaire](Documents/README_Documentation.md) | Documents |
+
+</details>
+
+[Retour aux accès rapides](#accès-rapide-au-projet)
+
+<!-- ESPORTIFY-NAVIGATION-FIN -->
+
+
 ## Présentation du projet
 
 Esportify+ est une application web de gestion de compétitions et d'événements communautaires.
