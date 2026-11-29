@@ -12,6 +12,8 @@
 [![SSL Labs A+](https://img.shields.io/static/v1?label=&message=SSL%20Labs%20A%2B&color=16845B&style=flat-square)](Documents/02_Backend/14_Securite/Protections_Application.md)
 [![Intégration continue](https://github.com/Zero1366/EsportifyPlus/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Zero1366/EsportifyPlus/actions)
 
+[![Validation de livraison](https://img.shields.io/static/v1?label=&message=Validation%20de%20livraison&color=B45309&style=flat-square)](Documents/03_Validation_Livraison/04_Bilan_Livraison.md)
+
 </div>
 
 ---
@@ -101,6 +103,21 @@ Documents et preuves de réalisation.
 
 <!-- ESPORTIFY-BADGES-FIN -->
 
+<!-- ESPORTIFY-LIVRAISON-DEBUT -->
+
+## Validation de livraison
+
+Contrôles de reproductibilité et de navigation.
+
+- [Reproductibilité de l'installation](Documents/03_Validation_Livraison/01_Reproductibilite_Installation.md)
+- [Validation de la navigation](Documents/03_Validation_Livraison/02_Validation_Navigation.md)
+- [Validation responsive](Documents/03_Validation_Livraison/03_Validation_Responsive.md)
+- [Bilan de validation de livraison](Documents/03_Validation_Livraison/04_Bilan_Livraison.md)
+
+[Retour au classeur](#explorer-le-projet)
+
+<!-- ESPORTIFY-LIVRAISON-FIN -->
+
 <!-- ESPORTIFY-JURY-DEBUT -->
 
 ## Ressources essentielles pour le jury
@@ -152,7 +169,7 @@ et à leurs périmètres respectifs.
 
 ## Navigation documentaire
 
-Les 39 documents sont répartis dans huit rubriques.
+Les 43 documents sont répartis dans huit rubriques.
 
 [Consulter l'index documentaire par rubrique](#index-documentaire-par-rubrique)
 
@@ -184,7 +201,7 @@ Les diagrammes sont consultables directement dans GitHub.
 ## Catalogue documentaire complet
 
 <details>
-<summary>Afficher tous les documents (39)</summary>
+<summary>Afficher tous les documents (43)</summary>
 
 | Document | Emplacement |
 |---|---|
@@ -227,6 +244,12 @@ Les diagrammes sont consultables directement dans GitHub.
 | [Tests automatisés — Esportify+](Documents/02_Backend/Tests/Tests_automatises.md) | Documents/02_Backend/Tests |
 | [Tests manuels — Esportify+](Documents/02_Backend/Tests/Tests_Manuels.md) | Documents/02_Backend/Tests |
 | [Sommaire documentaire](Documents/README_Documentation.md) | Documents |
+
+
+- [Reproductibilité de l'installation](Documents/03_Validation_Livraison/01_Reproductibilite_Installation.md)
+- [Validation de la navigation](Documents/03_Validation_Livraison/02_Validation_Navigation.md)
+- [Validation responsive](Documents/03_Validation_Livraison/03_Validation_Responsive.md)
+- [Bilan de validation de livraison](Documents/03_Validation_Livraison/04_Bilan_Livraison.md)
 
 </details>
 
@@ -745,7 +768,7 @@ et d'intégration continue figurent dans la
 
 ## Index documentaire par rubrique
 
-Les 39 documents versionnés sont répartis dans huit rubriques.
+Les 43 documents versionnés sont répartis dans huit rubriques.
 
 Chaque document possède une rubrique principale.
 
@@ -758,8 +781,8 @@ Chaque document possède une rubrique principale.
 | [05 - Versionnement et analyse](#rubrique-05) | 4 |
 | [06 - Qualité et validation](#rubrique-06) | 4 |
 | [07 - Infrastructure et déploiement](#rubrique-07) | 4 |
-| [08 - Ressources de certification](#rubrique-08) | 2 |
-| **Total** | **39** |
+| [08 - Ressources de certification](#rubrique-08) | 6 |
+| **Total** | **43** |
 
 ### Rubrique 01
 
@@ -865,10 +888,15 @@ Chaque document possède une rubrique principale.
 
 **Ressources de certification**
 
-2 document(s)
+6 document(s)
 
 - [Guide de la documentation](Documents/README_Documentation.md)
 - [Preuves GitHub](Documents/02_Backend/13_Git_GitHub/Preuves_GitHub.md)
+
+- [Reproductibilité de l'installation](Documents/03_Validation_Livraison/01_Reproductibilite_Installation.md)
+- [Validation de la navigation](Documents/03_Validation_Livraison/02_Validation_Navigation.md)
+- [Validation responsive](Documents/03_Validation_Livraison/03_Validation_Responsive.md)
+- [Bilan de validation de livraison](Documents/03_Validation_Livraison/04_Bilan_Livraison.md)
 
 [Retour au classeur](#explorer-le-projet)
 
