@@ -46,7 +46,7 @@ Architecture, services et règles métier.
 
 Modélisation, migrations et persistance.
 
-[![PostgreSQL](https://img.shields.io/static/v1?label=&message=PostgreSQL&color=336791&style=flat-square)](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) [![Entity Framework Core](https://img.shields.io/static/v1?label=&message=Entity%20Framework%20Core&color=336791&style=flat-square)](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) [![Migrations](https://img.shields.io/static/v1?label=&message=Migrations&color=336791&style=flat-square)](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) [![LiteDB](https://img.shields.io/static/v1?label=&message=LiteDB&color=336791&style=flat-square)](Documents/02_Backend/01_Architecture/Architecture_Technique.md) [![SQL](https://img.shields.io/static/v1?label=&message=SQL&color=336791&style=flat-square)](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md)
+[![PostgreSQL](https://img.shields.io/static/v1?label=&message=PostgreSQL&color=336791&style=flat-square)](#procédure-postgresql-de-référence) [![Entity Framework Core](https://img.shields.io/static/v1?label=&message=Entity%20Framework%20Core&color=336791&style=flat-square)](#cp6-sql) [![Migrations](https://img.shields.io/static/v1?label=&message=Migrations&color=336791&style=flat-square)](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) [![LiteDB](https://img.shields.io/static/v1?label=&message=LiteDB&color=336791&style=flat-square)](#cp6-nosql) [![SQL](https://img.shields.io/static/v1?label=&message=SQL&color=336791&style=flat-square)](#cp6-sql)
 
 [Consulter la rubrique complète](#rubrique-03)
 
@@ -188,18 +188,18 @@ Les diagrammes sont consultables directement dans GitHub.
 
 | Document | Emplacement |
 |---|---|
-| [01 Analyse des besoins EsportifyPlus Uniforme Calibri Noir](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx) | Documents/01_Frontend/01_Analyse_Besoins |
-| [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx) | Documents/01_Frontend/03_Charte_Graphique |
-| [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx) | Documents/01_Frontend/04_HTML_Razor_CSS_SCSS |
-| [05 JavaScript EsportifyPlus Alignement Corrige](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx) | Documents/01_Frontend/05_JavaScript |
-| [05 Schema JavaScript EsportifyPlus Flux Clairs](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf) | Documents/01_Frontend/05_JavaScript |
-| [06 Responsive EsportifyPlus Modele](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx) | Documents/01_Frontend/06_Responsive |
-| [07 Accessibilite](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx) | Documents/01_Frontend/07_Accessibilite |
-| [09 Test validation modele vierge](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx) | Documents/01_Frontend/09_Tests_Validation |
-| [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) | Documents/01_Frontend/10_Captures_Preuves |
-| [EsportifyPlus Guide accessibilite plan technique ameliore](Documents/01_Frontend/11_Aide_Accessibilite/EsportifyPlus_Guide_accessibilite_plan_technique_ameliore.pdf) | Documents/01_Frontend/11_Aide_Accessibilite |
-| [Architecture front-end — Esportify+](Documents/01_Frontend/12_Architecture/Architecture_frontend.md) | Documents/01_Frontend/12_Architecture |
-| [Historique EsportifyPlus document corrige](Documents/01_Frontend/Historique_EsportifyPlus_document_corrige.docx) | Documents/01_Frontend |
+| [Analyse des besoins](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx) | Documents/01_Frontend/01_Analyse_Besoins |
+| [Charte graphique](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx) | Documents/01_Frontend/03_Charte_Graphique |
+| [Interfaces HTML et Razor Pages](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx) | Documents/01_Frontend/04_HTML_Razor_CSS_SCSS |
+| [JavaScript et interactions](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx) | Documents/01_Frontend/05_JavaScript |
+| [Schémas des flux JavaScript](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf) | Documents/01_Frontend/05_JavaScript |
+| [Conception responsive](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx) | Documents/01_Frontend/06_Responsive |
+| [Accessibilité](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx) | Documents/01_Frontend/07_Accessibilite |
+| [Modèle de validation des tests](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx) | Documents/01_Frontend/09_Tests_Validation |
+| [Atlas visuel du projet](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) | Documents/01_Frontend/10_Captures_Preuves |
+| [Guide technique d'accessibilité](Documents/01_Frontend/11_Aide_Accessibilite/EsportifyPlus_Guide_accessibilite_plan_technique_ameliore.pdf) | Documents/01_Frontend/11_Aide_Accessibilite |
+| [Architecture front-end](Documents/01_Frontend/12_Architecture/Architecture_frontend.md) | Documents/01_Frontend/12_Architecture |
+| [Historique du projet](Documents/01_Frontend/Historique_EsportifyPlus_document_corrige.docx) | Documents/01_Frontend |
 | [Esportify+ — Architecture back-end](Documents/02_Backend/01_Architecture/Architecture_Technique.md) | Documents/02_Backend/01_Architecture |
 | [Esportify+ — Comprendre les mécanismes des règles métier](Documents/02_Backend/02_Analyse_Regles_Metier/Regles_Metier.md) | Documents/02_Backend/02_Analyse_Regles_Metier |
 | [Esportify+ — Dictionnaire des données](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md) | Documents/02_Backend/04_PostgreSQL_EFCore |
@@ -207,10 +207,10 @@ Les diagrammes sont consultables directement dans GitHub.
 | [C# et ASP.NET Core — Fonctionnement du back-end Esportify+](Documents/02_Backend/05_CSharp_ASPNET_API/CSharp_ASPNET_Core_API.md) | Documents/02_Backend/05_CSharp_ASPNET_API |
 | [# Esportify+ — Inventaire des routes HTTP](Documents/02_Backend/05_CSharp_ASPNET_API/Inventaire_Routes_HTTP.md) | Documents/02_Backend/05_CSharp_ASPNET_API |
 | [Esportify+ — Authentification et autorisations](Documents/02_Backend/06_Authentification_Autorisations/Authentification_Autorisations.md) | Documents/02_Backend/06_Authentification_Autorisations |
-| [Esportify+ — Sécurité du back-end](Documents/02_Backend/07_Securite/Securite_Backend_EsportifyPlus.md) | Documents/02_Backend/07_Securite |
+| [Sécurité du backend](Documents/02_Backend/07_Securite/Securite_Backend_EsportifyPlus.md) | Documents/02_Backend/07_Securite |
 | [Esportify+ — Tests et validation du back-end](Documents/02_Backend/08_Tests_Validation/Tests_Validation_Backend.md) | Documents/02_Backend/08_Tests_Validation |
-| [09 — Docker et déploiement — Esportify+](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md) | Documents/02_Backend/09_Deploiement_Docker |
-| [10 — Maintenance et commandes — Esportify+](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md) | Documents/02_Backend/10_Maintenance_Commandes |
+| [Procédure complète de déploiement Docker](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md) | Documents/02_Backend/09_Deploiement_Docker |
+| [Maintenance et commandes techniques](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md) | Documents/02_Backend/10_Maintenance_Commandes |
 | [Esportify+ — Inventaire des opérations CRUD](Documents/02_Backend/11_CRUD/Inventaire_Crud.md) | Documents/02_Backend/11_CRUD |
 | [Esportify+ — Commandes techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md) | Documents/02_Backend/12_Docker |
 | [Esportify+ — Déploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md) | Documents/02_Backend/12_Docker |
@@ -767,18 +767,18 @@ Chaque document possède une rubrique principale.
 
 12 document(s)
 
-- [01 Analyse des besoins EsportifyPlus Uniforme Calibri Noir](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx)
-- [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx)
-- [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx)
-- [05 JavaScript EsportifyPlus Alignement Corrigé](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx)
-- [05 Schéma JavaScript EsportifyPlus Flux Clairs](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf)
-- [06 Responsive EsportifyPlus Modele](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx)
-- [07 Accessibilité](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx)
-- [09 Test validation modele vierge](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx)
-- [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf)
-- [Architecture frontend](Documents/01_Frontend/12_Architecture/Architecture_frontend.md)
-- [EsportifyPlus Guide accessibilite plan technique ameliore](Documents/01_Frontend/11_Aide_Accessibilite/EsportifyPlus_Guide_accessibilite_plan_technique_ameliore.pdf)
-- [Historique EsportifyPlus document corrige](Documents/01_Frontend/Historique_EsportifyPlus_document_corrige.docx)
+- [Analyse des besoins](Documents/01_Frontend/01_Analyse_Besoins/01_Analyse_des_besoins_EsportifyPlus_Uniforme_Calibri_Noir.docx)
+- [Charte graphique](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx)
+- [Interfaces HTML et Razor Pages](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx)
+- [JavaScript et interactions](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx)
+- [Schémas des flux JavaScript](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf)
+- [Conception responsive](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx)
+- [Accessibilité](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx)
+- [Modèle de validation des tests](Documents/01_Frontend/09_Tests_Validation/09_Test_validation_modele_vierge.docx)
+- [Atlas visuel du projet](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf)
+- [Architecture front-end](Documents/01_Frontend/12_Architecture/Architecture_frontend.md)
+- [Guide technique d'accessibilité](Documents/01_Frontend/11_Aide_Accessibilite/EsportifyPlus_Guide_accessibilite_plan_technique_ameliore.pdf)
+- [Historique du projet](Documents/01_Frontend/Historique_EsportifyPlus_document_corrige.docx)
 
 [Retour au classeur](#explorer-le-projet)
 
@@ -818,7 +818,7 @@ Chaque document possède une rubrique principale.
 - [Authentification et autorisations (MD - 14_Securite)](Documents/02_Backend/14_Securite/Authentification_Autorisations.md)
 - [Matrice des permissions](Documents/02_Backend/14_Securite/Matrice_Permissions.md)
 - [Protections de l'application](Documents/02_Backend/14_Securite/Protections_Application.md)
-- [Sécurité Backend EsportifyPlus](Documents/02_Backend/07_Securite/Securite_Backend_EsportifyPlus.md)
+- [Sécurité du backend](Documents/02_Backend/07_Securite/Securite_Backend_EsportifyPlus.md)
 
 [Retour au classeur](#explorer-le-projet)
 
@@ -854,8 +854,8 @@ Chaque document possède une rubrique principale.
 
 4 document(s)
 
-- [09 Docker Déploiement Complet](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md)
-- [10 Maintenance Commandes EsportifyPlus](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md)
+- [Procédure complète de déploiement Docker](Documents/02_Backend/09_Deploiement_Docker/09_Docker_Deploiement_Complet.md)
+- [Maintenance et commandes techniques](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md)
 - [Commandes techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md)
 - [Déploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md)
 
@@ -931,15 +931,55 @@ Elles ne constituent pas une validation officielle des compétences.
 | Compétence | Intitulé | Documents associés |
 |---|---|---|
 | CP1 — Front-end | Installer et configurer son environnement de travail en fonction du projet web ou web mobile | [Commandes techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md) · [Déploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md) · [Git, GitHub et intégration continue](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md) |
-| CP2 — Front-end | Maquetter des interfaces utilisateur web ou web mobile | [10 Atlas visuel EsportifyPlus](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) · [03 Charte graphique EsportifyPlus](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx) |
-| CP3 — Front-end | Réaliser des interfaces utilisateur statiques web ou web mobile | [04 HTML Razor EsportifyPlus](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx) · [06 Responsive EsportifyPlus Modele](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx) · [07 Accessibilité](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx) |
-| CP4 — Front-end | Développer la partie dynamique des interfaces utilisateur web ou web mobile | [05 JavaScript EsportifyPlus Alignement Corrigé](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx) · [05 Schéma JavaScript EsportifyPlus Flux Clairs](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf) |
+| CP2 — Front-end | Maquetter des interfaces utilisateur web ou web mobile | [Atlas visuel du projet](Documents/01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf) · [Charte graphique](Documents/01_Frontend/03_Charte_Graphique/03_Charte_graphique_EsportifyPlus.docx) |
+| CP3 — Front-end | Réaliser des interfaces utilisateur statiques web ou web mobile | [Interfaces HTML et Razor Pages](Documents/01_Frontend/04_HTML_Razor_CSS_SCSS/04_HTML_Razor_EsportifyPlus.docx) · [Conception responsive](Documents/01_Frontend/06_Responsive/06_Responsive_EsportifyPlus_Modele.docx) · [Accessibilité](Documents/01_Frontend/07_Accessibilite/07_Accessibilite.docx) |
+| CP4 — Front-end | Développer la partie dynamique des interfaces utilisateur web ou web mobile | [JavaScript et interactions](Documents/01_Frontend/05_JavaScript/05_JavaScript_EsportifyPlus_Alignement_Corrige.docx) · [Schémas des flux JavaScript](Documents/01_Frontend/05_JavaScript/05_Schema_JavaScript_EsportifyPlus_Flux_Clairs.pdf) |
 | CP5 — Back-end | Mettre en place une base de données relationnelle | [Dictionnaire des données](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md) · [PostgreSQL et migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md) · [Sauvegarde et restauration](Documents/02_Backend/Sauvegarde%20et%20restauration/Sauvegarde_Restauration.md) |
-| CP6 — Back-end | Développer des composants d'accès aux données SQL et NoSQL | [Inventaire CRUD](Documents/02_Backend/11_CRUD/Inventaire_Crud.md) · [C# et API ASP.NET Core](Documents/02_Backend/05_CSharp_ASPNET_API/CSharp_ASPNET_Core_API.md) · [Dictionnaire des données](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md) · [Architecture technique](Documents/02_Backend/01_Architecture/Architecture_Technique.md) |
+| CP6 — Back-end | Développer des composants d'accès aux données SQL et NoSQL | [SQL : PostgreSQL et EF Core](#cp6-sql) · [NoSQL : LiteDB](#cp6-nosql) |
 | CP7 — Back-end | Développer des composants métier côté serveur | [Règles métier](Documents/02_Backend/02_Analyse_Regles_Metier/Regles_Metier.md) · [Architecture technique](Documents/02_Backend/01_Architecture/Architecture_Technique.md) · [C# et API ASP.NET Core](Documents/02_Backend/05_CSharp_ASPNET_API/CSharp_ASPNET_Core_API.md) · [Inventaire des routes HTTP](Documents/02_Backend/05_CSharp_ASPNET_API/Inventaire_Routes_HTTP.md) |
-| CP8 — Back-end | Documenter le déploiement d'une application dynamique web ou web mobile | [Déploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md) · [Commandes techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md) · [10 Maintenance Commandes EsportifyPlus](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md) |
+| CP8 — Back-end | Documenter le déploiement d'une application dynamique web ou web mobile | [Déploiement Docker](Documents/02_Backend/12_Docker/Deploiement_Docker.md) · [Commandes techniques](Documents/02_Backend/12_Docker/Commandes_Techniques.md) · [Maintenance et commandes techniques](Documents/02_Backend/10_Maintenance_Commandes/10_Maintenance_Commandes_EsportifyPlus.md) |
 
 La décision de validation appartient au jury.
+
+<!-- ESPORTIFY-CP6-DETAILS-DEBUT -->
+
+### CP6 — Accès aux données SQL et NoSQL
+
+#### CP6 SQL
+
+PostgreSQL assure la persistance relationnelle.
+Entity Framework Core permet l'accès aux données
+et la gestion des opérations CRUD.
+
+**Documentation technique :**
+
+- [Dictionnaire des données](Documents/02_Backend/04_PostgreSQL_EFCore/Dictionnaire_Donnees.md)
+- [PostgreSQL et migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md)
+- [Inventaire CRUD](Documents/02_Backend/11_CRUD/Inventaire_Crud.md)
+
+**Composants sources associés :**
+
+- [AdminController.cs](backend/Controllers/AdminController.cs)
+- [CommunityEventsController.cs](backend/Controllers/CommunityEventsController.cs)
+- [FriendlyMatchesController.cs](backend/Controllers/FriendlyMatchesController.cs)
+- [TournamentsController.cs](backend/Controllers/TournamentsController.cs)
+- [AppDbContext.cs](backend/Data/AppDbContext.cs)
+
+#### CP6 NoSQL
+
+LiteDB assure le stockage documentaire des notes administratives.
+
+**Composants sources associés :**
+
+- [ProjectNotesServices.cs](backend/Services/ProjectNotesServices.cs)
+
+Les composants sont proposés comme pistes de consultation du code source.
+
+[Retour au référentiel DWWM](#correspondance-avec-le-référentiel-dwwm)
+
+[Retour au classeur](#explorer-le-projet)
+
+<!-- ESPORTIFY-CP6-DETAILS-FIN -->
 
 <!-- ESPORTIFY-REFERENTIEL-DWWM-FIN -->
 
@@ -1006,29 +1046,84 @@ Ne jamais publier de secrets, de clés SSH ou de mots de passe réels.
 
 #### Procédure PostgreSQL de référence
 
-1. Consulter le fichier [de configuration d'exemple](backend/.env.example) et renseigner les paramètres localement.
-2. Préparer une base dédiée et les rôles nécessaires conformément au [workflow CI](.github/workflows/ci.yml).
-3. Consulter la procédure de [PostgreSQL et migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md).
-4. Appliquer les instructions de migration correspondant à l'environnement cible.
-5. Réserver le [script SQL de validation](backend/database/database-sql/esportify_test_all_migrations.sql) à la base de test isolée.
-6. Consulter la procédure de [sauvegarde et restauration](Documents/02_Backend/Sauvegarde%20et%20restauration/Sauvegarde_Restauration.md) avant toute opération sur des données à conserver.
+##### Distinction des environnements
 
-Le rôle de migration et le rôle applicatif doivent rester distincts.
+| Environnement | Usage | Configuration |
+|---|---|---|
+| Local | Développement | Base dédiée et paramètres locaux |
+| Test | Validation automatisée | Base esportify_test et rôles dédiés |
+| Production | Application déployée | Configuration AWS indépendante |
 
-**Paramètres identifiés dans le fichier d'exemple :**
+##### Ordre de préparation de l'environnement local
+
+1. Cloner le dépôt et installer les prérequis.
+2. Restaurer les dépendances .NET.
+3. Consulter la configuration d'exemple.
+4. Préparer la base PostgreSQL et les rôles adaptés.
+5. Appliquer les migrations selon la procédure correspondante.
+6. Compiler et démarrer l'application.
+7. Préparer séparément la base de test.
+
+**Restauration :**
+
+```powershell
+dotnet restore .\Esportify.Api.slnx
+```
+
+**Compilation :**
+
+```powershell
+dotnet build .\Esportify.Api.slnx -c Release
+```
+
+**Démarrage après configuration :**
+
+```powershell
+dotnet run --project .\backend\Esportify.Api.csproj
+```
+
+##### Paramètres réellement identifiés
+
+- [Configuration d'exemple](backend/.env.example)
+- [Workflow CI](.github/workflows/ci.yml)
 
 - `ConnectionStrings__DefaultConnection`
 - `ProjectNotes__DatabasePath`
 
-**Accès aux instructions d'initialisation réellement versionnées :**
+##### Instructions PostgreSQL et EF Core versionnées
 
-- [Instruction PostgreSQL - ligne 112](https://github.com/Zero1366/EsportifyPlus/blob/0686938e6124c00e058e560d911d0b88c0916410/.github/workflows/ci.yml#L112)
-- [Instruction PostgreSQL - ligne 115](https://github.com/Zero1366/EsportifyPlus/blob/0686938e6124c00e058e560d911d0b88c0916410/.github/workflows/ci.yml#L115)
-- [Instruction PostgreSQL - ligne 157](https://github.com/Zero1366/EsportifyPlus/blob/0686938e6124c00e058e560d911d0b88c0916410/.github/workflows/ci.yml#L157)
+| Opération | Instruction source |
+|---|---|
+| Attribution des privilèges | [ci.yml - ligne 124](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L122-L127) |
+| Attribution des privilèges | [ci.yml - ligne 127](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L125-L130) |
+| Attribution des privilèges | [ci.yml - ligne 130](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L128-L133) |
+| Attribution des privilèges | [ci.yml - ligne 134](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L132-L137) |
+| Attribution des privilèges | [ci.yml - ligne 141](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L139-L144) |
+| Attribution des privilèges | [ci.yml - ligne 147](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L145-L150) |
+| Création de la base | [ci.yml - ligne 26](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L24-L29) |
+| Création et configuration des rôles | [ci.yml - ligne 115](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L113-L118) |
+| Exécution des tests | [ci.yml - ligne 167](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L165-L170) |
+| Exécution PostgreSQL | [ci.yml - ligne 112](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L110-L115) |
+| Exécution PostgreSQL | [ci.yml - ligne 157](https://github.com/Zero1366/EsportifyPlus/blob/030c871a69d2d26df9cc5f39b6c3a32ad59dc557/.github/workflows/ci.yml#L155-L160) |
 
-Les commandes de CI correspondent à un environnement de test. Elles ne doivent pas être exécutées telles quelles en production.
+##### Scripts SQL disponibles
 
-Aucun identifiant réel ni secret de configuration n'est reproduit ici.
+- [esportify_test_all_migrations.sql](backend/database/database-sql/esportify_test_all_migrations.sql)
+
+##### Documentation associée
+
+- [PostgreSQL et migrations](Documents/02_Backend/04_PostgreSQL_EFCore/PostgreSQL_Migrations.md)
+- [Sauvegarde et restauration](Documents/02_Backend/Sauvegarde%20et%20restauration/Sauvegarde_Restauration.md)
+
+Les instructions CI concernent un environnement de test isolé.
+
+Elles ne doivent pas être exécutées directement en production.
+
+Les valeurs sensibles ne sont pas reproduites.
+
+La procédure locale doit être adaptée à l'environnement cible.
+
+[Retour au classeur](#explorer-le-projet)
 
 <!-- ESPORTIFY-POSTGRES-PRECISIONS-FIN -->
 
