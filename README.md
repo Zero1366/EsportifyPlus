@@ -6,30 +6,48 @@
   <strong>Projet de certification DWWM - RNCP 37674</strong>
 </p>
 
-<p align="center">
-  <a href="https://esportify.duckdns.org/"><strong>Application</strong></a> |
-  <a href="Documents/README.md"><strong>Documentation</strong></a> |
-  <a href="#frontend"><strong>Front-end</strong></a> |
-  <a href="#backend"><strong>Back-end</strong></a> |
-  <a href="#architecture"><strong>Architecture</strong></a> |
-  <a href="#donnees"><strong>SQL / NoSQL</strong></a>
-</p>
 
-<p align="center">
-  <a href="#tests"><strong>Tests</strong></a> |
-  <a href="#securite"><strong>Sécurité</strong></a> |
-  <a href="#ci"><strong>GitHub Actions</strong></a> |
-  <a href="#production"><strong>AWS EC2</strong></a> |
-  <a href="#messagerie"><strong>Brevo SMTP</strong></a> |
-  <a href="#performances"><strong>Performances</strong></a> |
-  <a href="#installation"><strong>Installation</strong></a>
-</p>
+---
 
-<p align="center">
-  <a href="Documents/03_Validation_Livraison/README.md"><strong>Validation et livraison</strong></a> |
-  <a href="#historique"><strong>Historique</strong></a> |
-  <a href="#methodologie-ia"><strong>IA et Repomix</strong></a>
-</p>
+## Explorer Esportify+
+
+### 01 — Présentation du projet
+
+| Ressource | Accès |
+|---|---|
+| Application en production | [Accéder au site](https://esportify.duckdns.org/) |
+| Présentation et fonctionnalités | [Découvrir le projet](#presentation) |
+| Technologies | [Stack technique](#technologies) |
+| Infrastructure | [AWS EC2](#production) |
+| Messagerie | [Brevo SMTP](#messagerie) |
+| Résultats | [Tests](#tests) · [Sécurité](#securite) · [Performances](#performances) |
+
+### 02 — Documentation et preuves DWWM
+
+| Ressource | Accès |
+|---|---|
+| Sommaire documentaire | [Explorer les documents](Documents/README_Documentation.md) |
+| Front-end — CCP1 validé | [Dossier front-end](Documents/01_Frontend/) |
+| Back-end — CCP2 | [Dossier back-end](Documents/02_Backend/) |
+| Architecture | [Architecture technique](#architecture) |
+| Bases de données | [SQL et NoSQL](#donnees) |
+| Historique des tests | [Campagnes et preuves](Documents/02_Backend/Tests/) |
+| Validation et livraison | [Dossier de validation](Documents/03_Validation_Livraison/) |
+| Intelligence artificielle | [Méthodologie IA et Repomix](#18-méthodologie-ia-et-repomix) |
+
+### 03 — Code source et environnement technique
+
+| Ressource | Accès |
+|---|---|
+| Application ASP.NET Core | [backend/](backend/) |
+| Tests automatisés | [Esportify.Api.Tests/](Esportify.Api.Tests/) |
+| Migrations PostgreSQL | [Migrations EF Core](backend/Migrations/) |
+| Intégration continue | [Workflows](.github/workflows/) |
+| Résultats CI | [GitHub Actions](https://github.com/Zero1366/EsportifyPlus/actions) |
+| Solution Visual Studio | [Esportify.Api.slnx](Esportify.Api.slnx) |
+| Installation et maintenance | [Guide technique](#installation) |
+
+---
 
 <p align="center">
   ASP.NET Core 10 | PostgreSQL | LiteDB | Bootstrap | Docker | AWS
@@ -133,7 +151,7 @@ Projet réalisé dans le cadre du titre professionnel
 
 ## Accès rapide
 
-Le CCP1 (front-end) est déjà validé. La présentation de cette version se concentre sur le CCP2 (back-end). Le dépôt est privé : un accès GitHub autorisé est nécessaire pour consulter les sources et les preuves.
+Le CCP1 (front-end) est déjà validé. La présentation de cette version se concentre sur le CCP2 (back-end). Le README présente le projet. Les dossiers documentaires regroupent les preuves DWWM, tandis que les dossiers techniques contiennent les sources et les tests.
 
 Pour le jury : [parcours par compétence et sommaire documentaire](Documents/README.md).
 
