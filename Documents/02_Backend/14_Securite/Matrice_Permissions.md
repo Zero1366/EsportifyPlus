@@ -161,3 +161,7 @@ Le tableau est généré à partir des attributs HTTP et Authorize des contrôle
 Contrôles à effectuer sur les comptes de démonstration pendant la campagne finale : visiteur vers une page protégée, Player vers une API Admin, Player vers la modification d'une ressource appartenant à un autre joueur, Admin vers une action réservée à Player, accès à une compétition masquée, écriture sans jeton CSRF. Observer les refus côté serveur ; selon la nature de l'endpoint, un refus peut être un 401, un 403, une redirection d'authentification ou un 404 de masquage. Ne pas assimiler toutes les erreurs métier à des refus d'autorisation.
 
 Les sources de référence sont les neuf fichiers `backend/Controllers/*Controller.cs`, les PageModels protégés, `TournamentLifecyclePolicy.cs` et les services de participation. Voir également l'inventaire CRUD et les routes HTTP existants. Aucun test n'a été rejoué ; les captures seront associées lors du contrôle final. Une seule preuve pertinente de refus peut servir à plusieurs documents.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

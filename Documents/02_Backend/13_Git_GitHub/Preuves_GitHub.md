@@ -1,4 +1,4 @@
-﻿# Preuves Git et GitHub
+# Preuves Git et GitHub
 
 ## Objectif
 
@@ -9,3 +9,7 @@
 ## Verification du resultat
 
 ## Preuves a conserver
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

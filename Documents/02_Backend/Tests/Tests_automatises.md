@@ -63,3 +63,7 @@ La campagne du 24 novembre 2026 a rapporté 275 réussites, 0 échec et 0 test i
 ## 6. Preuves
 
 Conserver dans le répertoire `Preuves` un résultat de la campagne finale et, si nécessaire, une capture de la synthèse d'exécution. Les résultats détaillés sont centralisés dans `Resultats_Tests.md` afin d'éviter les doublons.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

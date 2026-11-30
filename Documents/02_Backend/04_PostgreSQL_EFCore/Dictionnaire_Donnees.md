@@ -427,3 +427,7 @@ Le chemin configuré doit être absolu ; en environnement `Testing`, il est obli
 Les noms et types des colonnes de la référence native ont été comparés au snapshot fourni. Les index et les relations sont également relevés dans le snapshot ; les noms conventionnels sont indiqués comme tels. Le snapshot reste la source de référence. Aucune donnée personnelle, valeur de jeton ou secret de connexion n’est reproduit.
 
 La conformité de la base effectivement déployée, les migrations appliquées et la persistance des volumes nécessitent des preuves séparées. Le MCD et le MLD seront construits à partir de ce modèle.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

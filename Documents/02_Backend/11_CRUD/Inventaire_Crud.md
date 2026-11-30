@@ -252,3 +252,7 @@ La capture OpenMermaid atteste la manipulation de l'outil et la génération du 
 **Sources :** `backend/Controllers/` (neuf fichiers Controller), `backend/Data/AppDbContext.cs`, `backend/Program.cs`, `backend/Services/` (notamment `DeletionQuotaService.cs`), `backend/Pages/` et `Inventaire_Routes_HTTP.md`. Voir également `Dictionnaire_Donnees.md`, `PostgreSQL_Migrations.md` et `Sauvegarde_Restauration.md` pour le modèle et sa maintenance.
 
 La classification porte sur les actions principales et ne recense pas individuellement toutes les écritures secondaires, les requêtes SQL, les tâches de fond ou les opérations internes d'Identity. Aucune modification du code, des données ou du diagramme n'a été réalisée pour cet inventaire.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

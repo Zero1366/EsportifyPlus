@@ -154,3 +154,7 @@ Le back-end ne décide pas seulement **qui** peut agir. Il vérifie aussi **quan
 Le schéma `Schema_Regles_Metier_Backend.png` sert de **vue synthétique** ; ce document explique les traitements, les exceptions et leurs raisons. **Le code source reste la référence technique** en cas d'évolution ou de divergence documentaire.
 
 > **Portée de la vérification :** cette explication est fondée sur la lecture du code de l'archive fournie. Elle ne remplace ni l'exécution réelle de l'application ni les tests de non-régression.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

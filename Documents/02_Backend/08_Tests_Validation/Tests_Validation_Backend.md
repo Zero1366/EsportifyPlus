@@ -57,7 +57,7 @@ Les classes `CommunityEventValidationTests`, `CommunityEventP04IntegrationTests`
 
 ## 5. Lecture correcte des résultats
 
-La campagne **350/350 tests annoncée précédemment** et les valeurs de couverture **75,07 % des lignes** et **61,40 % des branches** appartiennent à un bilan antérieur du projet. Elles ne sont **pas recalculées ni confirmées** par le présent export Repomix. Une exécution actuelle peut présenter un nombre différent de cas, notamment avec les paramètres `[Theory]` et les modifications ultérieures du code.
+Le rapport historique TRX retrouvé confirme 350/350 tests réussis. Le rapport Cobertura associé à Evaluation atteste 30,59 % des lignes et 46,11 % des branches. Les anciens taux annoncés de 75,07 % et 61,40 % ne sont pas corroborés. Cette revue Repomix reste une analyse statique, non une nouvelle exécution. Voir [les résultats et preuves](../Tests/Resultats_Tests.md).
 
 Pour établir un résultat vérifiable, il faut conserver ensemble : la commande de lancement, la date, le commit ou l'état des sources, la sortie de `dotnet test`, le nombre de tests réussis/échoués/ignorés et, si elle a été collectée, la couverture avec son outil et son périmètre. Il faut aussi distinguer un test réellement connecté à PostgreSQL d'un test utilisant des objets simulés ou une base en mémoire.
 
@@ -141,3 +141,7 @@ des outils et des controles executes.
 
 La validation GitHub Actions fera l'objet d'un
 rapport distinct apres execution de la CI.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

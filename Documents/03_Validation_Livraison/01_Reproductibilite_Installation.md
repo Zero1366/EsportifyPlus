@@ -31,4 +31,8 @@ Les étapes CI sont des preuves historiques.
 Le démarrage sur une nouvelle base PostgreSQL n'a pas été rejoué.
 Aucune base existante ni AWS n'ont été modifiés.
 
-[Retour au classeur](../../README.md#explorer-le-projet)
+[Retour au classeur](../../README.md#documentation)
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../README.md)

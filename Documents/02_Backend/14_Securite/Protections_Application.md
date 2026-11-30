@@ -192,3 +192,7 @@ par une évolution technique, un incident,
 une vulnérabilité identifiée ou un besoin de maintenance.
 
 <!-- ESPORTIFY-CLOTURE-SECURITE-FIN -->
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

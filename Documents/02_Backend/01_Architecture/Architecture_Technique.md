@@ -196,3 +196,7 @@ Les références ci-dessous correspondent à l’arborescence documentaire du ba
 **Sources consultées** : `backend/Program.cs`, `Esportify.Api.csproj`, `Data/AppDbContext.cs`, `Services/ProjectNotesServices.cs`, `Services/TournamentSimulationBackgroundService.cs`, `Services/CommunityEventSimulationBackgroundService.cs`, `Services/EmailConfirmationService.cs`, `Pages/Administration.cshtml.cs`, noms et attributs des contrôleurs, noms des services et PageModels, `Dockerfile`.
 
 **Non établi par cet audit statique** : exécution réussie sur une machine donnée, test de bout en bout HTTPS, santé du serveur PostgreSQL, persistance effective des données conteneurisées et absence de vulnérabilités. Ces éléments nécessitent des preuves et tests spécifiques.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

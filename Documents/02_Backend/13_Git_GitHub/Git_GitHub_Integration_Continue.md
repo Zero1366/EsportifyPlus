@@ -1049,3 +1049,7 @@ Aucune nouvelle campagne d'audits n'est nécessaire
 pour la seule mise à jour de cette documentation.
 
 <!-- ESPORTIFY-GUIDE-TECHNIQUE-GIT-FIN -->
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

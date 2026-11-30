@@ -130,3 +130,7 @@ Cet exemple distingue quatre niveaux qui ne doivent pas être mélangés : **ide
 ---
 
 **Portée de la vérification :** documentation fondée sur le contenu des fichiers C# réunis dans `EsportifyPlus.xml`, en particulier `Program.cs`, `AuthController`, `AuthRegistrationController`, les services Identity et les PageModels. Les configurations et branches citées ont été relevées dans les sources ; les tests de bout en bout, la configuration SMTP réelle, le comportement HTTPS en production et l'absence de vulnérabilités demandent des preuves distinctes.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

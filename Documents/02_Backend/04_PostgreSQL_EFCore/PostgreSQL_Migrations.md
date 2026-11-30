@@ -268,3 +268,7 @@ Pour examiner une migration inverse, EF Core permet de générer un script en in
 **Vérification effectuée :** identification des 15 migrations et lecture des opérations de modification du schéma ; comparaison des identifiants avec le script SQL existant ; lecture de la fabrique de conception et de sa configuration.
 
 **Non vérifié durant cette revue :** application des migrations sur une base vierge, état réel de la base principale, exécution des commandes proposées, résultat des tests et restauration effective. Les commentaires et références générés ne remplacent pas les sources C# ni les preuves d'exécution.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

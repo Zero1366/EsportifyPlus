@@ -42,3 +42,7 @@ Les résultats ci-dessous sont les résultats **attendus**, et non une déclarat
 Lors du contrôle final, reporter les résultats observés (réussi, échoué ou non exécuté) dans `Resultats_Tests.md`. En cas d'anomalie, indiquer le scénario, les étapes de reproduction et le résultat constaté, puis effectuer un nouveau contrôle après correction.
 
 Les captures sont réservées aux parcours significatifs et aux anomalies utiles à la démonstration. Elles sont regroupées dans le répertoire `Preuves`, sans reproduire les captures déjà présentes dans la documentation technique.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

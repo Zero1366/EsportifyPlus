@@ -396,3 +396,7 @@ Se reconnecter et vérifier l'accès à `/Administration`. Le rôle `Player` est
 - Vérifier la pagination, les logs et le redémarrage automatique ; tester la sauvegarde et la restauration dans un environnement isolé.
 - Les volumes ne constituent pas des sauvegardes indépendantes. Ne jamais utiliser `docker volume prune` pour nettoyer cette installation.
 - Ce scénario de premier lancement, les commandes de création des rôles et le réseau privé proposé n'ont pas été exécutés ici. Ils complètent la documentation existante sans prétendre constituer une preuve de validation sur machine vierge.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://esportify.duckdns.org/"><strong>Application</strong></a> |
-  <a href="Documents/README_Documentation.md"><strong>Documentation</strong></a> |
+  <a href="Documents/README.md"><strong>Documentation</strong></a> |
   <a href="#frontend"><strong>Front-end</strong></a> |
   <a href="#backend"><strong>Back-end</strong></a> |
   <a href="#architecture"><strong>Architecture</strong></a> |
@@ -23,6 +23,12 @@
   <a href="#messagerie"><strong>Brevo SMTP</strong></a> |
   <a href="#performances"><strong>Performances</strong></a> |
   <a href="#installation"><strong>Installation</strong></a>
+</p>
+
+<p align="center">
+  <a href="Documents/03_Validation_Livraison/README.md"><strong>Validation et livraison</strong></a> |
+  <a href="#historique"><strong>Historique</strong></a> |
+  <a href="#methodologie-ia"><strong>IA et Repomix</strong></a>
 </p>
 
 <p align="center">
@@ -102,7 +108,7 @@ Le taux de distribution ne garantit pas le classement en boîte de réception.
 | SSL Labs | Mozilla Observatory | OWASP ZAP | Tests Release | PostgreSQL |
 |---|---|---|---|---|
 | A+ | A+ (120/100) | 0 alerte élevée, moyenne ou faible | 275/275 | 15 migrations |
-| [Preuve TLS](Documents/02_Backend/14_Securite/02_Audit_SSL_Labs.png) | [Preuve HTTP](Documents/02_Backend/14_Securite/03_Audit_Mozilla_Observatory.png) | [Preuve ZAP](Documents/02_Backend/14_Securite/01_Audit_OWASP_ZAP.png) | [Preuve CI](Documents/02_Backend/13_Git_GitHub/02_GitHub_Actions_Validation.png) | [Documentation SQL](Documents/02_Backend/04_PostgreSQL_EFCore/) |
+| [Preuve TLS](Documents/02_Backend/14_Securite/02_Audit_SSL_Labs.png) | [Preuve HTTP](Documents/02_Backend/14_Securite/03_Audit_Mozilla_Observatory.png) | [Preuve ZAP](Documents/02_Backend/14_Securite/01_Audit_OWASP_ZAP.png) | [Preuve Release](Documents/02_Backend/Tests/Documentation_Test/08_Tests_Release.txt) | [Documentation SQL](Documents/02_Backend/04_PostgreSQL_EFCore/) |
 
 Résultats relevés lors des validations de novembre 2026.
 
@@ -110,7 +116,7 @@ Résultats relevés lors des validations de novembre 2026.
   <a href="#securite"><strong>Audits de sécurité</strong></a> |
   <a href="#tests"><strong>Résultats des tests</strong></a> |
   <a href="#donnees"><strong>Bases de données</strong></a> |
-  <a href="Documents/README_Documentation.md"><strong>Toutes les preuves DWWM</strong></a>
+  <a href="Documents/README.md"><strong>Toutes les preuves DWWM</strong></a>
 </p>
 
 ---
@@ -127,15 +133,22 @@ Projet réalisé dans le cadre du titre professionnel
 
 ## Accès rapide
 
+Le CCP1 (front-end) est déjà validé. La présentation de cette version se concentre sur le CCP2 (back-end). Le dépôt est privé : un accès GitHub autorisé est nécessaire pour consulter les sources et les preuves.
+
+Pour le jury : [parcours par compétence et sommaire documentaire](Documents/README.md).
+
 | Ressource | Accès |
 |---|---|
 | Application en production | [Accéder à Esportify+](https://esportify.duckdns.org/) |
-| Documentation complète | [Sommaire documentaire](Documents/README_Documentation.md) |
+| Documentation complète | [Sommaire documentaire](Documents/README.md) |
 | Front-end | [Documents et preuves](Documents/01_Frontend/) |
 | Back-end | [Documents et preuves](Documents/02_Backend/) |
 | Code source | [Application ASP.NET Core](backend/) |
 | Tests automatisés | [Projet de tests](Esportify.Api.Tests/) |
 | Intégration continue | [GitHub Actions](https://github.com/Zero1366/EsportifyPlus/actions) |
+| Validation et livraison | [Guide](Documents/03_Validation_Livraison/README.md) |
+| Historique des tests | [Campagnes et preuves](Documents/02_Backend/Tests/Resultats_Tests.md) |
+| IA et Repomix | [Méthodologie](Documents/03_Validation_Livraison/Methodologie_IA_Repomix.md) |
 
 ## Sommaire
 
@@ -155,6 +168,8 @@ Projet réalisé dans le cadre du titre professionnel
 - [Installation et maintenance](#installation)
 - [Documentation DWWM](#documentation)
 - [Limites et perspectives](#limites)
+- [Historique du développement](#historique)
+- [Méthodologie IA et Repomix](#methodologie-ia)
 
 ---
 
@@ -229,6 +244,16 @@ de traitement des requêtes, de logique métier et de persistance.
         +-- EF Core --> PostgreSQL
         |
         +-- Services NoSQL --> LiteDB
+
+### Décisions techniques
+
+| Choix | Justification | Source |
+|---|---|---|
+| PostgreSQL / EF Core | Relations, contraintes et transactions pour les données métier. | [Modélisation SQL](Documents/02_Backend/04_PostgreSQL_EFCore/README.md) |
+| LiteDB | Stockage documentaire local des notes administratives, sans serveur NoSQL distinct. | [Service C#](backend/Services/ProjectNotesServices.cs) |
+| Délais de gestion | Clôture des inscriptions à 5 minutes ; gestion verrouillée à 3 minutes en mode classique et 1 minute en mode rapide. | [Politique de cycle de vie](backend/Services/TournamentLifecyclePolicy.cs) |
+| Docker | Environnement cohérent et persistance par volumes nommés. | [Déploiement](Documents/02_Backend/12_Docker/README.md) |
+| Brevo | Relais SMTP externalisé pour la confirmation et la récupération des comptes. | [Service SMTP](backend/Services/SmtpEmailSender.cs) |
 
 ### Modélisation
 
@@ -361,16 +386,17 @@ des notes administratives.
 
 | Campagne | Résultat |
 |---|---|
-| Campagne historique étendue | 350/350 tests réussis |
-| Couverture historique des lignes | 75,07 % |
-| Couverture historique des branches | 61,40 % |
-| Campagne Release du 24 novembre 2026 | 275/275 tests réussis |
-| Validation CI du 28 novembre 2026 | 275/275 tests réussis |
+| Audit historique | 180/180 |
+| Actualisation historique | 350/356 (6 échecs) |
+| Évaluation historique | 350/350 |
+| Couverture du rapport Evaluation (Esportify.Api) | 30,59 % lignes ; 46,11 % branches |
+| Release du 24 novembre 2026 | 275/275 |
+| CI du 28 novembre 2026 | 275/275 (validation finale documentée) |
 | Compilation Release | Validée |
 
-Les campagnes sont distinctes.
-Les mesures de couverture concernent uniquement
-la campagne historique de 350 tests.
+Les campagnes sont distinctes. Les anciens taux annoncés de 75,07 % et 61,40 % ne sont pas corroborés par les rapports retrouvés. La rationalisation comprend des scénarios redondants et des corrections de fiabilité ; l’origine exacte des 75 cas d’écart n’est pas intégralement établie.
+
+[Résultats et rationalisation](Documents/02_Backend/Tests/Resultats_Tests.md) | [Preuves historiques](Documents/02_Backend/Tests/Documentation_Test/Synthese_Preuve_Historique.md)
 
 ### Domaines de validation
 
@@ -488,13 +514,16 @@ ni une garantie de performance pour tous les utilisateurs.
 
 Depuis la racine :
 
-    dotnet test Esportify.Api.Tests -c Release
+    dotnet test Esportify.Api.Tests/Esportify.Api.Tests.csproj -c Release
+
+Utiliser exclusivement une base de test isolée et configurer les paramètres requis selon la [documentation des tests](Documents/02_Backend/Tests/Tests_automatises.md).
 
 ### Compilation SCSS
 
 Depuis le répertoire backend :
 
-    npx sass --watch wwwroot/scss:wwwroot/css --no-source-map
+    npm ci
+    npx sass --watch Styles:wwwroot/css --no-source-map
 
 ### Documentation technique
 
@@ -503,16 +532,18 @@ Depuis le répertoire backend :
 - [Docker et persistance](Documents/02_Backend/12_Docker/)
 - [Publication GitHub](Documents/02_Backend/13_Git_GitHub/)
 
-Les paramètres et secrets doivent être adaptés
-à chaque environnement avant le démarrage.
+Les paramètres et secrets doivent être adaptés à chaque environnement avant le démarrage. La compilation et la restauration des dépendances ont été vérifiées dans un clone indépendant ; l’installation complète sur une machine vierge avec une nouvelle base PostgreSQL reste à valider.
+
+[Procédure et limites de reproductibilité](Documents/03_Validation_Livraison/01_Reproductibilite_Installation.md).
 
 <a name="documentation"></a>
+<a name="explorer-le-projet"></a>
 
 ## 15. Documentation DWWM
 
 | Domaine | Documentation |
 |---|---|
-| Sommaire général | [Guide documentaire](Documents/README_Documentation.md) |
+| Sommaire général | [Guide documentaire](Documents/README.md) |
 | Front-end | [Documents et preuves](Documents/01_Frontend/) |
 | Back-end | [Documents et preuves](Documents/02_Backend/) |
 | Architecture | [Documentation](Documents/02_Backend/01_Architecture/) |
@@ -532,9 +563,32 @@ Les paramètres et secrets doivent être adaptés
 - Tests de charge complémentaires.
 - Maintenance régulière des dépendances.
 - Surveillance de l'infrastructure et des sauvegardes.
+- Installation complète sur une machine vierge restant à valider intégralement.
+- Couverture finale perfectible ; ne pas assimiler les mesures historiques à la campagne finale.
+
+---
+
+<a name="historique"></a>
+
+## 17. Historique du développement
+
+- [Chronologie de développement](Documents/03_Validation_Livraison/Chronologie_Developpement.md)
+- [Historique et rationalisation des tests](Documents/02_Backend/Tests/Resultats_Tests.md)
+- [Synthèse des preuves historiques](Documents/02_Backend/Tests/Documentation_Test/Synthese_Preuve_Historique.md)
+
+<a name="methodologie-ia"></a>
+
+## 18. Méthodologie IA et Repomix
+
+Repomix regroupe les sources sélectionnées pour une analyse contextualisée. Le développeur arbitre les propositions, puis vérifie les modifications avec la compilation, les tests et les audits.
+
+- [Méthodologie et limites](Documents/03_Validation_Livraison/Methodologie_IA_Repomix.md)
+- [Guide des outils Git et Repomix](Documents/02_Backend/13_Git_GitHub/Git_GitHub_Integration_Continue.md)
 
 ---
 
 **Esportify+ V2 — Projet de certification DWWM**
 
 Documentation actualisée au 30 novembre 2026.
+
+L’inventaire utilisé dans le dossier professionnel (44 fichiers Markdown, Word et PDF, 5 fichiers texte et 147 images documentaires) correspond à l’état antérieur à la finalisation des index. Les nouveaux README sont des aides de navigation, pas de nouvelles preuves autonomes.

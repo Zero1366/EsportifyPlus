@@ -119,3 +119,7 @@ Ce scénario décrit le code lu ; il ne constitue pas une mesure de résistance 
 | Quota métier de suppression | `backend/Services/DeletionQuotaService.cs` |
 
 **Conclusion :** les protections sont mises en œuvre à plusieurs niveaux : transport et navigateur, identification, autorisation, défense contre les abus, règles métier et contraintes en base. Une validation à 100 % de la sécurité demanderait, en plus, des tests d'intégration, des essais de déploiement et un audit dynamique. Le PNG joint présente uniquement la synthèse de ces mécanismes vérifiés.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

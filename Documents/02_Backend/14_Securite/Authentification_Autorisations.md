@@ -105,3 +105,7 @@ Sources de tests présentes : `AuthenticationPageTests.cs`, `RegistrationPageTes
 ## 8. Sources et limites
 
 Sources relues : `backend/Program.cs`, `Controllers/AuthController.cs`, `Controllers/AuthRegistrationController.cs`, `Controllers/AdminController.cs`, `Data/AdminBootstrapper.cs`, `Services/AccountRegistrationService.cs`, `Services/EmailConfirmationService.cs` et les PageModels de connexion, inscription, confirmation et récupération sous `backend/Pages/`. Les règles de protection transversales sont détaillées dans `Protections_Application.md`. Aucun mécanisme MFA n'est revendiqué ; aucune certification de sécurité ni nouvelle exécution de tests n'est revendiquée.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

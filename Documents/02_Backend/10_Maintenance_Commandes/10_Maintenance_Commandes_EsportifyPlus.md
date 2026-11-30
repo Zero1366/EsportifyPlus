@@ -352,3 +352,7 @@ Ne pas exécuter sans analyse les commandes de suppression de volumes, de bases 
 | Audit npm, installation vierge, charge réelle | Non validés par une exécution dans cette documentation      |
 
 Pour chaque intervention, noter la date, le commit, la cible, la sauvegarde, les commandes, les résultats, les anomalies et la décision de remise en service. Conserver les preuves sans secrets. Voir le schéma [10_Schema_Maintenance_EsportifyPlus.png](10_Schema_Maintenance_EsportifyPlus.png) pour l’ordre des opérations.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

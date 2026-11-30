@@ -1,4 +1,4 @@
-﻿# Esportify+ — Commandes techniques
+# Esportify+ — Commandes techniques
 
 Référence technique — 25 novembre 2026. Sources : export C# et SCSS `Esportify-Sources.xml` et compte rendu de maintenance du 24 novembre. PowerShell 7.2+ recommandé pour la saisie masquée. Les exemples utilisant PostgreSQL supposent un client compatible avec la version du serveur et un accès autorisé. Les chemins et ports d’exemple sont à adapter. Commandes PowerShell depuis la racine du dépôt, sauf indication contraire. Les commandes de maintenance proposées ne constituent pas toutes des opérations déjà testées. Voir `Deploiement_Docker.md` pour le premier déploiement et les paramètres privés.
 
@@ -382,3 +382,7 @@ Sources contrôlées statiquement : `backend/Dockerfile`, `backend/Data/AppDbCon
 | Audit npm, installation vierge, charge réelle | Non validés par une exécution dans cette documentation      |
 
 Pour chaque intervention, noter la date, le commit, la cible, la sauvegarde, les commandes, les résultats, les anomalies et la décision de remise en service. Conserver les preuves sans secrets.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

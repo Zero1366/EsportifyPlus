@@ -79,3 +79,7 @@ Les éléments de cette architecture sont consultables dans les fichiers du proj
 | Preuves des interfaces | Document 10 — Captures et preuves en localhost |
 
 **Dépôt du projet :** https://github.com/Zero1366/EsportifyPlus
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

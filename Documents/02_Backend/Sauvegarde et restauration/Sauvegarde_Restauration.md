@@ -420,3 +420,7 @@ Les captures doivent montrer la réussite des commandes et les contrôles attend
 **Vérification effectuée :** lecture des chemins de stockage, de la configuration DataProtection, du Dockerfile et des procédures existantes. Les noms de volumes sont issus de la documentation de déploiement ; leur présence effective reste à vérifier sur l'instance.
 
 **Limites :** aucune commande PostgreSQL ou Docker exécutée contre l'environnement réel, aucun test de restauration, aucune mesure RPO/RTO, aucune validation des permissions effectives ni de la protection des sauvegardes au repos. La procédure proposée doit être éprouvée sur une cible isolée avant d'être considérée comme opérationnelle. Aucune modification du code, du schéma ou des données n'a été réalisée.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

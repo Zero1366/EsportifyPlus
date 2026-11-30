@@ -27,4 +27,8 @@
 Aucune modification du code, des tests, du workflow CI ou d'AWS.
 Les contrôles non exécutés ne sont pas considérés comme réussis.
 
-[Retour au classeur](../../README.md#explorer-le-projet)
+[Retour au classeur](../../README.md#documentation)
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../README.md)

@@ -1,315 +1,83 @@
 # Résultats des tests — Esportify+
 
-**Auteur :** DENAES Cyril\
-**Projet :** Esportify+\
-**Mise à jour :** 26 novembre 2026\
-**Statut :** bilan historique et préparation de la validation finale
+[Accueil du projet](../../../README.md) | [Sommaire documentaire](../../README.md) | [Index des tests](README.md)
 
-## 1. Présentation
+**Actualisation :** 30 novembre 2026.
 
-Ce document centralise les résultats des campagnes de tests d'Esportify+. Il distingue les résultats historiques communiqués pendant le développement, la campagne de validation du 24 novembre 2026, les contrôles manuels et la validation de la version finale.
+Les campagnes sont distinctes et ne doivent pas être additionnées. Ce bilan distingue les rapports historiques, la validation locale Release et les validations CI documentées. Aucune nouvelle exécution de tests n'est annoncée par cette mise à jour documentaire.
 
-Les procédures figurent dans `Tests_automatises.md` et `Tests_Manuels.md`.
+## Chronologie et portée
 
-Les objectifs des campagnes de tests sont les suivants :
+| Campagne | Résultat | Nature de la preuve |
+|---|---|---|
+| Initiale | 12 tests annoncés | Bilan historique |
+| Historique | 180/180 | AuditEsportify.trx |
+| Historique | 350 réussites, 6 échecs / 356 | Esportify_Actualisation.trx |
+| 11 novembre 2026 | 350/350 | Rapport validation.trx |
+| 12 novembre 2026 | 274 réussites, 1 échec / 275 | Rapport TRX V4 |
+| 24 novembre 2026 | 275/275 | Rapport Release |
+| 28 novembre 2026 | 274 réussites, 1 échec / 275 | Rapport CI intermédiaire |
+| 28 novembre 2026 | 275/275 | Validation finale documentée après corrections |
 
-- Vérifier le fonctionnement des fonctionnalités principales.
+Couverture attestée du rapport associé à Evaluation : **30,59 % des lignes et 46,11 % des branches** (Esportify.Api). Les anciennes valeurs annoncées de 75,07 % et 61,40 % ne sont pas confirmées par les rapports retrouvés. Ne pas les utiliser comme mesure attestée.
 
-- Valider les règles métier.
+## Pourquoi la suite a évolué
 
-- Contrôler les mécanismes d'authentification et d'autorisation.
+La comparaison des archives du 11 et du 14 novembre montre une réduction des jeux de données paramétrés et une réorganisation des classes. Exemple explicite : le commentaire de `Audit50ConditionsCritiquesTests` indique que la pagination déjà vérifiée dans `AuditMetierRealisteTests` n’est pas répétée. Les vérifications d’absence de persistance après une requête invalide ont été renforcées dans certains scénarios.
 
-- Détecter les régressions après modification du code.
+| Classe | 11 novembre (annotations) | 14 novembre (annotations) |
+|---|---:|---:|
+| Audit350DerniersCasTests | 18 | 2 |
+| Audit50ConditionsCritiquesTests | 50 | 38 |
+| AuditAdministrationTournoisApprofondiTests | 17 | 6 |
+| AuditDerniereSessionTests | 20 | absente |
+| AuditUltimeAccesTests | 12 | absente |
+| AuditAdministrationComplement250Tests | 3 | absente |
+| AuditMetierRealisteTests | 48 | 51 |
 
-- Vérifier la persistance des données.
+Ces chiffres sont des estimations Fact + InlineData, non des résultats d’exécution. L’absence d’une classe ne prouve pas la disparition de tous ses contrôles. La rationalisation privilégie la pertinence et la maintenabilité. La part exacte des 75 cas liée aux redondances, aux changements de périmètre ou aux contraintes de sécurité n’est pas intégralement établie.
 
-- Identifier les limites et les axes d'amélioration de l'application.
+## Fiabilisation des tests
 
-## 2. Résultats des campagnes automatisées
+La campagne de 356 cas présente cinq échecs liés à la pagination administrative (dont deux cas paramétrés de la même méthode) et un échec P04. Cela établit un recouvrement des scénarios, pas la cause exacte de chaque échec ni des 75 cas d’écart.
 
-| Indicateur                     | Campagne initiale | Campagne élargie | Campagne du 24/11/2026 |
-| ------------------------------ | ----------------- | ---------------- | ---------------------- |
-| Tests réussis                  | 12                | 350              | 275                    |
-| Nombre total de tests annoncés | 12                | 350              | 275                    |
-| Tests échoués                  | 0                 | 0                | 0                      |
-| Tests ignorés                  | Non renseigné     | Non renseigné    | 0                      |
-| Taux de réussite               | 100 %             | 100 %            | 100 %                  |
-| Couverture des lignes          | Non renseignée    | 75,07 %          | Non renseignée         |
-| Couverture des branches        | Non renseignée    | 61,40 %          | Non renseignée         |
+- 12 novembre : échec du scénario P04 de clôture et archivage unique.
+- 19 novembre : échec historique du scénario de refus des doubles inscriptions (cause exacte non établie).
+- 28 novembre : échec intermédiaire du scénario de sécurité administrative. Le commit `a32e13a` traite les conflits de création des rôles Identity et limite le parallélisme en CI. `f291c08` rend le test P04 autonome.
+- Les protections de la base de test, les autorisations, les contrôles antiforgery et les tests de concurrence restent présents.
 
-Ces chiffres correspondent aux résultats communiqués durant le développement et à la campagne de validation du 24 novembre 2026.
+## Sources et preuves
 
-Les campagnes ne sont pas additionnées, car elles peuvent contenir des tests communs.
+- [Synthèse des preuves historiques (extraits non sensibles)](Documentation_Test/Synthese_Preuve_Historique.md)
+- [Rapport Release](Documentation_Test/08_Tests_Release.txt)
+- [Diagnostic CI et corrections](../13_Git_GitHub/Git_GitHub_Integration_Continue.md)
+- [Code des tests](../../../Esportify.Api.Tests)
 
-La différence entre les 350 tests de la campagne élargie et les 275 tests de la campagne du 24 novembre ne permet pas, à elle seule, de conclure à une amélioration ou à une dégradation de la qualité du projet. Une comparaison précise nécessiterait l'inventaire des tests et des configurations utilisés lors de chaque campagne.
+## Validation finale et contrôles complémentaires
 
-Les mesures de couverture de 75,07 % des lignes et de 61,40 % des branches appartiennent exclusivement à la campagne élargie. Elles ne sont pas présentées comme les mesures de couverture de la campagne du 24 novembre.
+| Contrôle | Résultat documenté |
+|---|---|
+| Release — 24 novembre | 275/275, aucun échec ni test ignoré |
+| CI — 28 novembre, après corrections | 275/275, selon la validation finale documentée |
+| Couverture finale rapportée le 28 novembre | 28,77 % des lignes, 48,73 % des branches ; rapport distinct des archives historiques |
+| Compilation Release | Réussie |
+| Roslyn | 42 avertissements pour le back-end et 134 pour la compilation du projet de tests incluant le back-end ; aucune erreur de compilation |
+| Dépendances | Aucune vulnérabilité connue détectée lors des audits NuGet et npm rapportés |
+| Gitleaks | Aucun secret détecté lors du contrôle rapporté ; ne constitue pas une garantie absolue |
+| PostgreSQL | 15 migrations appliquées en production ; sauvegarde et restauration documentées |
 
-### 2.1. Campagne du 24 novembre 2026
+- [Compilation Release](Documentation_Test/07_Compilation_Release.txt)
+- [Tests Release](Documentation_Test/08_Tests_Release.txt)
+- [Dépendances](Documentation_Test/09_Dependances_Vulnerables.txt)
+- [Migrations EF](Documentation_Test/10_Migrations_EF.txt)
+- [Preuve CI](../13_Git_GitHub/02_GitHub_Actions_Validation.png)
+- [Audits de sécurité](../14_Securite/README.md)
+- [Reproductibilité de l'installation](../../03_Validation_Livraison/01_Reproductibilite_Installation.md)
 
-| Contrôle                       | Résultat communiqué                  |
-| ------------------------------ | ------------------------------------ |
-| Configuration de compilation   | Release                              |
-| Compilation .NET               | Réussie                              |
-| Durée de compilation           | 3,5 secondes                         |
-| Tests exécutés                 | 275                                  |
-| Tests réussis                  | 275                                  |
-| Tests échoués                  | 0                                    |
-| Tests ignorés                  | 0                                    |
-| Audit NuGet                    | Aucune vulnérabilité connue signalée |
-| Construction de l'image Docker | Réussie                              |
-| Démarrage du conteneur         | Réussi                               |
-| Environnement ASP.NET Core     | Production                           |
+## Reproduction et tests manuels
 
-Ces résultats sont également référencés dans la documentation de déploiement Docker et de maintenance.
+Les tests connectés utilisent une base PostgreSQL de test isolée, distincte de la production. Le fichier LiteDB de test et l'expéditeur de courriels sont isolés selon les mécanismes du projet. Les prérequis et commandes sont décrits dans [Tests automatisés](Tests_automatises.md). La [revue statique du back-end](../08_Tests_Validation/Tests_Validation_Backend.md) détaille les fixtures et les contrôles HTTP.
 
-Ils constituent les derniers résultats communiqués à la date de rédaction de ce document. Ils ne remplacent pas une éventuelle nouvelle campagne sur la version définitive destinée au jury.
+Les scénarios de [Tests manuels](Tests_Manuels.md) sont un plan de contrôle. Aucun statut individuel M01–M18 n'est inventé en l'absence de rapport consolidé. Les preuves disponibles sont [l'atlas visuel](../../01_Frontend/10_Captures_Preuves/10_Atlas_visuel_EsportifyPlus.pdf), [la validation responsive](../../03_Validation_Livraison/03_Validation_Responsive.md), [la navigation](../../03_Validation_Livraison/02_Validation_Navigation.md) et [le scénario d'inscription](16_Test_Integration_Inscription.png).
 
-## 3. Analyse des résultats
-
-La campagne élargie montre qu'au moment de son exécution, les 350 tests annoncés ont réussi. La campagne du 24 novembre confirme également la réussite de l'ensemble des 275 tests exécutés lors de cette validation.
-
-Ces résultats constituent des indicateurs de stabilité des comportements testés, mais ne garantissent pas l'absence de défauts dans l'ensemble de l'application.
-
-| Mesure                               | Interprétation                                                                                   |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| 100 % de réussite — campagne élargie | Aucun échec parmi les 350 tests annoncés.                                                        |
-| 100 % de réussite — 24 novembre      | Aucun échec ni test ignoré parmi les 275 tests exécutés.                                         |
-| 75,07 % des lignes couvertes         | Environ trois quarts des lignes mesurées ont été exécutées par les tests de la campagne élargie. |
-| 61,40 % des branches couvertes       | Une partie importante des chemins conditionnels a été parcourue.                                 |
-| 24,93 % des lignes non couvertes     | Des lignes incluses dans la mesure n'ont pas été exécutées.                                      |
-| 38,60 % des branches non couvertes   | Des alternatives conditionnelles incluses dans la mesure n'ont pas été parcourues.               |
-
-### 3.1. Interprétation de la couverture
-
-La couverture dépend du périmètre et de la configuration de l'outil de mesure.
-
-Elle ne représente ni le pourcentage de fonctionnalités terminées, ni un score de sécurité. Une ligne exécutée par un test n'est pas nécessairement entièrement validée dans tous ses comportements possibles.
-
-La couverture des branches constitue un axe d'amélioration, notamment pour les conditions complexes, les situations exceptionnelles et les cas limites.
-
-La priorité retenue est la validation des règles métier critiques plutôt que l'augmentation artificielle de la couverture.
-
-### 3.2. Limites des résultats automatisés
-
-La réussite des tests automatisés ne permet pas, à elle seule, de garantir :
-
-- L'absence de vulnérabilités.
-
-- Le fonctionnement de tous les parcours utilisateurs.
-
-- La compatibilité avec tous les environnements.
-
-- La résistance à une charge importante.
-
-- La réussite d'une restauration complète des données.
-
-- Le bon fonctionnement de toutes les intégrations externes.
-
-Les tests automatisés doivent donc être complétés par des contrôles manuels et des vérifications techniques ciblées.
-
-## 4. Contrôles et corrections intervenus pendant le développement
-
-Les travaux rapportés au cours du projet comprennent les contrôles suivants. Leur présence dans cette liste ne signifie pas que tous les scénarios associés disposent d'un test automatisé ou d'un rapport individuel archivé.
-
-| Domaine                   | Travaux ou contrôles rapportés                                                                | Point à confirmer sur la version finale                                       |
-| ------------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| Authentification          | Corrections des parcours d'inscription, de connexion et de gestion du mot de passe.           | Parcours valide et cas de refus.                                              |
-| Autorisations             | Séparation des rôles Admin et Player, protections côté serveur.                               | Accès direct aux ressources protégées.                                        |
-| Tournois                  | Corrections des inscriptions, du cycle de vie et de la clôture ; tests de clôture rapportés.  | Transitions, délais et restrictions.                                          |
-| Événements communautaires | Corrections du service de participation.                                                      | Participation et désinscription.                                              |
-| Administration            | Correction d'un problème d'accès ; test de régression rapporté.                               | Accès Admin et refus Player.                                                  |
-| PostgreSQL                | Requêtes Entity Framework Core réussies dans les journaux du déploiement du 24 novembre.      | Fonctionnement des opérations critiques sur les données.                      |
-| LiteDB                    | Conservation des notes d'administration et présence du fichier après recréation du conteneur. | Conservation et consultation des données après redémarrage.                   |
-| Data Protection           | Présence d'une clé préexistante après recréation du conteneur.                                | Continuité des mécanismes cryptographiques avec une configuration compatible. |
-| Docker                    | Construction et démarrage du conteneur en environnement Production.                           | Démarrage et persistance avec la configuration finale.                        |
-| HTTPS                     | Déploiement local accessible en HTTPS.                                                        | Accessibilité et validité du certificat.                                      |
-| Accessibilité             | Contrôles des réglages de lecture et des raccourcis clavier rapportés.                        | Navigation et réglages sur la version finale.                                 |
-
-## 5. Campagne finale automatisée
-
-Cette section est réservée aux résultats de la dernière campagne exécutée sur la version définitive du projet.
-
-| Indicateur                               | Résultat final observé  |
-| ---------------------------------------- | ----------------------- |
-| Date d'exécution                         | À renseigner            |
-| Version ou identifiant Git du code testé | À renseigner            |
-| Compilation                              | À renseigner            |
-| Nombre total de tests                    | À renseigner            |
-| Tests réussis                            | À renseigner            |
-| Tests échoués                            | À renseigner            |
-| Tests ignorés                            | À renseigner            |
-| Couverture des lignes                    | À renseigner si mesurée |
-| Couverture des branches                  | À renseigner si mesurée |
-| Référence du rapport ou de la capture    | À renseigner            |
-
-### 5.1. Commandes de validation
-
-Depuis la racine du dépôt, avec un environnement de test correctement configuré :
-
-```
-dotnet restore .\Esportify.Api.Tests\Esportify.Api.Tests.csprojdotnet build .\Esportify.Api.Tests\Esportify.Api.Tests.csproj -c Release --no-restore --no-incrementaldotnet test .\Esportify.Api.Tests\Esportify.Api.Tests.csproj -c Release --no-build --logger "trx;LogFileName=Resultats_Tests.trx"
-```
-
-Vérifier le résultat de chaque commande avant de poursuivre.
-
-Les tests nécessitant une base de données doivent utiliser exclusivement l'environnement de test prévu à cet effet, conformément aux procédures de maintenance et aux protections définies dans le projet.
-
-Le rapport TRX permet de conserver les résultats détaillés de la campagne et d'identifier les éventuels tests en échec.
-
-## 6. Campagne finale manuelle
-
-Reporter les résultats effectivement observés pour les scénarios définis dans `Tests_Manuels.md`.
-
-| Scénarios | Domaine                                     | Statut final |
-| --------- | ------------------------------------------- | ------------ |
-| M01 à M04 | Accès public et authentification            | À renseigner |
-| M05 à M06 | Autorisations et administration             | À renseigner |
-| M07 à M08 | Gestion des compétitions                    | À renseigner |
-| M09 à M13 | Inscriptions, participation et cycle de vie | À renseigner |
-| M14       | Réinitialisation du mot de passe            | À renseigner |
-| M15       | Persistance                                 | À renseigner |
-| M16 à M17 | Responsive design et accessibilité          | À renseigner |
-| M18       | Protection antiforgery                      | À renseigner |
-
-En cas de résultats différents au sein d'un groupe, détailler les références individuelles concernées.
-
-Les statuts utilisés sont les suivants :
-
-- **Réussi :** le comportement observé correspond au résultat attendu.
-
-- **Échoué :** le comportement observé ne correspond pas au résultat attendu.
-
-- **Non exécuté :** le scénario n'a pas encore été vérifié.
-
-- **Non applicable :** le scénario ne concerne pas la configuration testée, avec justification.
-
-## 7. Suivi des anomalies
-
-Pour toute anomalie constatée pendant la campagne finale, consigner sa référence, le comportement observé, la correction apportée et le résultat du nouveau contrôle.
-
-### 7.1. Anomalies historiques documentées
-
-| Anomalie                                                     | Correction apportée                                          | Résultat rapporté                              |
-| ------------------------------------------------------------ | ------------------------------------------------------------ | ---------------------------------------------- |
-| Bibliothèque GSSAPI manquante dans Docker                    | Installation du paquet `libgssapi-krb5-2`.                   | Message d'erreur absent des derniers journaux. |
-| Conflit de configuration des ports ASP.NET Core              | Harmonisation de la configuration d'écoute HTTPS.            | Avertissement absent des derniers journaux.    |
-| Risque de perte des notes lors de la recréation du conteneur | Utilisation de volumes Docker nommés.                        | Fichier LiteDB retrouvé après recréation.      |
-| Problème d'accès à l'administration                          | Correction des mécanismes d'accès et contrôle de régression. | Correction rapportée pendant le développement. |
-
-### 7.2. Traitement des nouvelles anomalies
-
-La procédure de traitement comprend les étapes suivantes :
-
-1. Identifier et reproduire l'anomalie.
-
-2. Déterminer son origine.
-
-3. Évaluer son impact sur les fonctionnalités et la sécurité.
-
-4. Corriger les éléments concernés.
-
-5. Exécuter les tests ciblés.
-
-6. Exécuter les tests de régression nécessaires.
-
-7. Documenter le résultat et clôturer l'anomalie si la correction est validée.
-
-L'absence d'anomalie ouverte ne devra être déclarée qu'après vérification.
-
-## 8. Preuves à conserver
-
-- Rapport ou capture de la synthèse des tests automatisés.
-
-- Rapport TRX de la campagne finale.
-
-- Rapport de couverture, si une nouvelle mesure est effectuée.
-
-- Résultat de la compilation Release.
-
-- Résultat de l'audit des dépendances NuGet.
-
-- Captures ciblées des parcours manuels significatifs.
-
-- Résultats des contrôles de persistance PostgreSQL et LiteDB.
-
-- Résultats des contrôles Docker et HTTPS.
-
-- Référence de la version testée afin d'associer les résultats au code livré.
-
-Les preuves sont conservées dans le répertoire `Preuves`.
-
-Les captures déjà présentes dans les autres documents ne sont pas dupliquées. Les informations sensibles, les mots de passe, les chaînes de connexion et les données personnelles doivent être masqués avant diffusion.
-
-## 9. Conclusion
-
-Le développement d'Esportify+ s'est accompagné de plusieurs campagnes de tests permettant de contrôler les fonctionnalités, les règles métier et la stabilité de l'application.
-
-Les principaux résultats communiqués sont les suivants :
-
-- Campagne initiale : 12 tests réussis sur 12.
-
-- Campagne élargie : 350 tests réussis sur 350.
-
-- Couverture historique des lignes : 75,07 %.
-
-- Couverture historique des branches : 61,40 %.
-
-- Campagne du 24 novembre 2026 : 275 tests réussis sur 275, sans échec ni test ignoré.
-
-- Compilation Release réussie.
-
-- Construction et démarrage du conteneur Docker réussis.
-
-- Aucune vulnérabilité NuGet connue signalée lors du dernier audit communiqué.
-
-Ces résultats montrent la stabilité des comportements contrôlés lors des différentes campagnes.
-
-Les efforts de validation ont porté principalement sur les règles métier, les autorisations, la sécurité des accès, la persistance des données et le déploiement de l'application.
-
-Les axes d'amélioration concernent notamment la couverture des branches, les cas exceptionnels, les tests de charge et la validation complète des procédures de restauration.
-
-La validation définitive sera établie à partir des résultats observés sur la version destinée au jury, sans confondre les résultats historiques et ceux du code livré.
-
-
----
-
-## Validation finale du 28 novembre 2026
-
-| Indicateur | Resultat |
-|---|---:|
-| Tests executes | 275 |
-| Tests reussis | 275 |
-| Tests en echec | 0 |
-| Tests ignores | 0 |
-| Taux de reussite | 100 % |
-| Couverture des lignes | 28,77 % |
-| Couverture des branches | 48,73 % |
-| Compilation Release | Reussie |
-| Conformite C# | Validee |
-| Migrations EF Core appliquees | 15 |
-| Vulnerabilites NuGet detectees | 0 |
-| Vulnerabilites NPM detectees | 0 |
-| Secrets detectes par Gitleaks | 0 |
-| Integrite Git | Validee |
-
-Les controles ont ete effectues apres synchronisation
-des 22 fichiers sources recuperes depuis AWS.
-
-L'analyse Roslyn renforcee a produit 42 avertissements
-pour le backend et 134 pour la compilation du projet
-de tests incluant le backend, sans erreur de compilation.
-
-Les avertissements sont documentes comme axes
-d'amelioration technique.
-
-Les campagnes historiques sont conservees.
-La difference entre les 350 tests historiques annonces
-et les 275 tests actuels reste non expliquee de maniere
-exhaustive par les rapports disponibles.
-
-Les resultats de securite correspondent au perimetre
-des outils et des controles executes.
-
-La validation GitHub Actions fera l'objet d'un
-rapport distinct apres execution de la CI.
+La réussite des tests ne garantit ni l'absence de défauts, ni la sécurité absolue. La couverture dépend du périmètre instrumenté ; les tests de charge et l'installation complète sur machine vierge restent des axes de validation.

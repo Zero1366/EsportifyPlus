@@ -117,3 +117,7 @@ Les trois mentions d'`AppDbContext` dans le PNG désignent **le même type de co
 Cette documentation est établie à partir des sources `backend/Program.cs`, `Controllers/`, `Pages/`, `Services/`, `Data/AppDbContext.cs` et `Esportify.Api.csproj` présents dans l'export Repomix. Le schéma PNG qui l'accompagne est une représentation **logique** et **simplifiée** des responsabilités et des échanges possibles, non un parcours obligatoire pour chaque requête.
 
 Elle ne constitue pas une preuve de disponibilité du serveur, de réussite des envois SMTP, de migration appliquée en base ou de couverture des tests. Ces vérifications doivent s'appuyer sur les preuves d'exécution et les tests correspondants.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)

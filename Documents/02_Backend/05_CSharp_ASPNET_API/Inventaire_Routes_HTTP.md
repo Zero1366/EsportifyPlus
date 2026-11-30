@@ -255,3 +255,7 @@ Les preuves d’exécution peuvent être rattachées au dossier de tests existan
 - `Architecture_backend.md` : cartographie des composants.
 
 Le code source prévaut sur les commentaires générés. Cet inventaire ne constitue ni un export OpenAPI exécuté ni une preuve d’absence de vulnérabilité. Les réponses automatiques du framework et les exceptions techniques ne sont pas exhaustivement énumérées dans les tableaux par action.
+
+---
+
+[Index du dossier](README.md) | [Accueil du projet](../../../README.md)
