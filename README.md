@@ -1,5 +1,122 @@
 # Esportify+ V2
 
+<!-- ESPORTIFY_NAVIGATION -->
+
+<p align="center">
+  <strong>Projet de certification DWWM - RNCP 37674</strong>
+</p>
+
+<p align="center">
+  <a href="https://esportify.duckdns.org/"><strong>Application</strong></a> |
+  <a href="Documents/README_Documentation.md"><strong>Documentation</strong></a> |
+  <a href="#frontend"><strong>Front-end</strong></a> |
+  <a href="#backend"><strong>Back-end</strong></a> |
+  <a href="#architecture"><strong>Architecture</strong></a> |
+  <a href="#donnees"><strong>SQL / NoSQL</strong></a>
+</p>
+
+<p align="center">
+  <a href="#tests"><strong>Tests</strong></a> |
+  <a href="#securite"><strong>Sécurité</strong></a> |
+  <a href="#ci"><strong>GitHub Actions</strong></a> |
+  <a href="#production"><strong>AWS EC2</strong></a> |
+  <a href="#messagerie"><strong>Brevo SMTP</strong></a> |
+  <a href="#performances"><strong>Performances</strong></a> |
+  <a href="#installation"><strong>Installation</strong></a>
+</p>
+
+<p align="center">
+  ASP.NET Core 10 | PostgreSQL | LiteDB | Bootstrap | Docker | AWS
+</p>
+
+---
+
+## Infrastructure et services de production
+
+<p align="center">
+  <a href="https://esportify.duckdns.org/">
+    <strong>Accéder à Esportify+ en production</strong>
+  </a>
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th width="50%">AWS EC2</th>
+      <th width="50%">Brevo SMTP</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="Documents/02_Backend/17_Services_Production/01_AWS_EC2_Production.png">
+          <img src="Documents/02_Backend/17_Services_Production/01_AWS_EC2_Production.png" alt="Preuve du déploiement AWS EC2" width="100%">
+        </a>
+      </td>
+      <td align="center">
+        <a href="Documents/02_Backend/17_Services_Production/02_Brevo_Statistiques_Email.png">
+          <img src="Documents/02_Backend/17_Services_Production/02_Brevo_Statistiques_Email.png" alt="Statistiques de distribution Brevo" width="100%">
+        </a>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <strong>Infrastructure de production</strong>
+        <ul>
+          <li>Région : Stockholm (eu-north-1)</li>
+          <li>Instance : t3.small</li>
+          <li>Application conteneurisée avec Docker</li>
+          <li>Accès HTTPS via DuckDNS</li>
+          <li>Persistance PostgreSQL et LiteDB</li>
+        </ul>
+      </td>
+      <td>
+        <strong>Messagerie transactionnelle</strong>
+        <ul>
+          <li>14 emails envoyés</li>
+          <li>100 % distribués</li>
+          <li>0 email rejeté</li>
+          <li>0 email bloqué</li>
+          <li>0 plainte</li>
+        </ul>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="#production"><strong>Consulter le déploiement AWS</strong></a>
+      </td>
+      <td align="center">
+        <a href="#messagerie"><strong>Consulter la messagerie Brevo</strong></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+Les captures sont cliquables pour permettre leur consultation en pleine résolution.
+
+Statistiques Brevo observées du 23 au 30 novembre 2026.
+Le taux de distribution ne garantit pas le classement en boîte de réception.
+
+## Principaux résultats de validation
+
+| SSL Labs | Mozilla Observatory | OWASP ZAP | Tests Release | PostgreSQL |
+|---|---|---|---|---|
+| A+ | A+ (120/100) | 0 alerte élevée, moyenne ou faible | 275/275 | 15 migrations |
+| [Preuve TLS](Documents/02_Backend/14_Securite/02_Audit_SSL_Labs.png) | [Preuve HTTP](Documents/02_Backend/14_Securite/03_Audit_Mozilla_Observatory.png) | [Preuve ZAP](Documents/02_Backend/14_Securite/01_Audit_OWASP_ZAP.png) | [Preuve CI](Documents/02_Backend/13_Git_GitHub/02_GitHub_Actions_Validation.png) | [Documentation SQL](Documents/02_Backend/04_PostgreSQL_EFCore/) |
+
+Résultats relevés lors des validations de novembre 2026.
+
+<p align="center">
+  <a href="#securite"><strong>Audits de sécurité</strong></a> |
+  <a href="#tests"><strong>Résultats des tests</strong></a> |
+  <a href="#donnees"><strong>Bases de données</strong></a> |
+  <a href="Documents/README_Documentation.md"><strong>Toutes les preuves DWWM</strong></a>
+</p>
+
+---
+
+<!-- FIN_ESPORTIFY_NAVIGATION -->
+
 Application web de gestion de compétitions, de tournois,
 de matchs amicaux et d'événements esport.
 
